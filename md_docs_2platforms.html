@@ -105,6 +105,7 @@ Allocation failure</h1>
 <h1><a class="anchor" id="autotoc_md12"></a>
 Entropy</h1>
 <p>The default source is the ESP32 hardware RNG on ESP32. On other Arduino boards it is a weak timing-based fallback. Register a hardware source with <code>Entropy::addSource()</code> before using <a class="el" href="classTinyTLS.html" title="TLS 1.3 client class for Arduino and desktop C++.">TinyTLS</a> in production.</p>
+<p>Linux, macOS and Windows use <code>std::random_device</code>, even if <code>ARDUINO</code> is defined (e.g. by a build with the Arduino emulator).</p>
 <h1><a class="anchor" id="autotoc_md13"></a>
 Speed</h1>
 <p>AES-GCM uses a bit-serial GHASH. It is compact, but slow on small MCUs.</p>

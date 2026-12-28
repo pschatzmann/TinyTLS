@@ -105,7 +105,7 @@ Classes</h2></td></tr>
 <p>The default platform source is registered by the constructor:</p><ul>
 <li>ESP32: hardware RNG (esp_fill_random)</li>
 <li>other Arduino: WEAK fallback (micros() and floating ADC noise). Register a stronger source with addSource() for production use.</li>
-<li>desktop/tests: std::random_device </li>
+<li>desktop/tests: std::random_device (also with the Arduino emulator) </li>
 </ul>
 </div></div><!-- contents -->
 <!-- start footer part -->

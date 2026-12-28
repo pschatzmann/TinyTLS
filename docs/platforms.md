@@ -39,6 +39,9 @@ The default source is the ESP32 hardware RNG on ESP32. On other Arduino boards i
 is a weak timing-based fallback. Register a hardware source with
 `Entropy::addSource()` before using TinyTLS in production.
 
+Linux, macOS and Windows use `std::random_device`, even if `ARDUINO` is defined
+(e.g. by a build with the Arduino emulator).
+
 ## Speed
 
 AES-GCM uses a bit-serial GHASH. It is compact, but slow on small MCUs.

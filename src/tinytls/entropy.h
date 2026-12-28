@@ -6,7 +6,7 @@
  *   - ESP32:          hardware RNG (esp_fill_random)
  *   - other Arduino:  WEAK fallback (micros() and floating ADC noise). Register
  *                     a stronger source with addSource() for production use.
- *   - desktop/tests:  std::random_device
+ *   - desktop/tests:  std::random_device (also with the Arduino emulator)
  */
 #pragma once
 
@@ -15,7 +15,13 @@
 #include "heap.h"
 #include "sha256.h"
 
-#if defined(ARDUINO)
+// A real Arduino board uses its hardware sources. Desktop builds with the Arduino
+// emulator can define ARDUINO too, but have no analog pins: use std::random_device.
+#if defined(ARDUINO) && !defined(__linux__) && !defined(__APPLE__) && !defined(_WIN32)
+#define TINYTLS_ARDUINO_DEVICE 1
+#endif
+
+#if defined(TINYTLS_ARDUINO_DEVICE)
 #include <Arduino.h>
 #if defined(ESP32)
 #include <esp_system.h>
@@ -64,9 +70,9 @@ class EntropySource {
 class PlatformEntropySource : public EntropySource {
  public:
   bool poll(uint8_t *output, size_t len, size_t *olen) override {
-#if defined(ARDUINO) && defined(ESP32)
+#if defined(TINYTLS_ARDUINO_DEVICE) && defined(ESP32)
     esp_fill_random(output, len);
-#elif defined(ARDUINO)
+#elif defined(TINYTLS_ARDUINO_DEVICE)
     for (size_t i = 0; i < len; i++) {
       uint32_t t = micros();
       uint32_t noise = (uint32_t)analogRead(A0) ^ ((uint32_t)analogRead(A1) << 10);
@@ -84,7 +90,7 @@ class PlatformEntropySource : public EntropySource {
   }
 
  private:
-#if defined(ARDUINO)
+#if defined(TINYTLS_ARDUINO_DEVICE)
   // ESP32 uses esp_fill_random() and needs no state. Other Arduino boards use this weak fallback.
   uint32_t state_ = 0x9E3779B9u;
 #else

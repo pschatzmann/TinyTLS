@@ -39,7 +39,9 @@ class Sha256 {
   /** Wipes the state, which may depend on a key (HMAC). */
   ~Sha256() { secureWipe(this, sizeof(*this)); }
 
+  /** Copies the running state. */
   Sha256(const Sha256 &) = default;
+  /** Copies the running state. */
   Sha256 &operator=(const Sha256 &) = default;
 
   /** Resets the hash to the initial state. */

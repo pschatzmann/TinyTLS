@@ -25,6 +25,7 @@ class StdJitterClock {
   }
 };
 
+/** The default clock of the current platform. */
 typedef StdJitterClock JitterClock;
 
 }  // namespace tinytls
@@ -42,6 +43,7 @@ class ArduinoJitterClock {
   uint32_t now() const { return micros(); }
 };
 
+/** The default clock of the current platform. */
 typedef ArduinoJitterClock JitterClock;
 
 }  // namespace tinytls

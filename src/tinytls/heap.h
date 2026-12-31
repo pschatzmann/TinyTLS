@@ -53,6 +53,7 @@ class BoardPsram {
   /** Frees memory from allocate(). */
   void release(void *p) const { TINYTLS_PSRAM_FREE(p); }
 };
+/** The PSRAM allocator of the current platform. */
 typedef BoardPsram PsramMemory;
 #else
 /** @brief Platforms without PSRAM: allocate() always fails, so the caller uses RAM. */
@@ -63,6 +64,7 @@ class NoPsram {
   /** Does nothing. */
   void release(void *) const {}
 };
+/** The PSRAM allocator of the current platform. */
 typedef NoPsram PsramMemory;
 #endif
 

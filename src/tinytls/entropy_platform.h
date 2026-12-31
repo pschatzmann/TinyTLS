@@ -45,6 +45,7 @@ class StdEntropySource : public HardwareEntropySource {
   std::unique_ptr<std::random_device> rd_{new std::random_device()};  ///< Heap-allocated.
 };
 
+/** The entropy source of the current platform. */
 typedef StdEntropySource PlatformEntropySource;
 
 }  // namespace tinytls
@@ -69,6 +70,7 @@ class Esp32EntropySource : public HardwareEntropySource {
   }
 };
 
+/** The entropy source of the current platform. */
 typedef Esp32EntropySource PlatformEntropySource;
 
 }  // namespace tinytls
@@ -85,6 +87,7 @@ class Esp8266EntropySource : public HardwareEntropySource {
   bool fill(uint8_t *out, size_t len) override { return ESP.random(out, len) != nullptr; }
 };
 
+/** The entropy source of the current platform. */
 typedef Esp8266EntropySource PlatformEntropySource;
 
 }  // namespace tinytls
@@ -115,6 +118,7 @@ class MbedEntropySource : public HardwareEntropySource {
   }
 };
 
+/** The entropy source of the current platform. */
 typedef MbedEntropySource PlatformEntropySource;
 
 }  // namespace tinytls
@@ -172,11 +176,13 @@ class Rp2040EntropySource : public PicoRandEntropySource {
   }
 };
 
+/** The entropy source of the current platform. */
 typedef Rp2040EntropySource PlatformEntropySource;
 
 }  // namespace tinytls
 #else
 namespace tinytls {
+/** The entropy source of the current platform. */
 typedef PicoRandEntropySource PlatformEntropySource;
 }  // namespace tinytls
 #endif
@@ -209,6 +215,7 @@ class UnoR4EntropySource : public HardwareEntropySource {
   bool ready_ = false;
 };
 
+/** The entropy source of the current platform. */
 typedef UnoR4EntropySource PlatformEntropySource;
 
 }  // namespace tinytls
@@ -260,6 +267,7 @@ class Stm32EntropySource : public HardwareEntropySource {
   }
 };
 
+/** The entropy source of the current platform. */
 typedef Stm32EntropySource PlatformEntropySource;
 
 }  // namespace tinytls
@@ -278,6 +286,7 @@ class NoEntropySource : public HardwareEntropySource {
   bool fill(uint8_t *, size_t) override { return false; }
 };
 
+/** The entropy source of the current platform. */
 typedef NoEntropySource PlatformEntropySource;
 
 }  // namespace tinytls

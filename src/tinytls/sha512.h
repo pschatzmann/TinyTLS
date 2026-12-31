@@ -38,7 +38,9 @@ class Sha512 {
   /** Wipes the state. */
   ~Sha512() { secureWipe(this, sizeof(*this)); }
 
+  /** Copies the running state. */
   Sha512(const Sha512 &) = default;
+  /** Copies the running state. */
   Sha512 &operator=(const Sha512 &) = default;
 
   /** Resets the hash to the initial state. */

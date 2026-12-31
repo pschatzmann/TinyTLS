@@ -34,7 +34,7 @@ transport you attach. Server certificates are validated against a trust store.
 
 **Desktop (CMake).** Requires a C++11 compiler and CMake 3.14 or later. The tests
 also need `openssl` 3.0 or later on the path. See
-[Testing](docs/testing.md#dependencies) for installation instructions.
+[Testing](docs/testing.md) for installation instructions.
 
 ```bash
 cmake -S . -B build

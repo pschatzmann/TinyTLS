@@ -6,10 +6,7 @@
 
 ## Introduction
 
-TinyTLS is a header-only TLS 1.3 client for Arduino and desktop C++. It is
-written in C++11 and has no external dependencies. The high-level `SecureClient`
-class works like `WiFiClientSecure`, and `TinyTLS` runs the session over any
-transport you attach. Server certificates are validated against a trust store.
+TinyTLS is a header-only Transport Layer Security (TLS) 1.3 client for Arduino and Desktop C++. It is written in C++11 and has no external dependencies. The high-level `SecureClient` class works like `WiFiClientSecure`, and `TinyTLS` runs the session over any transport you attach. Server certificates are validated against a trust store.
 
 ## Documentation
 

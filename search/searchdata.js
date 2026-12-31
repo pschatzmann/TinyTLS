@@ -9,7 +9,7 @@ var indexSectionsWithContent =
   6: "epstv",
   7: "abceimnopruvwx",
   8: "t",
-  9: "abdflmpstu"
+  9: "t"
 };
 
 var indexSectionNames =

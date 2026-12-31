@@ -14,15 +14,9 @@ var searchData=
   ['aes_5fsbox_11',['aes_sbox',['../aes_8h.html#ac54bfe086699910575e86be390a05285',1,'tinytls::detail']]],
   ['alertreceived_12',['AlertReceived',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfa7d1f0d8fe5f0070295de63768a54c57b',1,'tinytls']]],
   ['allocate_13',['allocate',['../classtinytls_1_1RamMemory.html#ac24bc04d925be68929551982f337562a',1,'tinytls::RamMemory::allocate()'],['../classtinytls_1_1NoPsram.html#a87111610de3ec324fe2fca20a772d4cd',1,'tinytls::NoPsram::allocate()']]],
-  ['allocation_20failure_14',['Allocation failure',['../md_docs_2platforms.html#allocation-failure',1,'']]],
-  ['and_20fuzzing_15',['Testing and fuzzing',['../md_docs_2testing.html',1,'']]],
-  ['and_20layout_16',['Design and layout',['../md_docs_2design.html',1,'']]],
-  ['and_20memory_17',['Platforms and memory',['../md_docs_2platforms.html',1,'']]],
-  ['and_20run_20the_20tests_18',['Build and run the tests',['../md_docs_2testing.html#build-and-run-the-tests',1,'']]],
-  ['api_20reference_19',['API reference',['../md_docs_2design.html#api-reference',1,'']]],
-  ['at_20',['at',['../classtinytls_1_1CertificateStore.html#af3aefc1a4c9ed2b799925fb4edba0d15',1,'tinytls::CertificateStore']]],
-  ['atend_21',['atEnd',['../classtinytls_1_1DerReader.html#ae91b6600014691fd4f58d76619cb1cfd',1,'tinytls::DerReader']]],
-  ['attach_22',['attach',['../classTinyTLS.html#a24993f99f35cca24d94f714fca841e2d',1,'TinyTLS']]],
-  ['authenticationfailed_23',['AuthenticationFailed',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfa730ba86d0a072b20156e225e13d8833e',1,'tinytls']]],
-  ['available_24',['available',['../classtinytls_1_1Transport.html#a3521e6f76b2cc7d8727d413f13cf71df',1,'tinytls::Transport::available()'],['../classSecureClient.html#aa9de2d63e9c14352e3924272e64c5037',1,'SecureClient::available()'],['../classClientTransport.html#af281037807354b59ce1f4ba16ad0012f',1,'ClientTransport::available()'],['../classTinyTLS.html#a3ae2bf8b2325c72a592449cdbda50c32',1,'TinyTLS::available()'],['../classtinytls_1_1Session.html#ad1d2b766aff9621ebfbb677137478108',1,'tinytls::Session::available()']]]
+  ['at_14',['at',['../classtinytls_1_1CertificateStore.html#af3aefc1a4c9ed2b799925fb4edba0d15',1,'tinytls::CertificateStore']]],
+  ['atend_15',['atEnd',['../classtinytls_1_1DerReader.html#ae91b6600014691fd4f58d76619cb1cfd',1,'tinytls::DerReader']]],
+  ['attach_16',['attach',['../classTinyTLS.html#a24993f99f35cca24d94f714fca841e2d',1,'TinyTLS']]],
+  ['authenticationfailed_17',['AuthenticationFailed',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfa730ba86d0a072b20156e225e13d8833e',1,'tinytls']]],
+  ['available_18',['available',['../classtinytls_1_1Session.html#ad1d2b766aff9621ebfbb677137478108',1,'tinytls::Session::available()'],['../classTinyTLS.html#a3ae2bf8b2325c72a592449cdbda50c32',1,'TinyTLS::available()'],['../classClientTransport.html#af281037807354b59ce1f4ba16ad0012f',1,'ClientTransport::available()'],['../classSecureClient.html#aa9de2d63e9c14352e3924272e64c5037',1,'SecureClient::available()'],['../classtinytls_1_1Transport.html#a3521e6f76b2cc7d8727d413f13cf71df',1,'tinytls::Transport::available()']]]
 ];

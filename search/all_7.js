@@ -11,6 +11,5 @@ var searchData=
   ['heaparray_3c_20uint8_5ft_20_3e_8',['HeapArray&lt; uint8_t &gt;',['../classtinytls_1_1HeapArray.html',1,'tinytls']]],
   ['hkdf_9',['hkdf',['../classtinytls_1_1Hkdf.html',1,'tinytls::Hkdf'],['../classtinytls_1_1Hkdf.html#abc7276fb930368ff8b9970a90af3f0a2',1,'tinytls::Hkdf::Hkdf()']]],
   ['hkdf_2eh_10',['hkdf.h',['../hkdf_8h.html',1,'']]],
-  ['hmac_11',['hmac',['../classtinytls_1_1Hmac.html',1,'tinytls::Hmac'],['../classtinytls_1_1Hmac.html#ac53ee657e5b2e456bb839c2f90443928',1,'tinytls::Hmac::Hmac()'],['../classtinytls_1_1Hmac.html#a2e398e50f1ca9569e7e6b597e7b0e718',1,'tinytls::Hmac::Hmac(const uint8_t *key, size_t key_len)']]],
-  ['host_20key_12',['Host key',['../md_docs_2ssh.html#host-key',1,'']]]
+  ['hmac_11',['hmac',['../classtinytls_1_1Hmac.html',1,'tinytls::Hmac'],['../classtinytls_1_1Hmac.html#ac53ee657e5b2e456bb839c2f90443928',1,'tinytls::Hmac::Hmac()'],['../classtinytls_1_1Hmac.html#a2e398e50f1ca9569e7e6b597e7b0e718',1,'tinytls::Hmac::Hmac(const uint8_t *key, size_t key_len)']]]
 ];

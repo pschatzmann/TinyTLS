@@ -6,6 +6,5 @@ var searchData=
   ['nopsram_3',['NoPsram',['../classtinytls_1_1NoPsram.html',1,'tinytls']]],
   ['notafter_4',['notAfter',['../classtinytls_1_1Certificate.html#a5b79ab73eb8f1d783e52ca195106de41',1,'tinytls::Certificate']]],
   ['notbefore_5',['notBefore',['../classtinytls_1_1Certificate.html#a8f809e60d612d10621581aceef8c2648',1,'tinytls::Certificate']]],
-  ['notes_6',['Notes',['../md_docs_2platforms.html#notes',1,'']]],
-  ['now_7',['now',['../classtinytls_1_1StdJitterClock.html#a9d5426f700460433333ba51e55bb06f9',1,'tinytls::StdJitterClock']]]
+  ['now_6',['now',['../classtinytls_1_1StdJitterClock.html#a9d5426f700460433333ba51e55bb06f9',1,'tinytls::StdJitterClock']]]
 ];

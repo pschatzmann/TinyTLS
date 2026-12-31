@@ -54,3 +54,5 @@ UBSan. The fuzzer and its results are described in [Testing](testing.md).
   supported yet.
 - Without a hardware random generator, connections fail until the application
   registers an entropy source (see [Platforms](platforms.md#entropy)).
+- `JitterEntropySource` is only as good as the timing jitter of the board. Check it with
+  the `JitterTest` example first (see [Platforms](platforms.md#timing-jitter)).

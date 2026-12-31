@@ -108,7 +108,7 @@ class JitterHealthTest {
  * @brief Entropy source that extracts random bits from timing jitter.
  *
  * Each sample measures one step of a clock: the number of ticks it advanced, and how
- * often it could be read until then. The parity of both is a raw bit. A Von Neumann
+ * often it could be read until then. The lowest bits of both form a raw bit. A Von Neumann
  * extractor takes pairs of raw bits and turns 01 into 0 and 10 into 1; it discards
  * 00 and 11, which removes a constant bias. Eight extracted bits are combined into each
  * output bit.
@@ -201,10 +201,7 @@ class JitterEntropySource : public HardwareEntropySource {
   bool rawBit(uint8_t &bit) {
     uint8_t v;
     if (!sample(v) || !raw_test_.add(v)) return false;
-    v ^= (uint8_t)(v >> 4);
-    v ^= (uint8_t)(v >> 2);
-    v ^= (uint8_t)(v >> 1);
-    bit = v & 1;
+    bit = (v ^ (v >> 4)) & 1;  // the lowest bits of the ticks and of the reads
     return true;
   }
 

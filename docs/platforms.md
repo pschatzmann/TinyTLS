@@ -57,7 +57,8 @@ platform, see `entropy_platform.h`):
 **All other boards** (for example AVR, SAMD, Due, and STM32 parts without an RNG
 such as the F103, F401 and F411) have no default source. `connect()` then fails with
 `Error::EntropyFailed`, and so does `Drbg::seed()`. Earlier versions used `micros()`
-and `analogRead()` there, which makes keys that can be guessed. Supply your own
+and `analogRead()` there, which makes keys that can be guessed. Use
+[timing jitter](#timing-jitter) after checking it on the board, or supply your own
 source, for example a secure element:
 
 ```cpp
@@ -90,11 +91,18 @@ be a fixed pattern that repeats after each reset. Health tests (repetition count
 adaptive proportion from NIST SP 800-90B, and a test for periods up to 16) make
 `poll()` fail in the obvious cases, but they cannot recognise every pattern. Therefore:
 
-1. Run the `JitterTest` example on your board and compare the output of several resets.
+1. Run the `JitterTest` example on each type of board. Reset it about 10 times, also with
+   a power cycle, and compare the samples. If `poll()` fails, or if the samples of two
+   runs are equal or nearly equal, do not use the source on that board. Different
+   samples are necessary, but they do not prove that the source is good.
 2. If possible, pass a clock from a second oscillator, such as a low-speed RC
    oscillator: `JitterEntropySource jitter(myClock);`
 3. Prefer a hardware generator or a secure element for long-term keys. The jitter
    source can be registered in addition; it never weakens the pool.
+
+Do not mix `millis()` or a similar counter into the samples. Its value after a reset is
+easy to guess, and it would hide a fixed pattern from the health tests and from
+`JitterTest`.
 
 ### Notes
 

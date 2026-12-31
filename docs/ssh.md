@@ -35,6 +35,9 @@ bool createHostKey(uint8_t seed[32]) {
 }
 ```
 
+A board without a hardware generator needs an entropy source of its own, see
+[Platforms](platforms.md#entropy).
+
 Never continue after a failed `seed()` or `random()`: the buffer then contains no
 random data. `host_key.sign(hash, 32, signature)` signs the exchange hash.
 

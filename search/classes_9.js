@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['rsapublickey_0',['RsaPublicKey',['../classtinytls_1_1RsaPublicKey.html',1,'tinytls']]]
+  ['montgomery_0',['Montgomery',['../classtinytls_1_1Montgomery.html',1,'tinytls']]]
 ];

@@ -73,8 +73,8 @@ $(function() {
   <div class="headertitle"><div class="title">Security</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md15"></a> </p>
-<h1><a class="anchor" id="autotoc_md16"></a>
+<div class="textblock"><p><a class="anchor" id="security"></a> </p>
+<h1><a class="anchor" id="status"></a>
 Status</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -94,7 +94,7 @@ Status</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Revocation (CRL, OCSP), name constraints   </td><td class="markdownTableBodyNone">Not implemented   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md17"></a>
+<h1><a class="anchor" id="certificate-validation"></a>
 Certificate validation</h1>
 <p>The server chain is checked against a trust store that you provide:</p>
 <ul>
@@ -103,7 +103,7 @@ Certificate validation</h1>
 <li><b>Host name:</b> matched against subjectAltName dNSName entries (one-label wildcards are allowed). The common name is not used.</li>
 <li><b>Validity:</b> checked when a time source is configured.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md18"></a>
+<h1><a class="anchor" id="verification-modes"></a>
 Verification modes</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -115,16 +115,20 @@ Verification modes</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>VerifyMode::None</code>   </td><td class="markdownTableBodyNone">Encrypts the connection but does not authenticate the server. This allows man-in-the-middle attacks. Use it only for testing.   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md19"></a>
+<h1><a class="anchor" id="robustness"></a>
 Robustness</h1>
 <p>The DER and PEM parsers, the certificate chain logic and the TLS record and handshake parsers are exercised by a mutation fuzzer under AddressSanitizer and UBSan. The fuzzer and its results are described in <a class="el" href="md_docs_2testing.html">Testing</a>.</p>
-<h1><a class="anchor" id="autotoc_md20"></a>
+<h1><a class="anchor" id="known-limits"></a>
 Known limits</h1>
 <ul>
 <li>The common name is not used for host matching.</li>
 <li>No revocation checking (CRL or OCSP), no name constraints, and no path length checks.</li>
 <li>ECDSA is P-256 only, and RSA keys are limited to the size set by <code>TINYTLS_MPI_MAX_LIMBS</code> (2048 bits by default).</li>
-<li>The bignum and AES code is not constant-time. That is acceptable for verifying public data, but not for operations that use a private key. </li>
+<li>The bignum and AES code is not constant-time. That is acceptable for verifying public data, but not for operations that use a private key.</li>
+<li><code>X25519</code> and Ed25519 signing do not branch or index memory by secret data. On cores whose multiply instruction has variable timing, such as the Cortex-M3, the timing can still depend on the data.</li>
+<li><code>Ed25519</code> is available as a primitive. TLS certificates with Ed25519 keys are not supported yet.</li>
+<li>Without a hardware random generator, connections fail until the application registers an entropy source (see "Entropy" in <a class="el" href="md_docs_2platforms.html">Platforms</a>).</li>
+<li><code>JitterEntropySource</code> is only as good as the timing jitter of the board. Check it with the <code>JitterTest</code> example first (see "Timing jitter" in <a class="el" href="md_docs_2platforms.html">Platforms</a>). </li>
 </ul>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->

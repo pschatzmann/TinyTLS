@@ -104,6 +104,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ade0d7dd3288e835de026f7110e515a82"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a24993f99f35cca24d94f714fca841e2d" id="r_a24993f99f35cca24d94f714fca841e2d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTinyTLS.html#a24993f99f35cca24d94f714fca841e2d">attach</a> (<a class="el" href="classtinytls_1_1Transport.html">tinytls::Transport</a> &amp;transport)</td></tr>
 <tr class="separator:a24993f99f35cca24d94f714fca841e2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6aca2bae08c87e8e629cdd4cfbda1de6" id="r_a6aca2bae08c87e8e629cdd4cfbda1de6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTinyTLS.html#a6aca2bae08c87e8e629cdd4cfbda1de6">addEntropySource</a> (<a class="el" href="classtinytls_1_1EntropySource.html">tinytls::EntropySource</a> &amp;source)</td></tr>
+<tr class="separator:a6aca2bae08c87e8e629cdd4cfbda1de6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a07acab31ac6671f1e72a57d5b4d7a1dd" id="r_a07acab31ac6671f1e72a57d5b4d7a1dd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTinyTLS.html#a07acab31ac6671f1e72a57d5b4d7a1dd">setVerifyMode</a> (<a class="el" href="config_8h.html#a61f455face95033b14696702bd6c00da">tinytls::VerifyMode</a> mode)</td></tr>
 <tr class="separator:a07acab31ac6671f1e72a57d5b4d7a1dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab7a550264ca3f6a1ff42207cfcc04c30" id="r_ab7a550264ca3f6a1ff42207cfcc04c30"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTinyTLS.html#ab7a550264ca3f6a1ff42207cfcc04c30">setTrustStore</a> (const <a class="el" href="classtinytls_1_1CertificateStore.html">tinytls::CertificateStore</a> *store)</td></tr>
@@ -163,15 +165,15 @@ Public Member Functions</h2></td></tr>
 <div class="line">}</div>
 <div class="ttc" id="aclassClientTransport_html"><div class="ttname"><a href="classClientTransport.html">ClientTransport</a></div><div class="ttdoc">Adapter that presents an Arduino-style client as a Transport.</div><div class="ttdef"><b>Definition</b> tls_client.h:22</div></div>
 <div class="ttc" id="aclassTinyTLS_html"><div class="ttname"><a href="classTinyTLS.html">TinyTLS</a></div><div class="ttdoc">TLS 1.3 client class for Arduino and desktop C++.</div><div class="ttdef"><b>Definition</b> tinytls.h:47</div></div>
-<div class="ttc" id="aclassTinyTLS_html_a013c97ad7886cdbbecff8d9e8225694f"><div class="ttname"><a href="classTinyTLS.html#a013c97ad7886cdbbecff8d9e8225694f">TinyTLS::connect</a></div><div class="ttdeci">bool connect(const char *host, uint16_t port)</div><div class="ttdef"><b>Definition</b> tinytls.h:92</div></div>
-<div class="ttc" id="aclassTinyTLS_html_a24993f99f35cca24d94f714fca841e2d"><div class="ttname"><a href="classTinyTLS.html#a24993f99f35cca24d94f714fca841e2d">TinyTLS::attach</a></div><div class="ttdeci">void attach(tinytls::Transport &amp;transport)</div><div class="ttdef"><b>Definition</b> tinytls.h:71</div></div>
-<div class="ttc" id="aclassTinyTLS_html_a3688a734993fb339bdd774ff712bd1f9"><div class="ttname"><a href="classTinyTLS.html#a3688a734993fb339bdd774ff712bd1f9">TinyTLS::connected</a></div><div class="ttdeci">bool connected()</div><div class="ttdef"><b>Definition</b> tinytls.h:132</div></div>
-<div class="ttc" id="aclassTinyTLS_html_a3ae2bf8b2325c72a592449cdbda50c32"><div class="ttname"><a href="classTinyTLS.html#a3ae2bf8b2325c72a592449cdbda50c32">TinyTLS::available</a></div><div class="ttdeci">int available()</div><div class="ttdef"><b>Definition</b> tinytls.h:161</div></div>
-<div class="ttc" id="aclassTinyTLS_html_a47a321f7d060d16e3cbb9ee3feea9e9d"><div class="ttname"><a href="classTinyTLS.html#a47a321f7d060d16e3cbb9ee3feea9e9d">TinyTLS::write</a></div><div class="ttdeci">size_t write(const uint8_t *buf, size_t len)</div><div class="ttdef"><b>Definition</b> tinytls.h:138</div></div>
-<div class="ttc" id="aclassTinyTLS_html_a8ed77aa7956fc98a27ad8fc85a02de2e"><div class="ttname"><a href="classTinyTLS.html#a8ed77aa7956fc98a27ad8fc85a02de2e">TinyTLS::setTimeSource</a></div><div class="ttdeci">void setTimeSource(tinytls::TimeFn time)</div><div class="ttdef"><b>Definition</b> tinytls.h:80</div></div>
-<div class="ttc" id="aclassTinyTLS_html_a954b3cc3c783c2bfa2021d9e73773a41"><div class="ttname"><a href="classTinyTLS.html#a954b3cc3c783c2bfa2021d9e73773a41">TinyTLS::read</a></div><div class="ttdeci">int read(uint8_t *buf, size_t len)</div><div class="ttdef"><b>Definition</b> tinytls.h:164</div></div>
-<div class="ttc" id="aclassTinyTLS_html_ab50119800f8314b0324e75ddcc58e52e"><div class="ttname"><a href="classTinyTLS.html#ab50119800f8314b0324e75ddcc58e52e">TinyTLS::stop</a></div><div class="ttdeci">void stop()</div><div class="ttdef"><b>Definition</b> tinytls.h:125</div></div>
-<div class="ttc" id="aclassTinyTLS_html_ab7a550264ca3f6a1ff42207cfcc04c30"><div class="ttname"><a href="classTinyTLS.html#ab7a550264ca3f6a1ff42207cfcc04c30">TinyTLS::setTrustStore</a></div><div class="ttdeci">void setTrustStore(const tinytls::CertificateStore *store)</div><div class="ttdef"><b>Definition</b> tinytls.h:77</div></div>
+<div class="ttc" id="aclassTinyTLS_html_a013c97ad7886cdbbecff8d9e8225694f"><div class="ttname"><a href="classTinyTLS.html#a013c97ad7886cdbbecff8d9e8225694f">TinyTLS::connect</a></div><div class="ttdeci">bool connect(const char *host, uint16_t port)</div><div class="ttdef"><b>Definition</b> tinytls.h:98</div></div>
+<div class="ttc" id="aclassTinyTLS_html_a24993f99f35cca24d94f714fca841e2d"><div class="ttname"><a href="classTinyTLS.html#a24993f99f35cca24d94f714fca841e2d">TinyTLS::attach</a></div><div class="ttdeci">void attach(tinytls::Transport &amp;transport)</div><div class="ttdef"><b>Definition</b> tinytls.h:69</div></div>
+<div class="ttc" id="aclassTinyTLS_html_a3688a734993fb339bdd774ff712bd1f9"><div class="ttname"><a href="classTinyTLS.html#a3688a734993fb339bdd774ff712bd1f9">TinyTLS::connected</a></div><div class="ttdeci">bool connected()</div><div class="ttdef"><b>Definition</b> tinytls.h:144</div></div>
+<div class="ttc" id="aclassTinyTLS_html_a3ae2bf8b2325c72a592449cdbda50c32"><div class="ttname"><a href="classTinyTLS.html#a3ae2bf8b2325c72a592449cdbda50c32">TinyTLS::available</a></div><div class="ttdeci">int available()</div><div class="ttdef"><b>Definition</b> tinytls.h:173</div></div>
+<div class="ttc" id="aclassTinyTLS_html_a47a321f7d060d16e3cbb9ee3feea9e9d"><div class="ttname"><a href="classTinyTLS.html#a47a321f7d060d16e3cbb9ee3feea9e9d">TinyTLS::write</a></div><div class="ttdeci">size_t write(const uint8_t *buf, size_t len)</div><div class="ttdef"><b>Definition</b> tinytls.h:150</div></div>
+<div class="ttc" id="aclassTinyTLS_html_a8ed77aa7956fc98a27ad8fc85a02de2e"><div class="ttname"><a href="classTinyTLS.html#a8ed77aa7956fc98a27ad8fc85a02de2e">TinyTLS::setTimeSource</a></div><div class="ttdeci">void setTimeSource(tinytls::TimeFn time)</div><div class="ttdef"><b>Definition</b> tinytls.h:86</div></div>
+<div class="ttc" id="aclassTinyTLS_html_a954b3cc3c783c2bfa2021d9e73773a41"><div class="ttname"><a href="classTinyTLS.html#a954b3cc3c783c2bfa2021d9e73773a41">TinyTLS::read</a></div><div class="ttdeci">int read(uint8_t *buf, size_t len)</div><div class="ttdef"><b>Definition</b> tinytls.h:176</div></div>
+<div class="ttc" id="aclassTinyTLS_html_ab50119800f8314b0324e75ddcc58e52e"><div class="ttname"><a href="classTinyTLS.html#ab50119800f8314b0324e75ddcc58e52e">TinyTLS::stop</a></div><div class="ttdeci">void stop()</div><div class="ttdef"><b>Definition</b> tinytls.h:137</div></div>
+<div class="ttc" id="aclassTinyTLS_html_ab7a550264ca3f6a1ff42207cfcc04c30"><div class="ttname"><a href="classTinyTLS.html#ab7a550264ca3f6a1ff42207cfcc04c30">TinyTLS::setTrustStore</a></div><div class="ttdeci">void setTrustStore(const tinytls::CertificateStore *store)</div><div class="ttdef"><b>Definition</b> tinytls.h:83</div></div>
 </div><!-- fragment --> </div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="aa6e143bdb4de5b772442c6bd855cdf26" name="aa6e143bdb4de5b772442c6bd855cdf26"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa6e143bdb4de5b772442c6bd855cdf26">&#9670;&#160;</a></span>ClockFn</h2>
@@ -226,7 +228,7 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Creates a client. The random generator is seeded from the platform entropy source. </p>
+<p>Creates a client. <a class="el" href="classTinyTLS.html#a013c97ad7886cdbbecff8d9e8225694f">connect()</a> seeds the random generator. </p>
 
 </div>
 </div>
@@ -257,6 +259,33 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6aca2bae08c87e8e629cdd4cfbda1de6" name="a6aca2bae08c87e8e629cdd4cfbda1de6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6aca2bae08c87e8e629cdd4cfbda1de6">&#9670;&#160;</a></span>addEntropySource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TinyTLS::addEntropySource </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinytls_1_1EntropySource.html">tinytls::EntropySource</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Registers an entropy source in addition to the hardware generator of the board. Boards without a supported generator need one: <a class="el" href="classTinyTLS.html#a013c97ad7886cdbbecff8d9e8225694f">connect()</a> fails with Error::EntropyFailed otherwise. The source must outlive this object. Returns false if too many sources are registered. </p>
+
+</div>
+</div>
 <a id="a24993f99f35cca24d94f714fca841e2d" name="a24993f99f35cca24d94f714fca841e2d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a24993f99f35cca24d94f714fca841e2d">&#9670;&#160;</a></span>attach()</h2>
 

@@ -1,12 +1,7 @@
 var searchData=
 [
-  ['x25519_0',['X25519',['../classtinytls_1_1X25519.html',1,'tinytls']]],
-  ['x25519_2eh_1',['x25519.h',['../x25519_8h.html',1,'']]],
-  ['x25519loworder_2',['X25519LowOrder',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfa520ad522aacb06128d330e934eca4787',1,'tinytls']]],
-  ['x509_2eh_3',['x509.h',['../x509_8h.html',1,'']]],
-  ['x509badcertificate_4',['X509BadCertificate',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfaf82577dfbc007d06dad527012a80cb97',1,'tinytls']]],
-  ['x509badsignature_5',['X509BadSignature',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfafda342b712be3c3e027e1ec3ef013972',1,'tinytls']]],
-  ['x509certverifyfailed_6',['X509CertVerifyFailed',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfa5ca456d54d2ffd1127f7a8b724c12e36',1,'tinytls']]],
-  ['x509full_7',['X509Full',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfaf3cc08cb77b3f1e9f5b8359363e95935',1,'tinytls']]],
-  ['x509unsupported_8',['X509Unsupported',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfab61e3459f5894d24e0549b586dd411b2',1,'tinytls']]]
+  ['wantread_0',['WantRead',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfa990c2dc0ec8fbde16a535a5f52ebd7ec',1,'tinytls']]],
+  ['wantwrite_1',['WantWrite',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfa84f90686d540ec0fcc5a6aa0365d1bf7',1,'tinytls']]],
+  ['wipe_2eh_2',['wipe.h',['../wipe_8h.html',1,'']]],
+  ['write_3',['write',['../classtinytls_1_1Session.html#a4fd22df10c277e60d9e94ef970edb4ea',1,'tinytls::Session::write()'],['../classTinyTLS.html#a47a321f7d060d16e3cbb9ee3feea9e9d',1,'TinyTLS::write(const uint8_t *buf, size_t len)'],['../classTinyTLS.html#a93d36eabc0e8c7cbb758dd8cc9203e7f',1,'TinyTLS::write(uint8_t b)'],['../classClientTransport.html#aead8a0ecdc45763fc938470d5bd14f58',1,'ClientTransport::write()'],['../classSecureClient.html#a1bf1eddd13f8602b30c2487232982dee',1,'SecureClient::write(const uint8_t *buf, size_t len)'],['../classSecureClient.html#ac0ff606ffdc3ed2f977c1cda2945e951',1,'SecureClient::write(uint8_t b)'],['../classtinytls_1_1Transport.html#a48acdb1bdb2d819ba8439e517bd11413',1,'tinytls::Transport::write()']]]
 ];

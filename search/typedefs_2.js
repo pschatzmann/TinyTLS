@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['timefn_0',['TimeFn',['../config_8h.html#af149ceb87d801de41754a91a489cc34c',1,'tinytls']]]
+  ['jitterclock_0',['JitterClock',['../entropy__jitter_8h.html#aa20a234700cad26c7c632f2c0459126a',1,'tinytls']]]
 ];

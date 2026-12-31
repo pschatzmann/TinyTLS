@@ -9,6 +9,8 @@ var searchData=
   ['bignum_2eh_6',['bignum.h',['../bignum_8h.html',1,'']]],
   ['bind_7',['bind',['../classtinytls_1_1Session.html#a6f885b0850c87abe85bfaed6b5787253',1,'tinytls::Session']]],
   ['bitlength_8',['bitLength',['../classtinytls_1_1BigInt.html#a4b9bf99a13c7c795048b94bdfa07fad0',1,'tinytls::BigInt']]],
-  ['blocksize_9',['blocksize',['../classtinytls_1_1Aes.html#a0408a04d232ddcad6df9bcb042bab7fe',1,'tinytls::Aes::BlockSize'],['../classtinytls_1_1ChaCha20.html#a68bf73e44ca2415353996b8903bd2782',1,'tinytls::ChaCha20::BlockSize'],['../classtinytls_1_1Sha256.html#ad643b3f664e3b289e57b20ff14ee796c',1,'tinytls::Sha256::BlockSize']]],
-  ['build_20and_20run_20the_20tests_10',['Build and run the tests',['../md_docs_2testing.html#autotoc_md22',1,'']]]
+  ['blocks_20for_20ssh_9',['Building blocks for SSH',['../md_docs_2ssh.html',1,'']]],
+  ['blocksize_10',['blocksize',['../classtinytls_1_1ChaCha20.html#a68bf73e44ca2415353996b8903bd2782',1,'tinytls::ChaCha20::BlockSize'],['../classtinytls_1_1Sha512.html#a61c63729a44ca38ee5bd87c671ef19c6',1,'tinytls::Sha512::BlockSize'],['../classtinytls_1_1Sha256.html#ad643b3f664e3b289e57b20ff14ee796c',1,'tinytls::Sha256::BlockSize'],['../classtinytls_1_1Aes.html#a0408a04d232ddcad6df9bcb042bab7fe',1,'tinytls::Aes::BlockSize']]],
+  ['build_20and_20run_20the_20tests_11',['Build and run the tests',['../md_docs_2testing.html#build-and-run-the-tests',1,'']]],
+  ['building_20blocks_20for_20ssh_12',['Building blocks for SSH',['../md_docs_2ssh.html',1,'']]]
 ];

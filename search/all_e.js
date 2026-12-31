@@ -1,20 +1,10 @@
 var searchData=
 [
-  ['parse_0',['parse',['../classtinytls_1_1PublicKey.html#ac690b26691a3474a412bdb37ac51ceb6',1,'tinytls::PublicKey::parse()'],['../classtinytls_1_1Certificate.html#adc0806b0069339accbbb6d20ce2cf7f1',1,'tinytls::Certificate::parse()']]],
-  ['peerclosed_1',['peerClosed',['../classtinytls_1_1Session.html#a6690d269d7cba0fc1ac7bd1cdadb317a',1,'tinytls::Session']]],
-  ['peerclosenotify_2',['PeerCloseNotify',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfa4696e85bcc3b06e038aa4ea158406862',1,'tinytls']]],
-  ['pending_3',['pending',['../classtinytls_1_1Session.html#a22f6dbc11324e20576e20a30c613671a',1,'tinytls::Session']]],
-  ['placement_4',['placement',['../md_docs_2platforms.html#autotoc_md9',1,'Memory placement'],['../heap_8h.html#ab4a6708a066308affd0d4b1124df1e57',1,'tinytls::Placement']]],
-  ['platformentropysource_5',['PlatformEntropySource',['../classtinytls_1_1PlatformEntropySource.html',1,'tinytls']]],
-  ['platforms_20and_20memory_6',['Platforms and memory',['../md_docs_2platforms.html',1,'']]],
-  ['poll_7',['poll',['../classtinytls_1_1EntropySource.html#a8094aa47d5aec6c52975e3855d23eb56',1,'tinytls::EntropySource::poll()'],['../classtinytls_1_1PlatformEntropySource.html#a9f3b666f5f86a203a3f64cae35c256c9',1,'tinytls::PlatformEntropySource::poll()']]],
-  ['poly1305_8',['poly1305',['../classtinytls_1_1Poly1305.html',1,'tinytls::Poly1305'],['../classtinytls_1_1Poly1305.html#aa338eca085f56b7659e96073c995d8e5',1,'tinytls::Poly1305::Poly1305()']]],
-  ['poly1305_2eh_9',['poly1305.h',['../poly1305_8h.html',1,'']]],
-  ['position_10',['position',['../classtinytls_1_1DerReader.html#a5b7b969b9de2363438694b43a5f4f70e',1,'tinytls::DerReader']]],
-  ['pow_11',['pow',['../classtinytls_1_1Montgomery.html#a4337c120e7123a1743c1450eafa74795',1,'tinytls::Montgomery']]],
-  ['powmont_12',['powMont',['../classtinytls_1_1Montgomery.html#a0166e1e8144b363d48f505730046e17b',1,'tinytls::Montgomery']]],
-  ['principles_13',['Principles',['../md_docs_2design.html#autotoc_md6',1,'']]],
-  ['protocolversion_14',['ProtocolVersion',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfab2a46d8187e80969a599e3f20f69c40a',1,'tinytls']]],
-  ['psram_15',['Psram',['../heap_8h.html#ab4a6708a066308affd0d4b1124df1e57a26a0ad70370378b999d16891237702d7',1,'tinytls']]],
-  ['publickey_16',['publickey',['../classtinytls_1_1PublicKey.html#a1e06807a44730b3d83ca181d603615a7',1,'tinytls::PublicKey::PublicKey()'],['../classtinytls_1_1X25519.html#a9ed8364d89459d5d433d581e97a2dfdb',1,'tinytls::X25519::publicKey()'],['../classtinytls_1_1Certificate.html#a099ac9a3ef22d9906170a9b75ec1c2fb',1,'tinytls::Certificate::publicKey()'],['../classtinytls_1_1PublicKey.html',1,'tinytls::PublicKey']]]
+  ['ok_0',['ok',['../config_8h.html#ab674b66ade5ccc105c3065b440d2701f',1,'tinytls::ok(Error e)'],['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfaa60852f204ed8028c1c58808b746d115',1,'Oktinytls']]],
+  ['one_1',['one',['../classtinytls_1_1Montgomery.html#aeab411de7f489c9fd902dd4fbd1e00ca',1,'tinytls::Montgomery']]],
+  ['open_2',['open',['../classtinytls_1_1TrafficKeys.html#a3ec98aaf4ce4eb797164342c94929c6a',1,'tinytls::TrafficKeys']]],
+  ['operator_20bool_3',['operator bool',['../classSecureClient.html#a404085c75a686485eec158e691f6cfae',1,'SecureClient']]],
+  ['operator_3d_4',['operator=',['../classtinytls_1_1BigInt.html#a663c749c6d89dcc6734b4fe9928e5410',1,'tinytls::BigInt::operator=()'],['../classtinytls_1_1Sha256.html#a65b663f3fccc00c95258af8349dd411e',1,'tinytls::Sha256::operator=()'],['../classtinytls_1_1Sha512.html#af3204cb54cc35a21e8084c755701f6a3',1,'tinytls::Sha512::operator=()']]],
+  ['operator_5b_5d_5',['operator[]',['../classtinytls_1_1HeapArray.html#a0be812ff66bf70fe2b12c0faf34f0531',1,'tinytls::HeapArray::operator[](size_t i)'],['../classtinytls_1_1HeapArray.html#a5575fae5993eb43c35d3c4aadbd7da07',1,'tinytls::HeapArray::operator[](size_t i) const']]],
+  ['optional_6',['Optional',['../config_8h.html#a61f455face95033b14696702bd6c00daaebb061953c0454b2c8ee7b0ac615ebcd',1,'tinytls']]]
 ];

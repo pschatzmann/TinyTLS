@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['security_0',['Security',['../md_docs_2security.html',1,'']]]
+  ['platforms_20and_20memory_0',['Platforms and memory',['../md_docs_2platforms.html',1,'']]]
 ];

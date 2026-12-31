@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['gcm_0',['Gcm',['../classtinytls_1_1Gcm.html',1,'tinytls']]]
+  ['field25519_0',['Field25519',['../classtinytls_1_1Field25519.html',1,'tinytls']]]
 ];

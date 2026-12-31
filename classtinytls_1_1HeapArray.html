@@ -110,8 +110,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ac91b942ece06f603144a7b0af2c65138"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a61512ec3363c35fc554f34b9a90048f6" id="r_a61512ec3363c35fc554f34b9a90048f6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1HeapArray.html#a61512ec3363c35fc554f34b9a90048f6">inPsram</a> () <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
 <tr class="separator:a61512ec3363c35fc554f34b9a90048f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a56c7ba2b0589331a773dfd3638eebaf6" id="r_a56c7ba2b0589331a773dfd3638eebaf6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1HeapArray.html#a56c7ba2b0589331a773dfd3638eebaf6">wipe</a> ()</td></tr>
-<tr class="separator:a56c7ba2b0589331a773dfd3638eebaf6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab807cd4e1a97e6691d743a10586a1334" id="r_ab807cd4e1a97e6691d743a10586a1334"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1HeapArray.html#ab807cd4e1a97e6691d743a10586a1334">clear</a> ()</td></tr>
+<tr class="separator:ab807cd4e1a97e6691d743a10586a1334"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;<a class="el" href="classtinytls_1_1HeapArray.html#a0bbcd37da8e1f3a26294d2ac26f8d5f6">typename</a> <a class="el" href="classtinytls_1_1HeapArray.html#a0bbcd37da8e1f3a26294d2ac26f8d5f6">T</a>&gt;<br />
@@ -185,6 +185,34 @@ template&lt;<a class="el" href="classtinytls_1_1HeapArray.html">typename</a> <a 
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="ab807cd4e1a97e6691d743a10586a1334" name="ab807cd4e1a97e6691d743a10586a1334"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab807cd4e1a97e6691d743a10586a1334">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;<a class="el" href="classtinytls_1_1HeapArray.html">typename</a> <a class="el" href="classtinytls_1_1HeapArray.html">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinytls_1_1HeapArray.html">void</a> <a class="el" href="classtinytls_1_1HeapArray.html">tinytls::HeapArray</a>&lt; <a class="el" href="classtinytls_1_1HeapArray.html">T</a> &gt;::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Overwrites all elements with zero bytes. Unlike std::vector::clear(), the size does not change. </p>
+
+</div>
+</div>
 <a id="a682b31c27e9caa55078ac385156bbb3f" name="a682b31c27e9caa55078ac385156bbb3f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a682b31c27e9caa55078ac385156bbb3f">&#9670;&#160;</a></span>data() <span class="overload">[1/2]</span></h2>
 
@@ -352,34 +380,6 @@ template&lt;<a class="el" href="classtinytls_1_1HeapArray.html">typename</a> <a 
 </table>
 </div><div class="memdoc">
 <p>Number of elements. </p>
-
-</div>
-</div>
-<a id="a56c7ba2b0589331a773dfd3638eebaf6" name="a56c7ba2b0589331a773dfd3638eebaf6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a56c7ba2b0589331a773dfd3638eebaf6">&#9670;&#160;</a></span>wipe()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;<a class="el" href="classtinytls_1_1HeapArray.html">typename</a> <a class="el" href="classtinytls_1_1HeapArray.html">T</a> &gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtinytls_1_1HeapArray.html">void</a> <a class="el" href="classtinytls_1_1HeapArray.html">tinytls::HeapArray</a>&lt; <a class="el" href="classtinytls_1_1HeapArray.html">T</a> &gt;::wipe </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Sets every element to zero (bytes; the elements are overwritten). </p>
 
 </div>
 </div>

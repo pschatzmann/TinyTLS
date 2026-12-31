@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['x25519_0',['X25519',['../classtinytls_1_1X25519.html',1,'tinytls']]]
+  ['rammemory_0',['RamMemory',['../classtinytls_1_1RamMemory.html',1,'tinytls']]],
+  ['rsapublickey_1',['RsaPublicKey',['../classtinytls_1_1RsaPublicKey.html',1,'tinytls']]]
 ];

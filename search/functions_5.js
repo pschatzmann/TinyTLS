@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['finish_0',['finish',['../classtinytls_1_1Hmac.html#a8acd638b98fa3ddb72c556c64f2f1f73',1,'tinytls::Hmac::finish()'],['../classtinytls_1_1Poly1305.html#a817bb8097fb7e1b4166e854cf8f9bf54',1,'tinytls::Poly1305::finish()'],['../classtinytls_1_1Sha256.html#ab323be62e72f1f3317ab670af654d6d7',1,'tinytls::Sha256::finish()']]],
-  ['frombytes_1',['fromBytes',['../classtinytls_1_1BigInt.html#abd1361dbd4c101d3905e54ff4b1b70db',1,'tinytls::BigInt']]]
+  ['fill_0',['fill',['../classtinytls_1_1JitterEntropySource.html#a45cffc2ea5e488ccd7b95668c21fa447',1,'tinytls::JitterEntropySource::fill()'],['../classtinytls_1_1StdEntropySource.html#a5872cb2b8af0d6c3784af64cc08de0ac',1,'tinytls::StdEntropySource::fill()'],['../classtinytls_1_1HardwareEntropySource.html#ab5b611adae0b27f466eb412f1b004e0f',1,'tinytls::HardwareEntropySource::fill()']]],
+  ['finish_1',['finish',['../classtinytls_1_1Hmac.html#a8acd638b98fa3ddb72c556c64f2f1f73',1,'tinytls::Hmac::finish()'],['../classtinytls_1_1Poly1305.html#a817bb8097fb7e1b4166e854cf8f9bf54',1,'tinytls::Poly1305::finish()'],['../classtinytls_1_1Sha256.html#ab323be62e72f1f3317ab670af654d6d7',1,'tinytls::Sha256::finish()'],['../classtinytls_1_1Sha512.html#abb7b574082366d302199f4fa1c0dd432',1,'tinytls::Sha512::finish()']]],
+  ['frombytes_2',['fromBytes',['../classtinytls_1_1BigInt.html#abd1361dbd4c101d3905e54ff4b1b70db',1,'tinytls::BigInt']]]
 ];

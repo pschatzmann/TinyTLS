@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['tinytls_0',['TinyTLS',['../classTinyTLS.html',1,'']]],
-  ['traffickeys_1',['TrafficKeys',['../classtinytls_1_1TrafficKeys.html',1,'tinytls']]],
-  ['transport_2',['Transport',['../classtinytls_1_1Transport.html',1,'tinytls']]]
+  ['poly1305_0',['Poly1305',['../classtinytls_1_1Poly1305.html',1,'tinytls']]],
+  ['publickey_1',['PublicKey',['../classtinytls_1_1PublicKey.html',1,'tinytls']]]
 ];

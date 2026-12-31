@@ -81,32 +81,23 @@ $(function() {
 <div class="contents">
 <div class="textblock"><code>#include &lt;string.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="config_8h_source.html">config.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="entropy__platform_8h_source.html">entropy_platform.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="entropy__source_8h_source.html">entropy_source.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="heap_8h_source.html">heap.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="sha256_8h_source.html">sha256.h</a>&quot;</code><br />
-<code>#include &lt;memory&gt;</code><br />
-<code>#include &lt;random&gt;</code><br />
+<code>#include &quot;<a class="el" href="wipe_8h_source.html">wipe.h</a>&quot;</code><br />
 </div>
 <p><a href="entropy_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1EntropySource.html">tinytls::EntropySource</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface for a source of entropy.  <a href="classtinytls_1_1EntropySource.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1PlatformEntropySource.html">tinytls::PlatformEntropySource</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classtinytls_1_1Entropy.html" title="Entropy pool that mixes several sources through SHA-256.">Entropy</a> source backed by the platform random number generator.  <a href="classtinytls_1_1PlatformEntropySource.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Entropy.html">tinytls::Entropy</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classtinytls_1_1Entropy.html" title="Entropy pool that mixes several sources through SHA-256.">Entropy</a> pool that mixes several sources through SHA-256.  <a href="classtinytls_1_1Entropy.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Entropy pool that mixes several entropy sources with SHA-256.</p>
-<p>The default platform source is registered by the constructor:</p><ul>
-<li>ESP32: hardware RNG (esp_fill_random)</li>
-<li>other Arduino: WEAK fallback (micros() and floating ADC noise). Register a stronger source with addSource() for production use.</li>
-<li>desktop/tests: std::random_device (also with the Arduino emulator) </li>
-</ul>
+<p>The constructor registers the platform source, which reads the hardware random number generator of the board. On a board without a supported generator the platform source fails, and so does the pool until the application registers a source of its own with addSource(). See <a class="el" href="entropy__platform_8h.html">entropy_platform.h</a> for the list. </p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

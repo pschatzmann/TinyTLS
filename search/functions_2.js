@@ -7,7 +7,7 @@ var searchData=
   ['chainverifier_4',['ChainVerifier',['../classtinytls_1_1ChainVerifier.html#a431d0dad4f70651b0a7ae5559e64b377',1,'tinytls::ChainVerifier']]],
   ['cipher_5',['cipher',['../classtinytls_1_1TrafficKeys.html#a738094551c1979045855e24ee766f85d',1,'tinytls::TrafficKeys']]],
   ['ciphersuite_6',['ciphersuite',['../classtinytls_1_1Session.html#afa9b88984194281f81dc20c736e6fb86',1,'tinytls::Session::cipherSuite()'],['../classTinyTLS.html#aeb5d7a1edc77c913ff257f388514da45',1,'TinyTLS::cipherSuite()'],['../classSecureClient.html#ad4f90aa9f8890254b59490b783a3087a',1,'SecureClient::cipherSuite()']]],
-  ['clear_7',['clear',['../classtinytls_1_1PublicKey.html#a079b572f71f2f90b8e8d06ab2fa24873',1,'tinytls::PublicKey']]],
+  ['clear_7',['clear',['../classtinytls_1_1Ed25519.html#a68f70f02867da034cfbc5f4852a9e840',1,'tinytls::Ed25519::clear()'],['../classtinytls_1_1HeapArray.html#ab807cd4e1a97e6691d743a10586a1334',1,'tinytls::HeapArray::clear()'],['../classtinytls_1_1PublicKey.html#a079b572f71f2f90b8e8d06ab2fa24873',1,'tinytls::PublicKey::clear()']]],
   ['client_8',['client',['../classClientTransport.html#aa03222491f4072a022da3131387e5f54',1,'ClientTransport::client()'],['../classSecureClient.html#a6c897cd68c99e282fb99d2cfba75941d',1,'SecureClient::client()']]],
   ['clienttransport_9',['ClientTransport',['../classClientTransport.html#a85cb22a267b5aa55ee00e287e5cd45fd',1,'ClientTransport']]],
   ['closenotify_10',['closeNotify',['../classtinytls_1_1Session.html#a64babfbfc17dd0f6ea0fd48e4753f433',1,'tinytls::Session']]],

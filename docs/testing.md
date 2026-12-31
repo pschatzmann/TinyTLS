@@ -1,16 +1,91 @@
 # Testing and fuzzing
 
+## Dependencies
+
+The library itself has no dependencies. The tests need:
+
+| Dependency | Version | Used for |
+|------------|---------|----------|
+| C++ compiler (GCC or Clang) | C++11 | building the tests |
+| CMake, including CTest | 3.14 or later | build and test runner |
+| Build tool (Make or Ninja) | any | called by CMake |
+| `openssl` command | 3.0 or later | reference TLS 1.3 server, test certificates and signatures |
+| POSIX system with `sh` | | the end-to-end tests use `fork()` and BSD sockets |
+
+Only the command line tool of OpenSSL is needed, not its development headers. No
+test framework has to be installed; `tests/test_main.h` contains a small one.
+
+**Debian, Ubuntu, Raspberry Pi OS**
+
+```bash
+sudo apt update
+sudo apt install build-essential cmake openssl
+```
+
+**Fedora**
+
+```bash
+sudo dnf install gcc-c++ make cmake openssl
+```
+
+**Arch Linux**
+
+```bash
+sudo pacman -S --needed base-devel cmake openssl
+```
+
+**macOS** (with [Homebrew](https://brew.sh))
+
+```bash
+xcode-select --install
+brew install cmake openssl@3
+export PATH="$(brew --prefix openssl@3)/bin:$PATH"
+```
+
+The `export` is required, because macOS ships LibreSSL as `openssl`. Run it in the
+same shell before you configure and run the tests.
+
+**Windows.** Use [WSL](https://learn.microsoft.com/windows/wsl/install)
+(`wsl --install`) and follow the Ubuntu instructions inside it.
+
+Check the versions:
+
+```bash
+c++ --version && cmake --version && openssl version
+```
+
+If `openssl` is missing, CMake prints a warning and builds only the known-answer
+tests. If you install it later, configure again in a new build directory.
+
+Optional tools:
+
+| Tool | Used for | Debian/Ubuntu | Fedora | macOS |
+|------|----------|---------------|--------|-------|
+| Sanitizer runtimes | [sanitizer builds](#fuzzing) | included with GCC | `sudo dnf install libasan libubsan` | included with Clang |
+| Python 3 | `tests/tools/make_tables.py`, which prints the SHA-512 and Ed25519 tables | `sudo apt install python3` | `sudo dnf install python3` | `brew install python` |
+| Doxygen | API reference | `sudo apt install doxygen` | `sudo dnf install doxygen` | `brew install doxygen` |
+
 ## Build and run the tests
 
-Tests use CMake and CTest. The end-to-end tests need the `openssl` command. It
-serves as the reference TLS 1.3 server, and it creates the test PKI (an ECDSA and
-an RSA chain, plus signed messages) at configure time.
+CMake creates the test PKI (an ECDSA and an RSA chain, Ed25519 keys and signed
+messages) at configure time.
 
 ```bash
 cmake -S . -B build
-cmake --build build
-cd build && ctest --output-on-failure
+cmake --build build -j4
+ctest --test-dir build -j4 --output-on-failure
 ```
+
+`ctest --test-dir` needs CMake 3.20. With an older version, run `ctest` inside the
+`build` directory.
+
+| CTest entry | Content |
+|-------------|---------|
+| `unit_crypto` | known-answer tests of the hashes and ciphers, tests of the entropy sources |
+| `curve25519` | X25519, Ed25519 and field arithmetic: RFC vectors, invalid input, comparison with OpenSSL |
+| `x509` | certificate parsing and chain validation |
+| `tls13_openssl` | TLS connections to `openssl s_server` |
+| `fuzz_parsers` | short fuzzer run |
 
 Set `-DTINYTLS_BUILD_TESTS=OFF` to skip the tests.
 

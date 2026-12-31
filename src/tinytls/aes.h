@@ -7,6 +7,7 @@
 
 #include <string.h>
 #include "config.h"
+#include "wipe.h"
 
 namespace tinytls {
 
@@ -55,7 +56,7 @@ class Aes {
   /** Creates a cipher without a key. */
   Aes() : rounds_(0) { memset(rk_, 0, sizeof(rk_)); }
 
-  ~Aes() { memset(rk_, 0, sizeof(rk_)); }
+  ~Aes() { secureWipe(rk_, sizeof(rk_)); }
 
   /** Expands the key. keybits must be 128 or 256. */
   bool setKey(const uint8_t *key, unsigned keybits) {
@@ -105,8 +106,8 @@ class Aes {
       addRoundKey(s, rk_ + 4 * round);
     }
     memcpy(out, s, 16);
-    memset(s, 0, sizeof(s));
-    memset(t, 0, sizeof(t));
+    secureWipe(s, sizeof(s));
+    secureWipe(t, sizeof(t));
   }
 
  private:

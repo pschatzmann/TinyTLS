@@ -6,7 +6,8 @@
 
 #include <string.h>
 #include "config.h"
-#include "heap.h"
+#include "field25519.h"
+#include "wipe.h"
 
 namespace tinytls {
 
@@ -19,6 +20,7 @@ namespace tinytls {
  * which a low-order peer key produces. The caller must reject that case.
  *
  * Scalars are clamped as the RFC requires, so any 32 random bytes are a valid private key.
+ * The class does not allocate memory.
  *
  * @code
  * X25519 x;
@@ -36,60 +38,52 @@ class X25519 {
    * which indicates a low-order input that must be rejected.
    */
   bool scalarmult(uint8_t q[32], const uint8_t n[32], const uint8_t p[32]) {
-    uint8_t z[32];
-    // Field workspace on the heap: x[80] followed by the six field elements a..f.
-    HeapArray<int64_t> work(80 + 6 * 16);
-    int64_t *x = work.data();
-    int64_t *a = x + 80, *b = a + 16, *c = b + 16, *d = c + 16, *e = d + 16, *f = e + 16;
-    memcpy(z, n, 31);
-    z[31] = (uint8_t)((n[31] & 127) | 64);
-    z[0] &= 248;
+    struct {
+      uint8_t z[32];
+      Field25519::Element x, a, b, c, d, e, f;
+    } w;
+    memcpy(w.z, n, 32);
+    w.z[31] = (uint8_t)((w.z[31] & 127) | 64);
+    w.z[0] &= 248;
 
-    unpack(x, p);
-    for (int i = 0; i < 16; i++) {
-      b[i] = x[i];
-      d[i] = a[i] = c[i] = 0;
-    }
-    a[0] = d[0] = 1;
+    fe_.unpack(w.x, p);
+    fe_.set(w.a, 1);
+    w.b = w.x;
+    fe_.set(w.c, 0);
+    fe_.set(w.d, 1);
 
     for (int i = 254; i >= 0; --i) {
-      int r = (z[i >> 3] >> (i & 7)) & 1;
-      sel(a, b, r);
-      sel(c, d, r);
-      add(e, a, c);
-      sub(a, a, c);
-      add(c, b, d);
-      sub(b, b, d);
-      mul(d, e, e);
-      mul(f, a, a);
-      mul(a, c, a);
-      mul(c, b, e);
-      add(e, a, c);
-      sub(a, a, c);
-      mul(b, a, a);
-      sub(c, d, f);
-      mul(a, c, a121665());
-      add(a, a, d);
-      mul(c, c, a);
-      mul(a, d, f);
-      mul(d, b, x);
-      mul(b, e, e);
-      sel(a, b, r);
-      sel(c, d, r);
+      int r = (w.z[i >> 3] >> (i & 7)) & 1;
+      fe_.swap(w.a, w.b, r);
+      fe_.swap(w.c, w.d, r);
+      fe_.add(w.e, w.a, w.c);
+      fe_.sub(w.a, w.a, w.c);
+      fe_.add(w.c, w.b, w.d);
+      fe_.sub(w.b, w.b, w.d);
+      fe_.sqr(w.d, w.e);
+      fe_.sqr(w.f, w.a);
+      fe_.mul(w.a, w.c, w.a);
+      fe_.mul(w.c, w.b, w.e);
+      fe_.add(w.e, w.a, w.c);
+      fe_.sub(w.a, w.a, w.c);
+      fe_.sqr(w.b, w.a);
+      fe_.sub(w.c, w.d, w.f);
+      fe_.mulA24(w.a, w.c);
+      fe_.add(w.a, w.a, w.d);
+      fe_.mul(w.c, w.c, w.a);
+      fe_.mul(w.a, w.d, w.f);
+      fe_.mul(w.d, w.b, w.x);
+      fe_.sqr(w.b, w.e);
+      fe_.swap(w.a, w.b, r);
+      fe_.swap(w.c, w.d, r);
     }
-    for (int i = 0; i < 16; i++) {
-      x[i + 16] = a[i];
-      x[i + 32] = c[i];
-      x[i + 48] = b[i];
-      x[i + 64] = d[i];
-    }
-    inv(x + 32, x + 32);
-    mul(x + 16, x + 16, x + 32);
-    pack(q, x + 16);
+    fe_.invert(w.c, w.c);
+    fe_.mul(w.a, w.a, w.c);
+    fe_.pack(q, w.a);
 
     uint8_t acc = 0;
     for (int i = 0; i < 32; i++) acc |= q[i];
-    memset(z, 0, sizeof(z));
+    secureWipe(&w, sizeof(w));
     return acc != 0;
   }
 
@@ -100,88 +94,7 @@ class X25519 {
   }
 
  private:
-  typedef int64_t Gf[16];
-
-  const Gf &a121665() const {
-    static const Gf value = {0xDB41, 1};
-    return value;
-  }
-
-  void car(Gf o) const {
-    for (int i = 0; i < 16; i++) {
-      o[i] += (1LL << 16);
-      int64_t c = o[i] >> 16;
-      o[(i + 1) * (i < 15)] += c - 1 + 37 * (c - 1) * (i == 15);
-      o[i] -= c * (1LL << 16);  // multiplication: left-shifting a negative value is undefined before C++20
-    }
-  }
-
-  void sel(Gf p, Gf q, int b) const {
-    int64_t c = ~(b - 1);
-    for (int i = 0; i < 16; i++) {
-      int64_t t = c & (p[i] ^ q[i]);
-      p[i] ^= t;
-      q[i] ^= t;
-    }
-  }
-
-  void unpack(int64_t *o, const uint8_t n[32]) const {
-    for (int i = 0; i < 16; i++) o[i] = n[2 * i] + ((int64_t)n[2 * i + 1] << 8);
-    o[15] &= 0x7fff;
-  }
-
-  void pack(uint8_t o[32], const Gf n) const {
-    Gf m, t;
-    for (int i = 0; i < 16; i++) t[i] = n[i];
-    car(t);
-    car(t);
-    car(t);
-    for (int j = 0; j < 2; j++) {
-      m[0] = t[0] - 0xffed;
-      for (int i = 1; i < 15; i++) {
-        m[i] = t[i] - 0xffff - ((m[i - 1] >> 16) & 1);
-        m[i - 1] &= 0xffff;
-      }
-      m[15] = t[15] - 0x7fff - ((m[14] >> 16) & 1);
-      int b = (int)((m[15] >> 16) & 1);
-      m[14] &= 0xffff;
-      sel(t, m, 1 - b);
-    }
-    for (int i = 0; i < 16; i++) {
-      o[2 * i] = (uint8_t)(t[i] & 0xff);
-      o[2 * i + 1] = (uint8_t)(t[i] >> 8);
-    }
-  }
-
-  void mul(Gf o, const Gf a, const Gf b) const {
-    int64_t t[31];
-    memset(t, 0, sizeof(t));
-    for (int i = 0; i < 16; i++) {
-      for (int j = 0; j < 16; j++) t[i + j] += a[i] * b[j];
-    }
-    for (int i = 0; i < 15; i++) t[i] += 38 * t[i + 16];
-    for (int i = 0; i < 16; i++) o[i] = t[i];
-    car(o);
-    car(o);
-  }
-
-  void add(Gf o, const Gf a, const Gf b) const {
-    for (int i = 0; i < 16; i++) o[i] = a[i] + b[i];
-  }
-
-  void sub(Gf o, const Gf a, const Gf b) const {
-    for (int i = 0; i < 16; i++) o[i] = a[i] - b[i];
-  }
-
-  void inv(Gf o, const Gf i) const {
-    Gf c;
-    for (int a = 0; a < 16; a++) c[a] = i[a];
-    for (int a = 253; a >= 0; a--) {
-      mul(c, c, c);
-      if (a != 2 && a != 4) mul(c, c, i);
-    }
-    for (int a = 0; a < 16; a++) o[a] = c[a];
-  }
+  Field25519 fe_;
 };
 
 }  // namespace tinytls

@@ -9,6 +9,7 @@
 #include "config.h"
 #include "entropy.h"
 #include "sha256.h"
+#include "wipe.h"
 
 namespace tinytls {
 
@@ -37,7 +38,7 @@ class Drbg {
   Drbg() : seeded_(false) { memset(key_, 0, sizeof(key_)); }
 
   /** Wipes the key. */
-  ~Drbg() { memset(key_, 0, sizeof(key_)); }
+  ~Drbg() { secureWipe(key_, sizeof(key_)); }
 
   Drbg(const Drbg &) = delete;
   Drbg &operator=(const Drbg &) = delete;
@@ -50,7 +51,7 @@ class Drbg {
     h.update(material, sizeof(material));
     if (custom && len) h.update(custom, len);
     h.finish(key_);
-    memset(material, 0, sizeof(material));
+    secureWipe(material, sizeof(material));
     seeded_ = true;
     return true;
   }

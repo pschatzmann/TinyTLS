@@ -9,6 +9,7 @@
 #include "config.h"
 #include "heap.h"
 #include "sha256.h"
+#include "wipe.h"
 
 namespace tinytls {
 
@@ -36,7 +37,7 @@ class Hmac {
   /** Starts an HMAC computation with the given key. */
   Hmac(const uint8_t *key, size_t key_len) { start(key, key_len); }
 
-  ~Hmac() { memset(opad_, 0, sizeof(opad_)); }
+  ~Hmac() { secureWipe(opad_, sizeof(opad_)); }
 
   /** Restarts the computation with a new key. */
   void start(const uint8_t *key, size_t key_len) {
@@ -55,7 +56,7 @@ class Hmac {
     }
     inner_.reset();
     inner_.update(pad_, sizeof(pad_));
-    memset(pad_, 0, sizeof(pad_));
+    secureWipe(pad_, sizeof(pad_));
   }
 
   /** Feeds data into the MAC. */
@@ -138,7 +139,7 @@ class Hkdf {
       done += n;
       counter++;
     }
-    memset(t, 0, sizeof(t));
+    secureWipe(t, sizeof(t));
     return true;
   }
 
@@ -166,7 +167,7 @@ class Hkdf {
     uint8_t prk[32];
     memcpy(prk, secret, 32);
     bool rc = expand(prk, info, p, out, out_len);
-    memset(prk, 0, sizeof(prk));
+    secureWipe(prk, sizeof(prk));
     return rc;
   }
 

@@ -8,6 +8,7 @@
 #include "chacha20.h"
 #include "config.h"
 #include "poly1305.h"
+#include "wipe.h"
 
 namespace tinytls {
 
@@ -37,7 +38,7 @@ class ChaCha20Poly1305 {
   /** Creates a context without a key. */
   ChaCha20Poly1305() { memset(key_, 0, sizeof(key_)); }
 
-  ~ChaCha20Poly1305() { memset(key_, 0, sizeof(key_)); }
+  ~ChaCha20Poly1305() { secureWipe(key_, sizeof(key_)); }
 
   /** Stores the 256-bit key. */
   void setKey(const uint8_t key[32]) { memcpy(key_, key, 32); }
@@ -50,7 +51,7 @@ class ChaCha20Poly1305 {
     ChaCha20 cipher;
     cipher.crypt(key_, nonce, 1, length, input, output);
     computeTag(otk, aad, aad_len, output, length, tag);
-    memset(otk, 0, sizeof(otk));
+    secureWipe(otk, sizeof(otk));
   }
 
   /** Verifies the tag in constant time, then decrypts. On failure the output is zeroed. */
@@ -60,7 +61,7 @@ class ChaCha20Poly1305 {
     uint8_t otk[32], expected[16];
     oneTimeKey(nonce, otk);
     computeTag(otk, aad, aad_len, input, length, expected);
-    memset(otk, 0, sizeof(otk));
+    secureWipe(otk, sizeof(otk));
     uint8_t diff = 0;
     for (int i = 0; i < 16; i++) diff |= (uint8_t)(expected[i] ^ tag[i]);
     if (diff != 0) {

@@ -24,6 +24,7 @@
 #include "transport.h"
 #include "x25519.h"
 #include "x509.h"
+#include "wipe.h"
 
 namespace tinytls {
 
@@ -53,9 +54,9 @@ class TrafficKeys {
 
   /** Wipes the key material. */
   ~TrafficKeys() {
-    memset(secret_, 0, sizeof(secret_));
-    memset(key_, 0, sizeof(key_));
-    memset(iv_, 0, sizeof(iv_));
+    secureWipe(secret_, sizeof(secret_));
+    secureWipe(key_, sizeof(key_));
+    secureWipe(iv_, sizeof(iv_));
   }
 
   TrafficKeys(const TrafficKeys &) = delete;
@@ -112,9 +113,9 @@ class TrafficKeys {
 
   /** Clears the state; the keys become inactive. */
   void reset() {
-    memset(secret_, 0, sizeof(secret_));
-    memset(key_, 0, sizeof(key_));
-    memset(iv_, 0, sizeof(iv_));
+    secureWipe(secret_, sizeof(secret_));
+    secureWipe(key_, sizeof(key_));
+    secureWipe(iv_, sizeof(iv_));
     active_ = false;
     seq_ = 0;
   }
@@ -541,7 +542,7 @@ inline Error Session::buildClientHello() {
   memcpy(client_random_, rnd, 32);
   memcpy(session_id_, rnd + 32, 32);
   memcpy(x_priv_, rnd + 64, 32);
-  memset(rnd, 0, sizeof(rnd));
+  secureWipe(rnd, sizeof(rnd));
   X25519 x25519;
   if (!x25519.publicKey(x_priv_, x_pub_)) return Error::X25519LowOrder;
 
@@ -602,7 +603,7 @@ inline Error Session::buildClientHello() {
   m[3] = (uint8_t)(o - 4);
   transcript_.update(m, o);
   Error rc = sendRecord(kTypeHandshake, m, o);
-  m_store.wipe();
+  m_store.clear();
   return rc;
 }
 
@@ -662,7 +663,9 @@ inline Error Session::processServerHello(const uint8_t *m, size_t mlen) {
           *c_hs = ks + 160, *s_hs = ks + 192, *shared = ks + 224;
   memset(zeros, 0, 32);
   X25519 x25519;
-  if (!x25519.scalarmult(shared, x_priv_, server_pub)) return Error::BadServerHello;
+  bool shared_ok = x25519.scalarmult(shared, x_priv_, server_pub);
+  secureWipe(x_priv_, sizeof(x_priv_));  // single use
+  if (!shared_ok) return Error::BadServerHello;
 
   // Key schedule (RFC 8446 section 7.1) without PSK.
   transcript_.update(m, mlen);
@@ -677,7 +680,7 @@ inline Error Session::processServerHello(const uint8_t *m, size_t mlen) {
   hkdf_.expandLabel(s_hs, "finished", nullptr, 0, finished_key_s_, 32);
   Error rc = tx_keys_.install(cipher, c_hs) ? Error::Ok : Error::Internal;
   if (rc == Error::Ok) rc = rx_keys_.install(cipher, s_hs) ? Error::Ok : Error::Internal;
-  ks_.wipe();
+  ks_.clear();
   return rc;
 }
 
@@ -789,7 +792,7 @@ inline Error Session::deriveApplicationKeys(const uint8_t th_sf[32]) {
     tx_keys_.install(cipher_, c_ap);
     rx_keys_.install(cipher_, s_ap);
   }
-  ks_.wipe();
+  ks_.clear();
   return rc;
 }
 
@@ -886,9 +889,9 @@ inline Error Session::handshake() {
         if (rc != Error::Ok) return rc;
         handshake_complete_ = true;
         state_ = State::Done;
-        memset(handshake_secret_, 0, sizeof(handshake_secret_));
-        memset(finished_key_c_, 0, sizeof(finished_key_c_));
-        memset(finished_key_s_, 0, sizeof(finished_key_s_));
+        secureWipe(handshake_secret_, sizeof(handshake_secret_));
+        secureWipe(finished_key_c_, sizeof(finished_key_c_));
+        secureWipe(finished_key_s_, sizeof(finished_key_s_));
         return Error::Ok;
 
       case State::Done:

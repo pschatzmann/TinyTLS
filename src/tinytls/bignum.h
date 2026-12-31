@@ -51,7 +51,7 @@ class BigInt {
     size_t limbs = (len + 3) / 4;
     if (limbs == 0) limbs = 1;
     if (limbs > MaxLimbs) return false;
-    limb_.wipe();
+    limb_.clear();
     n_ = limbs;
     for (size_t i = 0; i < len; i++) {
       size_t bit = len - 1 - i;
@@ -203,7 +203,7 @@ class Montgomery {
     const size_t k = k_;
     const uint32_t *n = m_.limb_.data();
     uint32_t *t = scratch_.data();
-    scratch_.wipe();
+    scratch_.clear();
     for (size_t i = 0; i < k; i++) {
       uint32_t bi = i < b.n_ ? b.limb_[i] : 0;
       uint64_t c = 0;

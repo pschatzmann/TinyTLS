@@ -54,3 +54,12 @@ openssl dgst -sha256 -sign rsa_leaf.key -sigopt rsa_padding_mode:pss \
 openssl pkey -in ec_leaf.key -pubout -outform DER -out ec_leaf_spki.der
 openssl pkey -in rsa_leaf.key -pubout -outform DER -out rsa_leaf_spki.der
 echo "PKI ready in $OUT"
+
+# Ed25519 keys and signatures over messages around the SHA-512 block boundaries.
+for n in 0 1 32 47 48 63 64 111 112 200 1023; do
+  openssl genpkey -algorithm ed25519 -outform DER -out "ed_$n.key" 2>/dev/null
+  openssl pkey -inform DER -in "ed_$n.key" -pubout -outform DER -out "ed_$n.pub" 2>/dev/null
+  cat ec_root.pem ec_int.pem | head -c "$n" > "ed_$n.msg"
+  openssl pkeyutl -sign -rawin -keyform DER -inkey "ed_$n.key" -in "ed_$n.msg" -out "ed_$n.sig" 2>/dev/null \
+    || rm -f "ed_$n.sig"
+done

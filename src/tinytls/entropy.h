@@ -2,101 +2,22 @@
  * @file entropy.h
  * Entropy pool that mixes several entropy sources with SHA-256.
  *
- * The default platform source is registered by the constructor:
- *   - ESP32:          hardware RNG (esp_fill_random)
- *   - other Arduino:  WEAK fallback (micros() and floating ADC noise). Register
- *                     a stronger source with addSource() for production use.
- *   - desktop/tests:  std::random_device (also with the Arduino emulator)
+ * The constructor registers the platform source, which reads the hardware random
+ * number generator of the board. On a board without a supported generator the
+ * platform source fails, and so does the pool until the application registers a
+ * source of its own with addSource(). See entropy_platform.h for the list.
  */
 #pragma once
 
 #include <string.h>
 #include "config.h"
+#include "entropy_platform.h"
+#include "entropy_source.h"
 #include "heap.h"
 #include "sha256.h"
-
-// A real Arduino board uses its hardware sources. Desktop builds with the Arduino
-// emulator can define ARDUINO too, but have no analog pins: use std::random_device.
-#if defined(ARDUINO) && !defined(__linux__) && !defined(__APPLE__) && !defined(_WIN32)
-#define TINYTLS_ARDUINO_DEVICE 1
-#endif
-
-#if defined(TINYTLS_ARDUINO_DEVICE)
-#include <Arduino.h>
-#if defined(ESP32)
-#include <esp_system.h>
-#endif
-#else
-#include <memory>
-#include <random>
-#endif
+#include "wipe.h"
 
 namespace tinytls {
-
-/**
- * @brief Interface for a source of entropy.
- *
- * Implement poll() to supply random bytes from hardware, a sensor or application
- * data, and register the source with Entropy::addSource(). The source must
- * outlive the Entropy pool that uses it.
- *
- * @code
- * class AdcSource : public tinytls::EntropySource {
- *  public:
- *   bool poll(uint8_t *out, size_t len, size_t *olen) override { // ... return true; }
- * };
- * @endcode
- */
-class EntropySource {
- public:
-  virtual ~EntropySource() {}
-
-  /** Writes up to len bytes to out and reports the count in olen. Returns true on success. */
-  virtual bool poll(uint8_t *out, size_t len, size_t *olen) = 0;
-};
-
-/**
- * @brief Entropy source backed by the platform random number generator.
- *
- * Behaviour per platform:
- * - ESP32 (Arduino): the hardware RNG through esp_fill_random().
- * - Other Arduino boards: a WEAK fallback that mixes micros() and floating analog
- *   pin noise. Add a stronger source with Entropy::addSource() before generating
- *   keys in production.
- * - Desktop and tests: std::random_device.
- *
- * The Entropy pool owns one instance and registers it automatically.
- */
-class PlatformEntropySource : public EntropySource {
- public:
-  bool poll(uint8_t *output, size_t len, size_t *olen) override {
-#if defined(TINYTLS_ARDUINO_DEVICE) && defined(ESP32)
-    esp_fill_random(output, len);
-#elif defined(TINYTLS_ARDUINO_DEVICE)
-    for (size_t i = 0; i < len; i++) {
-      uint32_t t = micros();
-      uint32_t noise = (uint32_t)analogRead(A0) ^ ((uint32_t)analogRead(A1) << 10);
-      state_ ^= t + 0x9E3779B9u + (state_ << 6) + (state_ >> 2) + noise;
-      state_ ^= state_ << 13;
-      state_ ^= state_ >> 17;
-      state_ ^= state_ << 5;
-      output[i] = (uint8_t)(state_ >> 11);
-    }
-#else
-    for (size_t i = 0; i < len; i++) output[i] = (uint8_t)(*rd_)();
-#endif
-    if (olen) *olen = len;
-    return true;
-  }
-
- private:
-#if defined(TINYTLS_ARDUINO_DEVICE)
-  // ESP32 uses esp_fill_random() and needs no state. Other Arduino boards use this weak fallback.
-  uint32_t state_ = 0x9E3779B9u;
-#else
-  std::unique_ptr<std::random_device> rd_{new std::random_device()};  ///< Heap-allocated.
-#endif
-};
 
 /**
  * @brief Entropy pool that mixes several sources through SHA-256.
@@ -119,7 +40,7 @@ class Entropy {
   }
 
   /** Wipes the pool. */
-  ~Entropy() { memset(pool_, 0, sizeof(pool_)); }
+  ~Entropy() { secureWipe(pool_, sizeof(pool_)); }
 
   Entropy(const Entropy &) = delete;
   Entropy &operator=(const Entropy &) = delete;
@@ -136,7 +57,7 @@ class Entropy {
     return true;
   }
 
-  /** Fills out with entropy-derived bytes. Returns false if every source failed. */
+  /** Fills out with entropy-derived bytes. Returns false if every source failed or delivered nothing. */
   bool getBytes(uint8_t *out, size_t len) {
     if (!gather()) return false;
     size_t done = 0;
@@ -152,9 +73,9 @@ class Entropy {
       memcpy(next_, pool_, 32);
       memcpy(next_ + 32, block_, 32);
       hash_.digest(next_, sizeof(next_), pool_);
-      memset(block_, 0, sizeof(block_));
-      memset(msg_, 0, sizeof(msg_));
-      memset(next_, 0, sizeof(next_));
+      secureWipe(block_, sizeof(block_));
+      secureWipe(msg_, sizeof(msg_));
+      secureWipe(next_, sizeof(next_));
     }
     return true;
   }
@@ -178,12 +99,12 @@ class Entropy {
       size_t want = sources_[i].threshold ? sources_[i].threshold : 32;
       if (want > MaxBlock) want = MaxBlock;
       size_t olen = 0;
-      if (sources_[i].source->poll(buf, want, &olen)) {
+      if (sources_[i].source->poll(buf, want, &olen) && olen > 0) {
         if (olen > MaxBlock) olen = MaxBlock;
         hash_.update(buf, olen);
         any = true;
       }
-      scratch_.wipe();
+      scratch_.clear();
     }
     if (!any) return false;
     hash_.finish(pool_);

@@ -47,3 +47,10 @@ UBSan. The fuzzer and its results are described in [Testing](testing.md).
   `TINYTLS_MPI_MAX_LIMBS` (2048 bits by default).
 - The bignum and AES code is not constant-time. That is acceptable for verifying
   public data, but not for operations that use a private key.
+- `X25519` and Ed25519 signing do not branch or index memory by secret data. On
+  cores whose multiply instruction has variable timing, such as the Cortex-M3,
+  the timing can still depend on the data.
+- `Ed25519` is available as a primitive. TLS certificates with Ed25519 keys are not
+  supported yet.
+- Without a hardware random generator, connections fail until the application
+  registers an entropy source (see [Platforms](platforms.md#entropy)).

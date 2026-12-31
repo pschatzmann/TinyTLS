@@ -62,6 +62,8 @@ class SecureClient {
   SecureClient(const SecureClient &) = delete;
   SecureClient &operator=(const SecureClient &) = delete;
 
+  /** See TinyTLS::addEntropySource(). */
+  bool addEntropySource(tinytls::EntropySource &source) { return tls_.addEntropySource(source); }
   /** See TinyTLS::setVerifyMode(). */
   void setVerifyMode(tinytls::VerifyMode mode) { tls_.setVerifyMode(mode); }
   /** See TinyTLS::setTrustStore(). */

@@ -6,6 +6,7 @@
 
 #include <string.h>
 #include "config.h"
+#include "wipe.h"
 
 namespace tinytls {
 
@@ -34,7 +35,7 @@ class Poly1305 {
   /** Creates an authenticator. Call setKey() before update(). */
   Poly1305() { memset(this, 0, sizeof(*this)); }
 
-  ~Poly1305() { memset(this, 0, sizeof(*this)); }
+  ~Poly1305() { secureWipe(this, sizeof(*this)); }
 
   /** Sets the one-time key (r and s). */
   void setKey(const uint8_t key[32]) {
@@ -80,7 +81,7 @@ class Poly1305 {
       memcpy(last, buffer_, buflen_);
       last[buflen_] = 1;
       block(last, 0);
-      memset(last, 0, sizeof(last));
+      secureWipe(last, sizeof(last));
     }
     uint32_t h0 = h_[0], h1 = h_[1], h2 = h_[2], h3 = h_[3], h4 = h_[4];
     const uint32_t mask = 0x3ffffff;

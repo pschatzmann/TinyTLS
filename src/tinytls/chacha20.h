@@ -6,6 +6,7 @@
 
 #include <string.h>
 #include "config.h"
+#include "wipe.h"
 
 namespace tinytls {
 
@@ -39,8 +40,8 @@ class ChaCha20 {
   }
 
   ~ChaCha20() {
-    memset(state_, 0, sizeof(state_));
-    memset(keystream_, 0, sizeof(keystream_));
+    secureWipe(state_, sizeof(state_));
+    secureWipe(keystream_, sizeof(keystream_));
   }
 
   /** Loads the 256-bit key. */

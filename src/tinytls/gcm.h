@@ -7,6 +7,7 @@
 #include <string.h>
 #include "aes.h"
 #include "config.h"
+#include "wipe.h"
 
 namespace tinytls {
 
@@ -35,6 +36,9 @@ class Gcm {
 
   /** Creates a context without a key. */
   Gcm() { memset(h_, 0, sizeof(h_)); }
+
+  /** Wipes the hash key. */
+  ~Gcm() { secureWipe(h_, sizeof(h_)); }
 
   /** Sets the AES key (128 or 256 bits) and derives the GHASH subkey. */
   bool setKey(const uint8_t *key, unsigned keybits) {
@@ -92,8 +96,8 @@ class Gcm {
       if (lsb) v[0] ^= 0xe1;
     }
     memcpy(z, zz, 16);
-    memset(zz, 0, sizeof(zz));
-    memset(v, 0, sizeof(v));
+    secureWipe(zz, sizeof(zz));
+    secureWipe(v, sizeof(v));
   }
 
   void ghash(const uint8_t *a, size_t alen, const uint8_t *c, size_t clen, uint8_t out[16]) const {
@@ -148,7 +152,7 @@ class Gcm {
       inc32(counter);
       done += n;
     }
-    memset(ks, 0, sizeof(ks));
+    secureWipe(ks, sizeof(ks));
   }
 
   void tagOf(const uint8_t j0[16], const uint8_t *aad, size_t aad_len, const uint8_t *ct,
@@ -157,7 +161,7 @@ class Gcm {
     ghash(aad, aad_len, ct, length, tag);
     aes_.encryptBlock(j0, ks);
     for (int i = 0; i < 16; i++) tag[i] ^= ks[i];
-    memset(ks, 0, sizeof(ks));
+    secureWipe(ks, sizeof(ks));
   }
 
   Aes aes_;

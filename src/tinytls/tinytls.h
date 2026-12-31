@@ -51,12 +51,10 @@ class TinyTLS {
   /** Called while waiting for the network, for example yield() or delay(1). */
   typedef void (*IdleFn)();
 
-  /** Creates a client. The random generator is seeded from the platform entropy source. */
+  /** Creates a client. connect() seeds the random generator. */
   TinyTLS() : session_(new tinytls::Session()), mode_(tinytls::VerifyMode::Required), trust_(nullptr), time_(nullptr),
               clock_(nullptr), idle_(nullptr), timeout_ms_(15000), last_error_(tinytls::Error::Ok),
-              transport_(nullptr) {
-    if (!drbg_.seed(entropy_)) last_error_ = tinytls::Error::EntropyFailed;
-  }
+              transport_(nullptr) {}
 
   /** Stops the connection, wipes all key material and frees the session. */
   ~TinyTLS() {
@@ -69,6 +67,14 @@ class TinyTLS {
 
   /** Attaches the transport. The transport must outlive this object or the next attach(). */
   void attach(tinytls::Transport &transport) { transport_ = &transport; }
+
+  /**
+   * Registers an entropy source in addition to the hardware generator of the board.
+   * Boards without a supported generator need one: connect() fails with
+   * Error::EntropyFailed otherwise. The source must outlive this object. Returns
+   * false if too many sources are registered.
+   */
+  bool addEntropySource(tinytls::EntropySource &source) { return entropy_.addSource(&source); }
 
   /** Sets the certificate verification mode. The default is Required. */
   void setVerifyMode(tinytls::VerifyMode mode) { mode_ = mode; }
@@ -95,6 +101,12 @@ class TinyTLS {
     last_error_ = tinytls::Error::Ok;
     if (transport_ == nullptr || !session_->setHostname(host)) {
       last_error_ = tinytls::Error::BadInput;
+      return false;
+    }
+    // Seed here and not in the constructor: a global object is constructed before
+    // the radio of an ESP32, which feeds its random generator, is running.
+    if (!drbg_.seed(entropy_)) {
+      last_error_ = tinytls::Error::EntropyFailed;
       return false;
     }
     session_->bind(transport_, &drbg_);

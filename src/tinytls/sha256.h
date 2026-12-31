@@ -6,6 +6,7 @@
 
 #include <string.h>
 #include "config.h"
+#include "wipe.h"
 
 namespace tinytls {
 
@@ -34,6 +35,12 @@ class Sha256 {
 
   /** Creates a hash in the initial state. */
   Sha256() { reset(); }
+
+  /** Wipes the state, which may depend on a key (HMAC). */
+  ~Sha256() { secureWipe(this, sizeof(*this)); }
+
+  Sha256(const Sha256 &) = default;
+  Sha256 &operator=(const Sha256 &) = default;
 
   /** Resets the hash to the initial state. */
   void reset() {

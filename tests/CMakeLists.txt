@@ -2,7 +2,7 @@
 # The end-to-end tests need the `openssl` command line tool, which is used both
 # as the reference TLS 1.3 server and to create a throwaway test certificate.
 
-set(TINYTLS_TEST_SOURCES test_main.cpp test_crypto.cpp)
+set(TINYTLS_TEST_SOURCES test_main.cpp test_crypto.cpp test_ed25519.cpp test_entropy.cpp)
 
 find_program(OPENSSL_EXECUTABLE openssl)
 if(OPENSSL_EXECUTABLE)
@@ -58,7 +58,8 @@ if(DEFINED TINYTLS_TEST_PKI_DIR)
   add_test(NAME fuzz_parsers COMMAND tinytls_fuzz 2000 1)
 endif()
 
-add_test(NAME unit_crypto COMMAND tinytls_tests "" "tls13_")
+add_test(NAME unit_crypto COMMAND tinytls_tests "" "tls13_" "25519_")
+add_test(NAME curve25519 COMMAND tinytls_tests "25519_")
 if(DEFINED TINYTLS_TEST_PKI_DIR)
   add_test(NAME x509 COMMAND tinytls_tests "x509_")
 endif()

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['placement_0',['Placement',['../heap_8h.html#ab4a6708a066308affd0d4b1124df1e57',1,'tinytls']]]
+  ['error_0',['Error',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf',1,'tinytls']]]
 ];

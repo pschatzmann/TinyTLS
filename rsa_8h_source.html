@@ -21,9 +21,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.3.1</span>
    </div>
-   <div id="projectbrief">Header-only TLS 1.3 client for Arduino and C++</div>
+   <div id="projectbrief">Header-only TLS 1.3 client and server for Arduino and C++</div>
   </td>
  </tr>
  </tbody>
@@ -242,8 +242,8 @@ $(document).ready(function() { init_codefold(0); });
 <div class="ttc" id="aclasstinytls_1_1BigInt_html_aea371cf82b844d8e153ba1bceadc8b38"><div class="ttname"><a href="classtinytls_1_1BigInt.html#aea371cf82b844d8e153ba1bceadc8b38">tinytls::BigInt::MaxLimbs</a></div><div class="ttdeci">static constexpr size_t MaxLimbs</div><div class="ttdef"><b>Definition</b> bignum.h:27</div></div>
 <div class="ttc" id="aclasstinytls_1_1BigInt_html_aea91288c0e1ae823dd7c83b189cac319"><div class="ttname"><a href="classtinytls_1_1BigInt.html#aea91288c0e1ae823dd7c83b189cac319">tinytls::BigInt::compare</a></div><div class="ttdeci">int compare(const BigInt &amp;o) const</div><div class="ttdef"><b>Definition</b> bignum.h:104</div></div>
 <div class="ttc" id="aclasstinytls_1_1BigInt_html_afbcfbcaaf2ba81564341be97f7088196"><div class="ttname"><a href="classtinytls_1_1BigInt.html#afbcfbcaaf2ba81564341be97f7088196">tinytls::BigInt::toBytes</a></div><div class="ttdeci">bool toBytes(uint8_t *out, size_t len) const</div><div class="ttdef"><b>Definition</b> bignum.h:64</div></div>
-<div class="ttc" id="aclasstinytls_1_1HeapArray_html"><div class="ttname"><a href="classtinytls_1_1HeapArray.html">tinytls::HeapArray</a></div><div class="ttdoc">Zero-initialised array on the heap. Not copyable. The contents are wiped when the array is destroyed,...</div><div class="ttdef"><b>Definition</b> heap.h:76</div></div>
-<div class="ttc" id="aclasstinytls_1_1HeapArray_html_a682b31c27e9caa55078ac385156bbb3f"><div class="ttname"><a href="classtinytls_1_1HeapArray.html#a682b31c27e9caa55078ac385156bbb3f">tinytls::HeapArray::data</a></div><div class="ttdeci">T * data()</div><div class="ttdef"><b>Definition</b> heap.h:111</div></div>
+<div class="ttc" id="aclasstinytls_1_1HeapArray_html"><div class="ttname"><a href="classtinytls_1_1HeapArray.html">tinytls::HeapArray</a></div><div class="ttdoc">Zero-initialised array on the heap. Not copyable. The contents are wiped when the array is destroyed,...</div><div class="ttdef"><b>Definition</b> heap.h:104</div></div>
+<div class="ttc" id="aclasstinytls_1_1HeapArray_html_a682b31c27e9caa55078ac385156bbb3f"><div class="ttname"><a href="classtinytls_1_1HeapArray.html#a682b31c27e9caa55078ac385156bbb3f">tinytls::HeapArray::data</a></div><div class="ttdeci">T * data()</div><div class="ttdef"><b>Definition</b> heap.h:172</div></div>
 <div class="ttc" id="aclasstinytls_1_1Montgomery_html"><div class="ttname"><a href="classtinytls_1_1Montgomery.html">tinytls::Montgomery</a></div><div class="ttdoc">Modular arithmetic modulo an odd modulus, using Montgomery reduction. Values are kept in Montgomery f...</div><div class="ttdef"><b>Definition</b> bignum.h:167</div></div>
 <div class="ttc" id="aclasstinytls_1_1Montgomery_html_a4337c120e7123a1743c1450eafa74795"><div class="ttname"><a href="classtinytls_1_1Montgomery.html#a4337c120e7123a1743c1450eafa74795">tinytls::Montgomery::pow</a></div><div class="ttdeci">BigInt pow(const BigInt &amp;base, const BigInt &amp;exp) const</div><div class="ttdef"><b>Definition</b> bignum.h:284</div></div>
 <div class="ttc" id="aclasstinytls_1_1Montgomery_html_a9caa57cef44b3c2e0f869451b76b8324"><div class="ttname"><a href="classtinytls_1_1Montgomery.html#a9caa57cef44b3c2e0f869451b76b8324">tinytls::Montgomery::init</a></div><div class="ttdeci">bool init(const BigInt &amp;m)</div><div class="ttdef"><b>Definition</b> bignum.h:176</div></div>
@@ -259,7 +259,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="ttc" id="aclasstinytls_1_1Sha256_html_a6e7c75eeae318f7a020c2d619508c345"><div class="ttname"><a href="classtinytls_1_1Sha256.html#a6e7c75eeae318f7a020c2d619508c345">tinytls::Sha256::update</a></div><div class="ttdeci">void update(const uint8_t *data, size_t len)</div><div class="ttdef"><b>Definition</b> sha256.h:57</div></div>
 <div class="ttc" id="aclasstinytls_1_1Sha256_html_ab323be62e72f1f3317ab670af654d6d7"><div class="ttname"><a href="classtinytls_1_1Sha256.html#ab323be62e72f1f3317ab670af654d6d7">tinytls::Sha256::finish</a></div><div class="ttdeci">void finish(uint8_t digest[DigestSize])</div><div class="ttdef"><b>Definition</b> sha256.h:81</div></div>
 <div class="ttc" id="aconfig_8h_html"><div class="ttname"><a href="config_8h.html">config.h</a></div></div>
-<div class="ttc" id="aconfig_8h_html_ab7bbdb2fb604fd69a0356eea19987acf"><div class="ttname"><a href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">tinytls::Error</a></div><div class="ttdeci">Error</div><div class="ttdef"><b>Definition</b> config.h:77</div></div>
+<div class="ttc" id="aconfig_8h_html_ab7bbdb2fb604fd69a0356eea19987acf"><div class="ttname"><a href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">tinytls::Error</a></div><div class="ttdeci">Error</div><div class="ttdef"><b>Definition</b> config.h:84</div></div>
 <div class="ttc" id="aheap_8h_html"><div class="ttname"><a href="heap_8h.html">heap.h</a></div></div>
 <div class="ttc" id="asha256_8h_html"><div class="ttname"><a href="sha256_8h.html">sha256.h</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

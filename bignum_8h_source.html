@@ -21,9 +21,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.3.1</span>
    </div>
-   <div id="projectbrief">Header-only TLS 1.3 client for Arduino and C++</div>
+   <div id="projectbrief">Header-only TLS 1.3 client and server for Arduino and C++</div>
   </td>
  </tr>
  </tbody>
@@ -404,9 +404,9 @@ $(document).ready(function() { init_codefold(0); });
 <div class="ttc" id="aclasstinytls_1_1BigInt_html_aea371cf82b844d8e153ba1bceadc8b38"><div class="ttname"><a href="classtinytls_1_1BigInt.html#aea371cf82b844d8e153ba1bceadc8b38">tinytls::BigInt::MaxLimbs</a></div><div class="ttdeci">static constexpr size_t MaxLimbs</div><div class="ttdef"><b>Definition</b> bignum.h:27</div></div>
 <div class="ttc" id="aclasstinytls_1_1BigInt_html_aea91288c0e1ae823dd7c83b189cac319"><div class="ttname"><a href="classtinytls_1_1BigInt.html#aea91288c0e1ae823dd7c83b189cac319">tinytls::BigInt::compare</a></div><div class="ttdeci">int compare(const BigInt &amp;o) const</div><div class="ttdef"><b>Definition</b> bignum.h:104</div></div>
 <div class="ttc" id="aclasstinytls_1_1BigInt_html_afbcfbcaaf2ba81564341be97f7088196"><div class="ttname"><a href="classtinytls_1_1BigInt.html#afbcfbcaaf2ba81564341be97f7088196">tinytls::BigInt::toBytes</a></div><div class="ttdeci">bool toBytes(uint8_t *out, size_t len) const</div><div class="ttdef"><b>Definition</b> bignum.h:64</div></div>
-<div class="ttc" id="aclasstinytls_1_1HeapArray_html"><div class="ttname"><a href="classtinytls_1_1HeapArray.html">tinytls::HeapArray</a></div><div class="ttdoc">Zero-initialised array on the heap. Not copyable. The contents are wiped when the array is destroyed,...</div><div class="ttdef"><b>Definition</b> heap.h:76</div></div>
-<div class="ttc" id="aclasstinytls_1_1HeapArray_html_a682b31c27e9caa55078ac385156bbb3f"><div class="ttname"><a href="classtinytls_1_1HeapArray.html#a682b31c27e9caa55078ac385156bbb3f">tinytls::HeapArray::data</a></div><div class="ttdeci">T * data()</div><div class="ttdef"><b>Definition</b> heap.h:111</div></div>
-<div class="ttc" id="aclasstinytls_1_1HeapArray_html_ab807cd4e1a97e6691d743a10586a1334"><div class="ttname"><a href="classtinytls_1_1HeapArray.html#ab807cd4e1a97e6691d743a10586a1334">tinytls::HeapArray::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdef"><b>Definition</b> heap.h:120</div></div>
+<div class="ttc" id="aclasstinytls_1_1HeapArray_html"><div class="ttname"><a href="classtinytls_1_1HeapArray.html">tinytls::HeapArray</a></div><div class="ttdoc">Zero-initialised array on the heap. Not copyable. The contents are wiped when the array is destroyed,...</div><div class="ttdef"><b>Definition</b> heap.h:104</div></div>
+<div class="ttc" id="aclasstinytls_1_1HeapArray_html_a682b31c27e9caa55078ac385156bbb3f"><div class="ttname"><a href="classtinytls_1_1HeapArray.html#a682b31c27e9caa55078ac385156bbb3f">tinytls::HeapArray::data</a></div><div class="ttdeci">T * data()</div><div class="ttdef"><b>Definition</b> heap.h:172</div></div>
+<div class="ttc" id="aclasstinytls_1_1HeapArray_html_ab807cd4e1a97e6691d743a10586a1334"><div class="ttname"><a href="classtinytls_1_1HeapArray.html#ab807cd4e1a97e6691d743a10586a1334">tinytls::HeapArray::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdef"><b>Definition</b> heap.h:181</div></div>
 <div class="ttc" id="aclasstinytls_1_1Montgomery_html"><div class="ttname"><a href="classtinytls_1_1Montgomery.html">tinytls::Montgomery</a></div><div class="ttdoc">Modular arithmetic modulo an odd modulus, using Montgomery reduction. Values are kept in Montgomery f...</div><div class="ttdef"><b>Definition</b> bignum.h:167</div></div>
 <div class="ttc" id="aclasstinytls_1_1Montgomery_html_a0166e1e8144b363d48f505730046e17b"><div class="ttname"><a href="classtinytls_1_1Montgomery.html#a0166e1e8144b363d48f505730046e17b">tinytls::Montgomery::powMont</a></div><div class="ttdeci">BigInt powMont(const BigInt &amp;base_m, const BigInt &amp;exp) const</div><div class="ttdef"><b>Definition</b> bignum.h:273</div></div>
 <div class="ttc" id="aclasstinytls_1_1Montgomery_html_a15cc7829d227b973504706b0ab798b06"><div class="ttname"><a href="classtinytls_1_1Montgomery.html#a15cc7829d227b973504706b0ab798b06">tinytls::Montgomery::enter</a></div><div class="ttdeci">BigInt enter(const BigInt &amp;a) const</div><div class="ttdef"><b>Definition</b> bignum.h:256</div></div>
@@ -420,7 +420,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="ttc" id="aclasstinytls_1_1Montgomery_html_ad79b6a15994765f953746cf51c77e74c"><div class="ttname"><a href="classtinytls_1_1Montgomery.html#ad79b6a15994765f953746cf51c77e74c">tinytls::Montgomery::modulus</a></div><div class="ttdeci">const BigInt &amp; modulus() const</div><div class="ttdef"><b>Definition</b> bignum.h:199</div></div>
 <div class="ttc" id="aclasstinytls_1_1Montgomery_html_aeab411de7f489c9fd902dd4fbd1e00ca"><div class="ttname"><a href="classtinytls_1_1Montgomery.html#aeab411de7f489c9fd902dd4fbd1e00ca">tinytls::Montgomery::one</a></div><div class="ttdeci">BigInt one() const</div><div class="ttdef"><b>Definition</b> bignum.h:270</div></div>
 <div class="ttc" id="aconfig_8h_html"><div class="ttname"><a href="config_8h.html">config.h</a></div></div>
-<div class="ttc" id="aconfig_8h_html_ac6712f3fe188bcc9a39ee92a2d469f8a"><div class="ttname"><a href="config_8h.html#ac6712f3fe188bcc9a39ee92a2d469f8a">TINYTLS_MPI_MAX_LIMBS</a></div><div class="ttdeci">#define TINYTLS_MPI_MAX_LIMBS</div><div class="ttdef"><b>Definition</b> config.h:58</div></div>
+<div class="ttc" id="aconfig_8h_html_ac6712f3fe188bcc9a39ee92a2d469f8a"><div class="ttname"><a href="config_8h.html#ac6712f3fe188bcc9a39ee92a2d469f8a">TINYTLS_MPI_MAX_LIMBS</a></div><div class="ttdeci">#define TINYTLS_MPI_MAX_LIMBS</div><div class="ttdef"><b>Definition</b> config.h:68</div></div>
 <div class="ttc" id="aheap_8h_html"><div class="ttname"><a href="heap_8h.html">heap.h</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->

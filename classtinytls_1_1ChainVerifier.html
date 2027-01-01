@@ -21,9 +21,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.3.1</span>
    </div>
-   <div id="projectbrief">Header-only TLS 1.3 client for Arduino and C++</div>
+   <div id="projectbrief">Header-only TLS 1.3 client and server for Arduino and C++</div>
   </td>
  </tr>
  </tbody>
@@ -98,7 +98,8 @@ Public Member Functions</h2></td></tr>
 <p>A verifier is created for one check, with a host name (or NULL to skip the name check), the current time (negative if unknown) and the trust store. <a class="el" href="classtinytls_1_1ChainVerifier.html#ad717997261f49520a1cbdc0bc2bcc7e5">verify()</a> checks, in order:</p><ul>
 <li>every certificate is inside its validity period (only when a time is known),</li>
 <li>the leaf names the host through a subjectAltName dNSName,</li>
-<li>each certificate is issued by the next, which must be a CA,</li>
+<li>each certificate is issued by the next, which must be a CA that may sign certificates, and the number of intermediates stays within every pathLenConstraint,</li>
+<li>keyUsage and extKeyUsage, if present, allow a TLS server, and no certificate has a critical extension that is not supported,</li>
 <li>the last certificate is a trust anchor, or is issued by one.</li>
 </ul>
 <p>Failures are reported as VerifyFlag bits. A chain is trusted only when <a class="el" href="classtinytls_1_1ChainVerifier.html#ad717997261f49520a1cbdc0bc2bcc7e5">verify()</a> returns <a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfaa60852f204ed8028c1c58808b746d115" title="Success.">Error::Ok</a>, which requires every check to pass.</p>

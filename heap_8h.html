@@ -21,9 +21,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.3.1</span>
    </div>
-   <div id="projectbrief">Header-only TLS 1.3 client for Arduino and C++</div>
+   <div id="projectbrief">Header-only TLS 1.3 client and server for Arduino and C++</div>
   </td>
  </tr>
  </tbody>
@@ -112,10 +112,14 @@ Enumerations</h2></td></tr>
 , <a class="el" href="heap_8h.html#ab4a6708a066308affd0d4b1124df1e57a26a0ad70370378b999d16891237702d7">Psram</a>
  }</td></tr>
 <tr class="separator:ab4a6708a066308affd0d4b1124df1e57"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac39b6be63571afa52e36a1302f93a899" id="r_ac39b6be63571afa52e36a1302f93a899"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h.html#ac39b6be63571afa52e36a1302f93a899">tinytls::Allocation</a> { <a class="el" href="heap_8h.html#ac39b6be63571afa52e36a1302f93a899a1e1cc9bdeb2f29f5480106aec7e9bc48">Now</a>
+, <a class="el" href="heap_8h.html#ac39b6be63571afa52e36a1302f93a899a61057a0c84605444201929bdd72014f0">Later</a>
+ }</td></tr>
+<tr class="separator:ac39b6be63571afa52e36a1302f93a899"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Heap arrays with a placement hint (internal RAM or PSRAM).</p>
-<p>Small, frequently used data should stay in internal RAM, which is fast. Large buffers that are touched rarely (session record buffers, certificate storage) can use PSRAM when the board has it. On ESP32 this uses heap_caps_malloc(MALLOC_CAP_SPIRAM); if no PSRAM is available the allocation falls back to RAM. Other platforms use malloc(). Override the PSRAM allocator with TINYTLS_PSRAM_ALLOC(n) and TINYTLS_PSRAM_FREE(p), for example for Raspberry Pi Pico boards with PSRAM. </p>
+<p>Small, frequently used data should stay in internal RAM, which is fast. Large buffers that are touched rarely (session record buffers, certificate storage) use PSRAM when the board has it. This works on ESP32 and on RP2350 boards with the arduino-pico core. If no PSRAM is available, the allocation falls back to RAM. For other boards, define TINYTLS_PSRAM_ALLOC(n) and TINYTLS_PSRAM_FREE(p). </p>
 </div><h2 class="groupheader">Typedef Documentation</h2>
 <a id="a4abfe8fc388efcaa42c454123aa42eec" name="a4abfe8fc388efcaa42c454123aa42eec"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4abfe8fc388efcaa42c454123aa42eec">&#9670;&#160;</a></span>PsramMemory</h2>
@@ -133,6 +137,35 @@ Enumerations</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ac39b6be63571afa52e36a1302f93a899" name="ac39b6be63571afa52e36a1302f93a899"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac39b6be63571afa52e36a1302f93a899">&#9670;&#160;</a></span>Allocation</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="heap_8h.html#ac39b6be63571afa52e36a1302f93a899">tinytls::Allocation</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>When a HeapArray allocates its storage. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ac39b6be63571afa52e36a1302f93a899a1e1cc9bdeb2f29f5480106aec7e9bc48" name="ac39b6be63571afa52e36a1302f93a899a1e1cc9bdeb2f29f5480106aec7e9bc48"></a>Now&#160;</td><td class="fielddoc"><p>In the constructor. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ac39b6be63571afa52e36a1302f93a899a61057a0c84605444201929bdd72014f0" name="ac39b6be63571afa52e36a1302f93a899a61057a0c84605444201929bdd72014f0"></a>Later&#160;</td><td class="fielddoc"><p>In allocate(), tryAllocate() or reserve(). Global objects need this to get PSRAM, which may not be ready in constructors. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 <a id="ab4a6708a066308affd0d4b1124df1e57" name="ab4a6708a066308affd0d4b1124df1e57"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab4a6708a066308affd0d4b1124df1e57">&#9670;&#160;</a></span>Placement</h2>
 

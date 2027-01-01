@@ -21,9 +21,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.3.1</span>
    </div>
-   <div id="projectbrief">Header-only TLS 1.3 client for Arduino and C++</div>
+   <div id="projectbrief">Header-only TLS 1.3 client and server for Arduino and C++</div>
   </td>
  </tr>
  </tbody>
@@ -82,6 +82,8 @@ $(function() {
 <div class="textblock"><code>#include &quot;<a class="el" href="config_8h_source.html">config.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="drbg_8h_source.html">drbg.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="entropy_8h_source.html">entropy.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="platform__clock_8h_source.html">platform_clock.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="server__session_8h_source.html">server_session.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="session_8h_source.html">session.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="transport_8h_source.html">transport.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="x509_8h_source.html">x509.h</a>&quot;</code><br />
@@ -90,12 +92,18 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Connection.html">tinytls::Connection</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Common part of <a class="el" href="classTinyTLS.html" title="TLS 1.3 client class for Arduino and desktop C++.">TinyTLS</a> and <a class="el" href="classTinyTLSServer.html" title="Server side of one TLS 1.3 connection.">TinyTLSServer</a>: transport, timeouts, random numbers and data.  <a href="classtinytls_1_1Connection.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTinyTLS.html">TinyTLS</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">TLS 1.3 client class for Arduino and desktop C++.  <a href="classTinyTLS.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classTinyTLSServer.html">TinyTLSServer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Server side of one TLS 1.3 connection.  <a href="classTinyTLSServer.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p><a class="el" href="classTinyTLS.html" title="TLS 1.3 client class for Arduino and desktop C++.">TinyTLS</a>: the TLS 1.3 client class. Owns the entropy pool, the random generator, the configuration and the session; runs over an attached Transport. </p>
+<div class="textblock"><p><a class="el" href="classTinyTLS.html" title="TLS 1.3 client class for Arduino and desktop C++.">TinyTLS</a> and <a class="el" href="classTinyTLSServer.html" title="Server side of one TLS 1.3 connection.">TinyTLSServer</a>: the TLS 1.3 client and server classes. They own the entropy pool, the random generator, the configuration and the session, and run over an attached Transport. </p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

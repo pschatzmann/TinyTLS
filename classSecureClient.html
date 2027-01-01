@@ -21,9 +21,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.3.1</span>
    </div>
-   <div id="projectbrief">Header-only TLS 1.3 client for Arduino and C++</div>
+   <div id="projectbrief">Header-only TLS 1.3 client and server for Arduino and C++</div>
   </td>
  </tr>
  </tbody>
@@ -102,9 +102,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ace8d353ade940e824b2b8a7b9c6dd67e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae97e64bdb34c373dbe8dcb8a9bd47777" id="r_ae97e64bdb34c373dbe8dcb8a9bd47777"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSecureClient.html#ae97e64bdb34c373dbe8dcb8a9bd47777">setTimeout</a> (uint32_t ms)</td></tr>
 <tr class="separator:ae97e64bdb34c373dbe8dcb8a9bd47777"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad4ffef99c2164e6c25775b45e3618d49" id="r_ad4ffef99c2164e6c25775b45e3618d49"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSecureClient.html#ad4ffef99c2164e6c25775b45e3618d49">setClock</a> (<a class="el" href="classTinyTLS.html#aa6e143bdb4de5b772442c6bd855cdf26">TinyTLS::ClockFn</a> clock)</td></tr>
+<tr class="memitem:ad4ffef99c2164e6c25775b45e3618d49" id="r_ad4ffef99c2164e6c25775b45e3618d49"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSecureClient.html#ad4ffef99c2164e6c25775b45e3618d49">setClock</a> (<a class="el" href="classtinytls_1_1Connection.html#aaadb7498ad897cdc54e69f9e5b728536">TinyTLS::ClockFn</a> clock)</td></tr>
 <tr class="separator:ad4ffef99c2164e6c25775b45e3618d49"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad6549fae1d646d4ed53fe251299f3c05" id="r_ad6549fae1d646d4ed53fe251299f3c05"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSecureClient.html#ad6549fae1d646d4ed53fe251299f3c05">setIdleCallback</a> (<a class="el" href="classTinyTLS.html#a50955fb2bbd8e316707efa4d57a8eb1d">TinyTLS::IdleFn</a> idle)</td></tr>
+<tr class="memitem:ad6549fae1d646d4ed53fe251299f3c05" id="r_ad6549fae1d646d4ed53fe251299f3c05"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSecureClient.html#ad6549fae1d646d4ed53fe251299f3c05">setIdleCallback</a> (<a class="el" href="classtinytls_1_1Connection.html#a50eac030786f0529f3439ddb31586d8d">TinyTLS::IdleFn</a> idle)</td></tr>
 <tr class="separator:ad6549fae1d646d4ed53fe251299f3c05"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a239b763f1cf953c7f062c5c33a0cd6fb" id="r_a239b763f1cf953c7f062c5c33a0cd6fb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSecureClient.html#a239b763f1cf953c7f062c5c33a0cd6fb">connect</a> (const char *host, uint16_t port)</td></tr>
 <tr class="separator:a239b763f1cf953c7f062c5c33a0cd6fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -210,7 +210,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#a6aca2bae08c87e8e629cdd4cfbda1de6">TinyTLS::addEntropySource()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#a4377258db74a6841acb8d64e46b502cb">TinyTLS::addEntropySource()</a>. </p>
 
 </div>
 </div>
@@ -238,7 +238,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#a3ae2bf8b2325c72a592449cdbda50c32">TinyTLS::available()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#a15865b28795efa93e885b0af436b198d">TinyTLS::available()</a>. </p>
 
 </div>
 </div>
@@ -266,7 +266,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#aeb5d7a1edc77c913ff257f388514da45">TinyTLS::cipherSuite()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#a0b9a7a4ca777d7a9caeff7c1dabc13db">TinyTLS::cipherSuite()</a>. </p>
 
 </div>
 </div>
@@ -361,7 +361,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#a3688a734993fb339bdd774ff712bd1f9">TinyTLS::connected()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#ad5c065de94e69e1e08fb4808e224ebfd">TinyTLS::connected()</a>. </p>
 
 </div>
 </div>
@@ -389,7 +389,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#a27248ae58617083d3847f7e35bf98c46">TinyTLS::errorText()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#a512a59ed329976ec80d3e963bba1d7e6">TinyTLS::errorText()</a>. </p>
 
 </div>
 </div>
@@ -417,7 +417,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#a7c93fe7c9c82fd0d1cda3d379f620944">TinyTLS::lastError()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#ad1204264d31cba058db0dd7788cb7654">TinyTLS::lastError()</a>. </p>
 
 </div>
 </div>
@@ -473,7 +473,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#a99291f47b6a302ce3bc976662964000b">TinyTLS::read()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#ab76efdb18de65841ea3f82885603a8bc">TinyTLS::read()</a>. </p>
 
 </div>
 </div>
@@ -512,7 +512,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#a99291f47b6a302ce3bc976662964000b">TinyTLS::read()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#ab76efdb18de65841ea3f82885603a8bc">TinyTLS::read()</a>. </p>
 
 </div>
 </div>
@@ -530,7 +530,7 @@ template&lt;typename NetClient &gt; </div>
         <tr>
           <td class="memname">void <a class="el" href="classSecureClient.html">SecureClient</a>&lt; NetClient &gt;::setClock </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classTinyTLS.html#aa6e143bdb4de5b772442c6bd855cdf26">TinyTLS::ClockFn</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinytls_1_1Connection.html#aaadb7498ad897cdc54e69f9e5b728536">TinyTLS::ClockFn</a>&#160;</td>
           <td class="paramname"><em>clock</em></td><td>)</td>
           <td></td>
         </tr>
@@ -541,7 +541,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#aa36711d89023c9b756d6ed3a2314b2fa">TinyTLS::setClock()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#a8611285cba600c3bfd19f22b8b9f3b56">TinyTLS::setClock()</a>. </p>
 
 </div>
 </div>
@@ -559,7 +559,7 @@ template&lt;typename NetClient &gt; </div>
         <tr>
           <td class="memname">void <a class="el" href="classSecureClient.html">SecureClient</a>&lt; NetClient &gt;::setIdleCallback </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classTinyTLS.html#a50955fb2bbd8e316707efa4d57a8eb1d">TinyTLS::IdleFn</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="classtinytls_1_1Connection.html#a50eac030786f0529f3439ddb31586d8d">TinyTLS::IdleFn</a>&#160;</td>
           <td class="paramname"><em>idle</em></td><td>)</td>
           <td></td>
         </tr>
@@ -570,7 +570,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#ae2abf5951ee528936adbf218baff12c0">TinyTLS::setIdleCallback()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#a43b5135a3b486dabf627def8ae1934f6">TinyTLS::setIdleCallback()</a>. </p>
 
 </div>
 </div>
@@ -599,7 +599,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#a26c5b1b1812d7889600019c38a43461d">TinyTLS::setTimeout()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#ab856b5750658bf2751e9b888c96a781d">TinyTLS::setTimeout()</a>. </p>
 
 </div>
 </div>
@@ -714,7 +714,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#ab50119800f8314b0324e75ddcc58e52e">TinyTLS::stop()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#ae80f649090e894750b4b3463ff310cec">TinyTLS::stop()</a>. </p>
 
 </div>
 </div>
@@ -798,7 +798,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#a6a8af7649a36def0b0c90568d6af4889">TinyTLS::version()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#ae65bfc0b0487fb5a22df33cd8ac6f41b">TinyTLS::version()</a>. </p>
 
 </div>
 </div>
@@ -837,7 +837,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#a47a321f7d060d16e3cbb9ee3feea9e9d">TinyTLS::write()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#a182d86e30f5af8a990f9874d1f5150d8">TinyTLS::write()</a>. </p>
 
 </div>
 </div>
@@ -866,7 +866,7 @@ template&lt;typename NetClient &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>See <a class="el" href="classTinyTLS.html#a47a321f7d060d16e3cbb9ee3feea9e9d">TinyTLS::write()</a>. </p>
+<p>See <a class="el" href="classtinytls_1_1Connection.html#a182d86e30f5af8a990f9874d1f5150d8">TinyTLS::write()</a>. </p>
 
 </div>
 </div>

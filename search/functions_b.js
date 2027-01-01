@@ -1,10 +1,7 @@
 var searchData=
 [
-  ['mac_0',['mac',['../classtinytls_1_1Poly1305.html#a07493b5534439ad5b4e27608f5cb08fe',1,'tinytls::Poly1305']]],
-  ['matcheshost_1',['matchesHost',['../classtinytls_1_1Certificate.html#ad4c99f51f8aa4fe3619fcd9e37ef8e3c',1,'tinytls::Certificate']]],
-  ['modulus_2',['modulus',['../classtinytls_1_1Montgomery.html#ad79b6a15994765f953746cf51c77e74c',1,'tinytls::Montgomery']]],
-  ['modulusbytes_3',['modulusBytes',['../classtinytls_1_1RsaPublicKey.html#a60609f6b4dfbf956fe54d63c46b4c072',1,'tinytls::RsaPublicKey']]],
-  ['montgomery_4',['Montgomery',['../classtinytls_1_1Montgomery.html#a7cfabc4a823be1423a0ffeefe232b10f',1,'tinytls::Montgomery']]],
-  ['mul_5',['mul',['../classtinytls_1_1Montgomery.html#a5fda9eb39b43b044678f4e7cce941374',1,'tinytls::Montgomery::mul()'],['../classtinytls_1_1Field25519.html#ae8983744b28d84970b340a6d6c1d25d1',1,'tinytls::Field25519::mul(Element &amp;o, const Element &amp;a, const Element &amp;b) const']]],
-  ['mula24_6',['mulA24',['../classtinytls_1_1Field25519.html#a8a621a3ed9285ccda8cbccc6792d83c0',1,'tinytls::Field25519']]]
+  ['lasterror_0',['lasterror',['../classtinytls_1_1Connection.html#ad1204264d31cba058db0dd7788cb7654',1,'tinytls::Connection::lastError()'],['../classSecureClient.html#aa0e1bf2f1ad9cd2b7634239c158c8177',1,'SecureClient::lastError()']]],
+  ['leave_1',['leave',['../classtinytls_1_1Montgomery.html#a79042d08704b6f2f849527df3146203a',1,'tinytls::Montgomery::leave()'],['../classtinytls_1_1Modulus256.html#a7d22c0164669335a599f51f2d2bafd85',1,'tinytls::Modulus256::leave()']]],
+  ['limitrecords_2',['limitRecords',['../classtinytls_1_1SessionBase.html#abff8ee503e7bf80be4fad855057e667c',1,'tinytls::SessionBase']]],
+  ['load_3',['load',['../classtinytls_1_1PrivateKey.html#ad58bb87af8c8a402eac99d0db91aae72',1,'tinytls::PrivateKey::load()'],['../classtinytls_1_1ServerIdentity.html#ab67bd6b220e36d116a25a4b31df6b260',1,'tinytls::ServerIdentity::load(const uint8_t *chain, size_t chain_len, const uint8_t *key, size_t key_len)'],['../classtinytls_1_1ServerIdentity.html#a017230a91ac57601b02a5b5ae6ad4564',1,'tinytls::ServerIdentity::load(const char *chain_pem, const char *key_pem)']]]
 ];

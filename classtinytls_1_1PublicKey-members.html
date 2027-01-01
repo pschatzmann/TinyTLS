@@ -21,9 +21,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.3.1</span>
    </div>
-   <div id="projectbrief">Header-only TLS 1.3 client for Arduino and C++</div>
+   <div id="projectbrief">Header-only TLS 1.3 client and server for Arduino and C++</div>
   </td>
  </tr>
  </tbody>
@@ -81,11 +81,14 @@ $(function() {
 <p>This is the complete list of members for <a class="el" href="classtinytls_1_1PublicKey.html">tinytls::PublicKey</a>, including all inherited members.</p>
 <table class="directory">
   <tr class="even"><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html#a079b572f71f2f90b8e8d06ab2fa24873">clear</a>()</td><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html">tinytls::PublicKey</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html#a2f2222666f15474e5494fa33d1f1eade">isEc</a>(const uint8_t x[32], const uint8_t y[32]) const</td><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html">tinytls::PublicKey</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html#a193102cc6b726231762c8b755e170681">isEd25519</a>(const uint8_t pub[32]) const</td><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html">tinytls::PublicKey</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html#ac690b26691a3474a412bdb37ac51ceb6">parse</a>(const uint8_t *v, size_t len)</td><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html">tinytls::PublicKey</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html#a1e06807a44730b3d83ca181d603615a7">PublicKey</a>()</td><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html">tinytls::PublicKey</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html#a64f1d5812b1237018d6c07b88bfbafa8">Type</a> enum name</td><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html">tinytls::PublicKey</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html#a5ad6116d76885ff484003d55e1fa2a9e">type</a>() const</td><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html">tinytls::PublicKey</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html#ad6f90bef73280b022ad7588327ec87e9">verify</a>(uint16_t scheme, const uint8_t *msg, size_t msg_len, const uint8_t *sig, size_t sig_len) const</td><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html">tinytls::PublicKey</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html#af26f6964f2418ee4217d04adfe8cfe4c">verifyHandshake</a>(uint16_t scheme, const uint8_t *msg, size_t msg_len, const uint8_t *sig, size_t sig_len) const</td><td class="entry"><a class="el" href="classtinytls_1_1PublicKey.html">tinytls::PublicKey</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
 </table></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

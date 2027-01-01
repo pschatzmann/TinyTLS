@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['noncesize_0',['NonceSize',['../classtinytls_1_1ChaCha20.html#aaf3ad8228ebdeb7ff92170a8424e2876',1,'tinytls::ChaCha20']]]
+  ['idle_5frecords_5f_0',['idle_records_',['../classtinytls_1_1SessionBase.html#a7c139f6a3d3b4811b9f4af6e4d0a7535',1,'tinytls::SessionBase']]]
 ];

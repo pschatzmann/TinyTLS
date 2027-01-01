@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['none_0',['None',['../config_8h.html#a61f455face95033b14696702bd6c00daa6adf97f83acf6453d4a6a4b1070f3754',1,'tinytls']]]
+  ['messagetoolarge_0',['MessageTooLarge',['../config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfa2cd948594f7c394f0c12f71c5491e9fd',1,'tinytls']]]
 ];

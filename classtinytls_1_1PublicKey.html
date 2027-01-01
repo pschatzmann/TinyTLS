@@ -21,9 +21,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.3.1</span>
    </div>
-   <div id="projectbrief">Header-only TLS 1.3 client for Arduino and C++</div>
+   <div id="projectbrief">Header-only TLS 1.3 client and server for Arduino and C++</div>
   </td>
  </tr>
  </tbody>
@@ -92,6 +92,7 @@ Public Types</h2></td></tr>
 <tr class="memitem:a64f1d5812b1237018d6c07b88bfbafa8" id="r_a64f1d5812b1237018d6c07b88bfbafa8"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1PublicKey.html#a64f1d5812b1237018d6c07b88bfbafa8">Type</a> { <b>None</b>
 , <b>Ec</b>
 , <b>Rsa</b>
+, <b>Ed25519</b>
  }</td></tr>
 <tr class="separator:a64f1d5812b1237018d6c07b88bfbafa8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -103,17 +104,24 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a5ad6116d76885ff484003d55e1fa2a9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a079b572f71f2f90b8e8d06ab2fa24873" id="r_a079b572f71f2f90b8e8d06ab2fa24873"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1PublicKey.html#a079b572f71f2f90b8e8d06ab2fa24873">clear</a> ()</td></tr>
 <tr class="separator:a079b572f71f2f90b8e8d06ab2fa24873"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f2222666f15474e5494fa33d1f1eade" id="r_a2f2222666f15474e5494fa33d1f1eade"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1PublicKey.html#a2f2222666f15474e5494fa33d1f1eade">isEc</a> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> x[32], <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> y[32]) <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:a2f2222666f15474e5494fa33d1f1eade"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a193102cc6b726231762c8b755e170681" id="r_a193102cc6b726231762c8b755e170681"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1PublicKey.html#a193102cc6b726231762c8b755e170681">isEd25519</a> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">pub</a>[32]) <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:a193102cc6b726231762c8b755e170681"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac690b26691a3474a412bdb37ac51ceb6" id="r_ac690b26691a3474a412bdb37ac51ceb6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1PublicKey.html#ac690b26691a3474a412bdb37ac51ceb6">parse</a> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *v, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">len</a>)</td></tr>
 <tr class="separator:ac690b26691a3474a412bdb37ac51ceb6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad6f90bef73280b022ad7588327ec87e9" id="r_ad6f90bef73280b022ad7588327ec87e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1PublicKey.html#ad6f90bef73280b022ad7588327ec87e9">verify</a> (<a class="el" href="classtinytls_1_1HeapArray.html">uint16_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">scheme</a>, <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">msg</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">msg_len</a>, <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">sig</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">sig_len</a>) <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="memitem:ad6f90bef73280b022ad7588327ec87e9" id="r_ad6f90bef73280b022ad7588327ec87e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1PublicKey.html#ad6f90bef73280b022ad7588327ec87e9">verify</a> (<a class="el" href="classtinytls_1_1HeapArray.html">uint16_t</a> scheme, <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">msg</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">msg_len</a>, <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">sig</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">sig_len</a>) <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
 <tr class="separator:ad6f90bef73280b022ad7588327ec87e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af26f6964f2418ee4217d04adfe8cfe4c" id="r_af26f6964f2418ee4217d04adfe8cfe4c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1PublicKey.html#af26f6964f2418ee4217d04adfe8cfe4c">verifyHandshake</a> (<a class="el" href="classtinytls_1_1HeapArray.html">uint16_t</a> scheme, <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">msg</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">msg_len</a>, <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">sig</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">sig_len</a>) <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:af26f6964f2418ee4217d04adfe8cfe4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Public key taken from an X.509 certificate. </p>
-<p>The key is ECDSA on P-256 (an uncompressed point) or RSA. <a class="el" href="classtinytls_1_1PublicKey.html#ac690b26691a3474a412bdb37ac51ceb6">parse()</a> reads the content of a SubjectPublicKeyInfo structure and rejects other curves and algorithms. <a class="el" href="classtinytls_1_1PublicKey.html#ad6f90bef73280b022ad7588327ec87e9">verify()</a> checks a signature over a message with the scheme codes that TLS 1.3 uses in CertificateVerify and in certificate signatures:</p><ul>
+<p>The key is ECDSA on P-256 (an uncompressed point), <a class="el" href="classtinytls_1_1Ed25519.html" title="Ed25519 signatures (RFC 8032, the pure variant without a context).">Ed25519</a> or RSA. <a class="el" href="classtinytls_1_1PublicKey.html#ac690b26691a3474a412bdb37ac51ceb6">parse()</a> reads the content of a SubjectPublicKeyInfo structure and rejects other curves and algorithms. <a class="el" href="classtinytls_1_1PublicKey.html#ad6f90bef73280b022ad7588327ec87e9">verify()</a> checks a signature over a message with the scheme codes that TLS 1.3 uses in CertificateVerify and in certificate signatures:</p><ul>
 <li>0x0403 ECDSA with SHA-256 (DER-encoded signature),</li>
 <li>0x0401 RSASSA-PKCS1-v1_5 with SHA-256,</li>
-<li>0x0804 RSASSA-PSS with SHA-256.</li>
+<li>0x0804 RSASSA-PSS with SHA-256,</li>
+<li>0x0807 <a class="el" href="classtinytls_1_1Ed25519.html" title="Ed25519 signatures (RFC 8032, the pure variant without a context).">Ed25519</a>.</li>
 </ul>
 <p>A scheme that does not match the key type fails, so schemes cannot be mixed up. </p>
 </div><h2 class="groupheader">Member Enumeration Documentation</h2>
@@ -191,6 +199,70 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p>Resets to the empty key. </p>
+
+</div>
+</div>
+<a id="a2f2222666f15474e5494fa33d1f1eade" name="a2f2222666f15474e5494fa33d1f1eade"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f2222666f15474e5494fa33d1f1eade">&#9670;&#160;</a></span>isEc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinytls_1_1HeapArray.html">bool</a> tinytls::PublicKey::isEc </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td>
+          <td class="paramname"><em>x</em>[32], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td>
+          <td class="paramname"><em>y</em>[32]&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>True if this is a P-256 key with the given coordinates. </p>
+
+</div>
+</div>
+<a id="a193102cc6b726231762c8b755e170681" name="a193102cc6b726231762c8b755e170681"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a193102cc6b726231762c8b755e170681">&#9670;&#160;</a></span>isEd25519()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinytls_1_1HeapArray.html">bool</a> tinytls::PublicKey::isEd25519 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td>
+          <td class="paramname"><em>pub</em>[32]</td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>True if this is the given <a class="el" href="classtinytls_1_1Ed25519.html" title="Ed25519 signatures (RFC 8032, the pure variant without a context).">Ed25519</a> key. </p>
 
 </div>
 </div>
@@ -308,7 +380,62 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Verifies a signature over msg (SHA-256 is applied here). scheme is a TLS SignatureScheme code: 0x0403 ECDSA, 0x0401 RSA PKCS#1 v1.5, 0x0804 RSA-PSS. ECDSA signatures are DER encoded. </p>
+<p>Verifies a signature over msg (hashing is done here). scheme is a TLS SignatureScheme code: 0x0403 ECDSA, 0x0401 RSA PKCS#1 v1.5, 0x0804 RSA-PSS, 0x0807 <a class="el" href="classtinytls_1_1Ed25519.html" title="Ed25519 signatures (RFC 8032, the pure variant without a context).">Ed25519</a>. ECDSA signatures are DER encoded. </p>
+
+</div>
+</div>
+<a id="af26f6964f2418ee4217d04adfe8cfe4c" name="af26f6964f2418ee4217d04adfe8cfe4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af26f6964f2418ee4217d04adfe8cfe4c">&#9670;&#160;</a></span>verifyHandshake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a> tinytls::PublicKey::verifyHandshake </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinytls_1_1HeapArray.html">uint16_t</a>&#160;</td>
+          <td class="paramname"><em>scheme</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *&#160;</td>
+          <td class="paramname"><em>msg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td>
+          <td class="paramname"><em>msg_len</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *&#160;</td>
+          <td class="paramname"><em>sig</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td>
+          <td class="paramname"><em>sig_len</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Verifies the signature of a TLS 1.3 handshake. Like <a class="el" href="classtinytls_1_1PublicKey.html#ad6f90bef73280b022ad7588327ec87e9">verify()</a>, but RSA PKCS#1 v1.5 is refused, because TLS 1.3 allows it in certificates only (RFC 8446 section 4.2.3). </p>
 
 </div>
 </div>

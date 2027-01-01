@@ -21,9 +21,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.3.1</span>
    </div>
-   <div id="projectbrief">Header-only TLS 1.3 client for Arduino and C++</div>
+   <div id="projectbrief">Header-only TLS 1.3 client and server for Arduino and C++</div>
   </td>
  </tr>
  </tbody>
@@ -73,20 +73,23 @@ $(function() {
 <div class="textblock">Here is a list of all documented class members with links to the class documentation for each member:</div>
 
 <h3><a id="index_a" name="index_a"></a>- a -</h3><ul>
+<li>accept()&#160;:&#160;<a class="el" href="classSecureServer.html#af847ec6cd56bca256b75fda5942285d1">SecureServer&lt; NetServer, NetClient &gt;</a>, <a class="el" href="classTinyTLSServer.html#a05b0def0f939ad2cf0b1d04165552aec">TinyTLSServer</a></li>
 <li>active()&#160;:&#160;<a class="el" href="classtinytls_1_1TrafficKeys.html#afa945da5ccd65e523d7b5343c5afd7ae">tinytls::TrafficKeys</a></li>
-<li>add()&#160;:&#160;<a class="el" href="classtinytls_1_1BigInt.html#a17c165f9f96c6e7d367e990c84e5336e">tinytls::BigInt</a>, <a class="el" href="classtinytls_1_1CertificateStore.html#a47cc5acf478bda414fdf9b8faabcaeb2">tinytls::CertificateStore</a>, <a class="el" href="classtinytls_1_1Field25519.html#afa43513f243ff4e6188722faf682817c">tinytls::Field25519</a>, <a class="el" href="classtinytls_1_1JitterHealthTest.html#abebdcac57a73bf1a1fcd40e4f42a8bc7">tinytls::JitterHealthTest</a></li>
+<li>add()&#160;:&#160;<a class="el" href="classtinytls_1_1BigInt.html#a17c165f9f96c6e7d367e990c84e5336e">tinytls::BigInt</a>, <a class="el" href="classtinytls_1_1CertificateStore.html#a47cc5acf478bda414fdf9b8faabcaeb2">tinytls::CertificateStore</a>, <a class="el" href="classtinytls_1_1Field25519.html#afa43513f243ff4e6188722faf682817c">tinytls::Field25519</a>, <a class="el" href="classtinytls_1_1JitterHealthTest.html#abebdcac57a73bf1a1fcd40e4f42a8bc7">tinytls::JitterHealthTest</a>, <a class="el" href="classtinytls_1_1Modulus256.html#a3dba45791c786322e986b610741b6162">tinytls::Modulus256</a></li>
 <li>addDer()&#160;:&#160;<a class="el" href="classtinytls_1_1CertificateStore.html#aa53d187325b8217aef64b6e7e559714e">tinytls::CertificateStore</a></li>
-<li>addEntropySource()&#160;:&#160;<a class="el" href="classSecureClient.html#a8fc69754772c738b074469dbd077b76d">SecureClient&lt; NetClient &gt;</a>, <a class="el" href="classTinyTLS.html#a6aca2bae08c87e8e629cdd4cfbda1de6">TinyTLS</a></li>
+<li>addEntropySource()&#160;:&#160;<a class="el" href="classSecureClient.html#a8fc69754772c738b074469dbd077b76d">SecureClient&lt; NetClient &gt;</a>, <a class="el" href="classtinytls_1_1Connection.html#a4377258db74a6841acb8d64e46b502cb">tinytls::Connection</a></li>
 <li>addMod()&#160;:&#160;<a class="el" href="classtinytls_1_1Montgomery.html#a675ca475c882a7eb0f2e1cb479547074">tinytls::Montgomery</a></li>
 <li>addPem()&#160;:&#160;<a class="el" href="classtinytls_1_1CertificateStore.html#ac7c52127b7898d831b312d734b6f3182">tinytls::CertificateStore</a></li>
 <li>addSource()&#160;:&#160;<a class="el" href="classtinytls_1_1Entropy.html#acafbb3fad8138fafa63c90c8c6acbd07">tinytls::Entropy</a></li>
 <li>advance()&#160;:&#160;<a class="el" href="classtinytls_1_1TrafficKeys.html#acb7797580eaba38c7e3d1da5ce7ad854">tinytls::TrafficKeys</a></li>
 <li>Aes()&#160;:&#160;<a class="el" href="classtinytls_1_1Aes.html#a149c9540e0b723d873044c33d4d4ba54">tinytls::Aes</a></li>
-<li>allocate()&#160;:&#160;<a class="el" href="classtinytls_1_1NoPsram.html#a87111610de3ec324fe2fca20a772d4cd">tinytls::NoPsram</a>, <a class="el" href="classtinytls_1_1RamMemory.html#ac24bc04d925be68929551982f337562a">tinytls::RamMemory</a></li>
+<li>allocate()&#160;:&#160;<a class="el" href="classtinytls_1_1HeapArray.html#abd9017bb168abe89d5b798b58cbf8109">tinytls::HeapArray&lt; T &gt;</a>, <a class="el" href="classtinytls_1_1NoPsram.html#a87111610de3ec324fe2fca20a772d4cd">tinytls::NoPsram</a>, <a class="el" href="classtinytls_1_1RamMemory.html#ac24bc04d925be68929551982f337562a">tinytls::RamMemory</a></li>
+<li>allowsDigitalSignature()&#160;:&#160;<a class="el" href="classtinytls_1_1Certificate.html#af4c2be373ec7d7c97e465af505cd1209">tinytls::Certificate</a></li>
+<li>allowsServerAuth()&#160;:&#160;<a class="el" href="classtinytls_1_1Certificate.html#a42749189387c398886d6a89fd50db09f">tinytls::Certificate</a></li>
 <li>at()&#160;:&#160;<a class="el" href="classtinytls_1_1CertificateStore.html#af3aefc1a4c9ed2b799925fb4edba0d15">tinytls::CertificateStore</a></li>
 <li>atEnd()&#160;:&#160;<a class="el" href="classtinytls_1_1DerReader.html#ae91b6600014691fd4f58d76619cb1cfd">tinytls::DerReader</a></li>
-<li>attach()&#160;:&#160;<a class="el" href="classTinyTLS.html#a24993f99f35cca24d94f714fca841e2d">TinyTLS</a></li>
-<li>available()&#160;:&#160;<a class="el" href="classClientTransport.html#af281037807354b59ce1f4ba16ad0012f">ClientTransport&lt; NetClient &gt;</a>, <a class="el" href="classSecureClient.html#aa9de2d63e9c14352e3924272e64c5037">SecureClient&lt; NetClient &gt;</a>, <a class="el" href="classTinyTLS.html#a3ae2bf8b2325c72a592449cdbda50c32">TinyTLS</a>, <a class="el" href="classtinytls_1_1Session.html#ad1d2b766aff9621ebfbb677137478108">tinytls::Session</a>, <a class="el" href="classtinytls_1_1Transport.html#a3521e6f76b2cc7d8727d413f13cf71df">tinytls::Transport</a></li>
+<li>attach()&#160;:&#160;<a class="el" href="classtinytls_1_1Connection.html#a10d8c03933588261cee05215d756118a">tinytls::Connection</a></li>
+<li>available()&#160;:&#160;<a class="el" href="classClientTransport.html#af281037807354b59ce1f4ba16ad0012f">ClientTransport&lt; NetClient &gt;</a>, <a class="el" href="classSecureClient.html#aa9de2d63e9c14352e3924272e64c5037">SecureClient&lt; NetClient &gt;</a>, <a class="el" href="classtinytls_1_1Connection.html#a15865b28795efa93e885b0af436b198d">tinytls::Connection</a>, <a class="el" href="classtinytls_1_1SessionBase.html#a993db4264ca231254d56823b0d736949">tinytls::SessionBase</a>, <a class="el" href="classtinytls_1_1Transport.html#a3521e6f76b2cc7d8727d413f13cf71df">tinytls::Transport</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

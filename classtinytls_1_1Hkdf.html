@@ -21,9 +21,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.3.1</span>
    </div>
-   <div id="projectbrief">Header-only TLS 1.3 client for Arduino and C++</div>
+   <div id="projectbrief">Header-only TLS 1.3 client and server for Arduino and C++</div>
   </td>
  </tr>
  </tbody>
@@ -108,10 +108,10 @@ Public Member Functions</h2></td></tr>
 </ul>
 <p>The object only owns scratch buffers, so one instance can serve a whole handshake.</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classtinytls_1_1Hkdf.html">Hkdf</a> <a class="code hl_class" href="classtinytls_1_1HeapArray.html">hk</a>;</div>
-<div class="line"><a class="code hl_class" href="classtinytls_1_1HeapArray.html">uint8_t</a> <a class="code hl_class" href="classtinytls_1_1HeapArray.html">prk</a>[32], <a class="code hl_class" href="classtinytls_1_1HeapArray.html">key</a>[16];</div>
+<div class="line"><a class="code hl_class" href="classtinytls_1_1HeapArray.html">uint8_t</a> <a class="code hl_class" href="classtinytls_1_1HeapArray.html">prk</a>[32], key[16];</div>
 <div class="line"><a class="code hl_class" href="classtinytls_1_1HeapArray.html">hk</a>.extract(<a class="code hl_class" href="classtinytls_1_1HeapArray.html">salt</a>, <a class="code hl_class" href="classtinytls_1_1HeapArray.html">salt_len</a>, <a class="code hl_class" href="classtinytls_1_1HeapArray.html">ikm</a>, <a class="code hl_class" href="classtinytls_1_1HeapArray.html">ikm_len</a>, <a class="code hl_class" href="classtinytls_1_1HeapArray.html">prk</a>);</div>
-<div class="line"><a class="code hl_class" href="classtinytls_1_1HeapArray.html">hk</a>.expandLabel(<a class="code hl_class" href="classtinytls_1_1HeapArray.html">prk</a>, <span class="stringliteral">&quot;key&quot;</span>, <span class="keyword">nullptr</span>, 0, <a class="code hl_class" href="classtinytls_1_1HeapArray.html">key</a>, <span class="keyword">sizeof</span>(<a class="code hl_class" href="classtinytls_1_1HeapArray.html">key</a>));</div>
-<div class="ttc" id="aclasstinytls_1_1HeapArray_html"><div class="ttname"><a href="classtinytls_1_1HeapArray.html">tinytls::HeapArray</a></div><div class="ttdoc">Zero-initialised array on the heap. Not copyable. The contents are wiped when the array is destroyed,...</div><div class="ttdef"><b>Definition</b> heap.h:76</div></div>
+<div class="line"><a class="code hl_class" href="classtinytls_1_1HeapArray.html">hk</a>.expandLabel(<a class="code hl_class" href="classtinytls_1_1HeapArray.html">prk</a>, <span class="stringliteral">&quot;key&quot;</span>, <span class="keyword">nullptr</span>, 0, key, <span class="keyword">sizeof</span>(key));</div>
+<div class="ttc" id="aclasstinytls_1_1HeapArray_html"><div class="ttname"><a href="classtinytls_1_1HeapArray.html">tinytls::HeapArray</a></div><div class="ttdoc">Zero-initialised array on the heap. Not copyable. The contents are wiped when the array is destroyed,...</div><div class="ttdef"><b>Definition</b> heap.h:104</div></div>
 <div class="ttc" id="aclasstinytls_1_1Hkdf_html"><div class="ttname"><a href="classtinytls_1_1Hkdf.html">tinytls::Hkdf</a></div><div class="ttdoc">HMAC-based key derivation (RFC 5869) and the TLS 1.3 secret helpers (RFC 8446 section 7....</div><div class="ttdef"><b>Definition</b> hkdf.h:107</div></div>
 </div><!-- fragment --> </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="abc7276fb930368ff8b9970a90af3f0a2" name="abc7276fb930368ff8b9970a90af3f0a2"></a>

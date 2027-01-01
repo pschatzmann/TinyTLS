@@ -21,9 +21,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.3.1</span>
    </div>
-   <div id="projectbrief">Header-only TLS 1.3 client for Arduino and C++</div>
+   <div id="projectbrief">Header-only TLS 1.3 client and server for Arduino and C++</div>
   </td>
  </tr>
  </tbody>
@@ -81,58 +81,366 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>TLS 1.3 client session (RFC 8446): handshake, record layer and application data.  
+<p>TLS 1.3 client session (RFC 8446).  
  <a href="classtinytls_1_1Session.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="session_8h_source.html">session.h</a>&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for tinytls::Session:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classtinytls_1_1Session.png" usemap="#tinytls::Session_map" alt=""/>
+  <map id="tinytls::Session_map" name="tinytls::Session_map">
+<area href="classtinytls_1_1SessionBase.html" title="Common part of the TLS 1.3 client and server sessions (RFC 8446)." alt="tinytls::SessionBase" shape="rect" coords="0,0,122,24"/>
+  </map>
+</div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a5bece2a24f7ae6fc4f9b2c677beccd7b" id="r_a5bece2a24f7ae6fc4f9b2c677beccd7b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#a5bece2a24f7ae6fc4f9b2c677beccd7b">Session</a> ()</td></tr>
 <tr class="separator:a5bece2a24f7ae6fc4f9b2c677beccd7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af6a3feb9caa056dc0cfacf9045592c44" id="r_af6a3feb9caa056dc0cfacf9045592c44"><td class="memItemLeft" align="right" valign="top"><a id="af6a3feb9caa056dc0cfacf9045592c44" name="af6a3feb9caa056dc0cfacf9045592c44"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>Session</b> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1Session.html">Session</a> &amp;)=<a class="el" href="classtinytls_1_1HeapArray.html">delete</a></td></tr>
-<tr class="separator:af6a3feb9caa056dc0cfacf9045592c44"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad8610ac62cc1fb98e8a3cba4b0d62fb3" id="r_ad8610ac62cc1fb98e8a3cba4b0d62fb3"><td class="memItemLeft" align="right" valign="top"><a id="ad8610ac62cc1fb98e8a3cba4b0d62fb3" name="ad8610ac62cc1fb98e8a3cba4b0d62fb3"></a>
-<a class="el" href="classtinytls_1_1Session.html">Session</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1Session.html">Session</a> &amp;)=<a class="el" href="classtinytls_1_1HeapArray.html">delete</a></td></tr>
-<tr class="separator:ad8610ac62cc1fb98e8a3cba4b0d62fb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6f885b0850c87abe85bfaed6b5787253" id="r_a6f885b0850c87abe85bfaed6b5787253"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#a6f885b0850c87abe85bfaed6b5787253">bind</a> (<a class="el" href="classtinytls_1_1Transport.html">Transport</a> *<a class="el" href="classtinytls_1_1HeapArray.html">net</a>, <a class="el" href="classtinytls_1_1Drbg.html">Drbg</a> *<a class="el" href="classtinytls_1_1HeapArray.html">rng</a>)</td></tr>
-<tr class="separator:a6f885b0850c87abe85bfaed6b5787253"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac4ea8d990e830187e4af265b14648c97" id="r_ac4ea8d990e830187e4af265b14648c97"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#ac4ea8d990e830187e4af265b14648c97">configure</a> (<a class="el" href="config_8h.html#a61f455face95033b14696702bd6c00da">VerifyMode</a> <a class="el" href="classtinytls_1_1HeapArray.html">mode</a>, <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1CertificateStore.html">CertificateStore</a> *<a class="el" href="classtinytls_1_1HeapArray.html">trust</a>, <a class="el" href="config_8h.html#af149ceb87d801de41754a91a489cc34c">TimeFn</a> <a class="el" href="classtinytls_1_1HeapArray.html">time</a>)</td></tr>
 <tr class="separator:ac4ea8d990e830187e4af265b14648c97"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aacf94b00a351202085d950732a982a95" id="r_aacf94b00a351202085d950732a982a95"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#aacf94b00a351202085d950732a982a95">setHostname</a> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">char</a> *<a class="el" href="classtinytls_1_1HeapArray.html">host</a>)</td></tr>
 <tr class="separator:aacf94b00a351202085d950732a982a95"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acd942496aea063104d78568655bed889" id="r_acd942496aea063104d78568655bed889"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#acd942496aea063104d78568655bed889">reset</a> ()</td></tr>
-<tr class="separator:acd942496aea063104d78568655bed889"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0f4c2f48387c21515aa1049f55e6b93e" id="r_a0f4c2f48387c21515aa1049f55e6b93e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#a0f4c2f48387c21515aa1049f55e6b93e">handshake</a> ()</td></tr>
-<tr class="separator:a0f4c2f48387c21515aa1049f55e6b93e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4fd22df10c277e60d9e94ef970edb4ea" id="r_a4fd22df10c277e60d9e94ef970edb4ea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#a4fd22df10c277e60d9e94ef970edb4ea">write</a> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">buf</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">len</a>)</td></tr>
-<tr class="separator:a4fd22df10c277e60d9e94ef970edb4ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4d59109ae6ea264e3bbca21c14134ee6" id="r_a4d59109ae6ea264e3bbca21c14134ee6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#a4d59109ae6ea264e3bbca21c14134ee6">read</a> (<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">buf</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">len</a>)</td></tr>
-<tr class="separator:a4d59109ae6ea264e3bbca21c14134ee6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a22f6dbc11324e20576e20a30c613671a" id="r_a22f6dbc11324e20576e20a30c613671a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#a22f6dbc11324e20576e20a30c613671a">pending</a> () <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
-<tr class="separator:a22f6dbc11324e20576e20a30c613671a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad1d2b766aff9621ebfbb677137478108" id="r_ad1d2b766aff9621ebfbb677137478108"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#ad1d2b766aff9621ebfbb677137478108">available</a> ()</td></tr>
-<tr class="separator:ad1d2b766aff9621ebfbb677137478108"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a64babfbfc17dd0f6ea0fd48e4753f433" id="r_a64babfbfc17dd0f6ea0fd48e4753f433"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#a64babfbfc17dd0f6ea0fd48e4753f433">closeNotify</a> ()</td></tr>
-<tr class="separator:a64babfbfc17dd0f6ea0fd48e4753f433"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8138bb0e5a43b3d8c4b2a307055e8b65" id="r_a8138bb0e5a43b3d8c4b2a307055e8b65"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#a8138bb0e5a43b3d8c4b2a307055e8b65">handshakeComplete</a> () <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
-<tr class="separator:a8138bb0e5a43b3d8c4b2a307055e8b65"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6690d269d7cba0fc1ac7bd1cdadb317a" id="r_a6690d269d7cba0fc1ac7bd1cdadb317a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#a6690d269d7cba0fc1ac7bd1cdadb317a">peerClosed</a> () <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
-<tr class="separator:a6690d269d7cba0fc1ac7bd1cdadb317a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a743b16ffbb0b262d322254d2c7ae5a02" id="r_a743b16ffbb0b262d322254d2c7ae5a02"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#a743b16ffbb0b262d322254d2c7ae5a02">reset</a> () <a class="el" href="classtinytls_1_1HeapArray.html">override</a></td></tr>
+<tr class="separator:a743b16ffbb0b262d322254d2c7ae5a02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42eafbb0702896c1b8dd95057e00f14b" id="r_a42eafbb0702896c1b8dd95057e00f14b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#a42eafbb0702896c1b8dd95057e00f14b">handshake</a> () <a class="el" href="classtinytls_1_1HeapArray.html">override</a></td></tr>
+<tr class="separator:a42eafbb0702896c1b8dd95057e00f14b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6aa320a6c4279916f97fd4bc9b9e491a" id="r_a6aa320a6c4279916f97fd4bc9b9e491a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#a6aa320a6c4279916f97fd4bc9b9e491a">verifyFlags</a> () <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
 <tr class="separator:a6aa320a6c4279916f97fd4bc9b9e491a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3c3075604fc8f8406888fdd385a4e41f" id="r_a3c3075604fc8f8406888fdd385a4e41f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#a3c3075604fc8f8406888fdd385a4e41f">version</a> () <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
-<tr class="separator:a3c3075604fc8f8406888fdd385a4e41f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afa9b88984194281f81dc20c736e6fb86" id="r_afa9b88984194281f81dc20c736e6fb86"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1Session.html#afa9b88984194281f81dc20c736e6fb86">cipherSuite</a> () <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
-<tr class="separator:afa9b88984194281f81dc20c736e6fb86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classtinytls_1_1SessionBase"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classtinytls_1_1SessionBase')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classtinytls_1_1SessionBase.html">tinytls::SessionBase</a></td></tr>
+<tr class="memitem:a60aec438a36387abc87bba40f2e84c51 inherit pub_methods_classtinytls_1_1SessionBase" id="r_a60aec438a36387abc87bba40f2e84c51"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a60aec438a36387abc87bba40f2e84c51">SessionBase</a> ()</td></tr>
+<tr class="separator:a60aec438a36387abc87bba40f2e84c51 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac005377725e64b1bfcee35a625c9ae84 inherit pub_methods_classtinytls_1_1SessionBase" id="r_ac005377725e64b1bfcee35a625c9ae84"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">virtual</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#ac005377725e64b1bfcee35a625c9ae84">~SessionBase</a> ()</td></tr>
+<tr class="separator:ac005377725e64b1bfcee35a625c9ae84 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82cca2685f81557a651ff5d2f5d7ada4 inherit pub_methods_classtinytls_1_1SessionBase" id="r_a82cca2685f81557a651ff5d2f5d7ada4"><td class="memItemLeft" align="right" valign="top">
+&#160;</td><td class="memItemRight" valign="bottom"><b>SessionBase</b> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1SessionBase.html">SessionBase</a> &amp;)=<a class="el" href="classtinytls_1_1HeapArray.html">delete</a></td></tr>
+<tr class="separator:a82cca2685f81557a651ff5d2f5d7ada4 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ba08c5191f501d65d51f6582716d066 inherit pub_methods_classtinytls_1_1SessionBase" id="r_a6ba08c5191f501d65d51f6582716d066"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1SessionBase.html">SessionBase</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1SessionBase.html">SessionBase</a> &amp;)=<a class="el" href="classtinytls_1_1HeapArray.html">delete</a></td></tr>
+<tr class="separator:a6ba08c5191f501d65d51f6582716d066 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af76fafcd369b706ef9ec40f6c65dd4e4 inherit pub_methods_classtinytls_1_1SessionBase" id="r_af76fafcd369b706ef9ec40f6c65dd4e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#af76fafcd369b706ef9ec40f6c65dd4e4">bind</a> (<a class="el" href="classtinytls_1_1Transport.html">Transport</a> *<a class="el" href="classtinytls_1_1HeapArray.html">net</a>, <a class="el" href="classtinytls_1_1Drbg.html">Drbg</a> *<a class="el" href="classtinytls_1_1HeapArray.html">rng</a>)</td></tr>
+<tr class="separator:af76fafcd369b706ef9ec40f6c65dd4e4 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a637f366e3bcb7bbe6f8c89bd91d933f4 inherit pub_methods_classtinytls_1_1SessionBase" id="r_a637f366e3bcb7bbe6f8c89bd91d933f4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a637f366e3bcb7bbe6f8c89bd91d933f4">releaseBuffers</a> ()</td></tr>
+<tr class="separator:a637f366e3bcb7bbe6f8c89bd91d933f4 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f714abf330c9166a74f22d487758b7f inherit pub_methods_classtinytls_1_1SessionBase" id="r_a2f714abf330c9166a74f22d487758b7f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a2f714abf330c9166a74f22d487758b7f">write</a> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">buf</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">len</a>)</td></tr>
+<tr class="separator:a2f714abf330c9166a74f22d487758b7f inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d1109540f694238941bb14a96405b64 inherit pub_methods_classtinytls_1_1SessionBase" id="r_a5d1109540f694238941bb14a96405b64"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a5d1109540f694238941bb14a96405b64">read</a> (<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">buf</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">len</a>)</td></tr>
+<tr class="separator:a5d1109540f694238941bb14a96405b64 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9244c11e5febb3882bcb09838f0be959 inherit pub_methods_classtinytls_1_1SessionBase" id="r_a9244c11e5febb3882bcb09838f0be959"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a9244c11e5febb3882bcb09838f0be959">pending</a> () <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:a9244c11e5febb3882bcb09838f0be959 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a993db4264ca231254d56823b0d736949 inherit pub_methods_classtinytls_1_1SessionBase" id="r_a993db4264ca231254d56823b0d736949"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a993db4264ca231254d56823b0d736949">available</a> ()</td></tr>
+<tr class="separator:a993db4264ca231254d56823b0d736949 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac1d0a2e7e1b22ee794c87679aa275cec inherit pub_methods_classtinytls_1_1SessionBase" id="r_ac1d0a2e7e1b22ee794c87679aa275cec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#ac1d0a2e7e1b22ee794c87679aa275cec">closeNotify</a> ()</td></tr>
+<tr class="separator:ac1d0a2e7e1b22ee794c87679aa275cec inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b01f9fe6a344dc0b8765c9a359c6d29 inherit pub_methods_classtinytls_1_1SessionBase" id="r_a4b01f9fe6a344dc0b8765c9a359c6d29"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a4b01f9fe6a344dc0b8765c9a359c6d29">handshakeComplete</a> () <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:a4b01f9fe6a344dc0b8765c9a359c6d29 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e4b5c901e65cad7059d61a951baaee1 inherit pub_methods_classtinytls_1_1SessionBase" id="r_a7e4b5c901e65cad7059d61a951baaee1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a7e4b5c901e65cad7059d61a951baaee1">peerClosed</a> () <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:a7e4b5c901e65cad7059d61a951baaee1 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa83c5f8a5caee0aad14d2f60fc10fdc3 inherit pub_methods_classtinytls_1_1SessionBase" id="r_aa83c5f8a5caee0aad14d2f60fc10fdc3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#aa83c5f8a5caee0aad14d2f60fc10fdc3">receiveError</a> () <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:aa83c5f8a5caee0aad14d2f60fc10fdc3 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49c372ed1d4fdd1a8376cc35481a6a70 inherit pub_methods_classtinytls_1_1SessionBase" id="r_a49c372ed1d4fdd1a8376cc35481a6a70"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a49c372ed1d4fdd1a8376cc35481a6a70">version</a> () <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:a49c372ed1d4fdd1a8376cc35481a6a70 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f2c277aeb2a3a8cae253d0b24182ad1 inherit pub_methods_classtinytls_1_1SessionBase" id="r_a0f2c277aeb2a3a8cae253d0b24182ad1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a0f2c277aeb2a3a8cae253d0b24182ad1">cipherSuite</a> () <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:a0f2c277aeb2a3a8cae253d0b24182ad1 inherit pub_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
+<tr class="inherit_header pro_methods_classtinytls_1_1SessionBase"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classtinytls_1_1SessionBase')"><img src="closed.png" alt="-"/>&#160;Protected Member Functions inherited from <a class="el" href="classtinytls_1_1SessionBase.html">tinytls::SessionBase</a></td></tr>
+<tr class="memitem:a1211758aa1fc824c349d7103ae7ef655 inherit pro_methods_classtinytls_1_1SessionBase" id="r_a1211758aa1fc824c349d7103ae7ef655"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">uint16_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a1211758aa1fc824c349d7103ae7ef655">rd16</a> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">p</a>) <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:a1211758aa1fc824c349d7103ae7ef655 inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa339b8e229b96eed0261c0aadfabbbb8 inherit pro_methods_classtinytls_1_1SessionBase" id="r_aa339b8e229b96eed0261c0aadfabbbb8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#aa339b8e229b96eed0261c0aadfabbbb8">rd24</a> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">p</a>) <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:aa339b8e229b96eed0261c0aadfabbbb8 inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67601696db2cfbe2ce787ac74a913caa inherit pro_methods_classtinytls_1_1SessionBase" id="r_a67601696db2cfbe2ce787ac74a913caa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a67601696db2cfbe2ce787ac74a913caa">wr16</a> (<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">p</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">o</a>, <a class="el" href="classtinytls_1_1HeapArray.html">uint32_t</a> v) <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:a67601696db2cfbe2ce787ac74a913caa inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af2bb43212696332304d5ee07269e0bdc inherit pro_methods_classtinytls_1_1SessionBase" id="r_af2bb43212696332304d5ee07269e0bdc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#af2bb43212696332304d5ee07269e0bdc">transcriptHash</a> (<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">out</a>[32]) <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:af2bb43212696332304d5ee07269e0bdc inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acffb718f4fb0da097033b039c1c0a664 inherit pro_methods_classtinytls_1_1SessionBase" id="r_acffb718f4fb0da097033b039c1c0a664"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#acffb718f4fb0da097033b039c1c0a664">sendRecord</a> (<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> type, <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *data, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">len</a>)</td></tr>
+<tr class="separator:acffb718f4fb0da097033b039c1c0a664 inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4d6e947b6b9680839ebb77e8176a52a inherit pro_methods_classtinytls_1_1SessionBase" id="r_af4d6e947b6b9680839ebb77e8176a52a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#af4d6e947b6b9680839ebb77e8176a52a">flush</a> ()</td></tr>
+<tr class="separator:af4d6e947b6b9680839ebb77e8176a52a inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8574aea96d3e69aa916c020ec35679e4 inherit pro_methods_classtinytls_1_1SessionBase" id="r_a8574aea96d3e69aa916c020ec35679e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a8574aea96d3e69aa916c020ec35679e4">fetchRecord</a> ()</td></tr>
+<tr class="separator:a8574aea96d3e69aa916c020ec35679e4 inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca85d7f14daf71cebe5ef9444eb8a1df inherit pro_methods_classtinytls_1_1SessionBase" id="r_aca85d7f14daf71cebe5ef9444eb8a1df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#aca85d7f14daf71cebe5ef9444eb8a1df">readHandshake</a> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *&amp;<a class="el" href="classtinytls_1_1HeapArray.html">msg</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> &amp;<a class="el" href="classtinytls_1_1HeapArray.html">msg_len</a>)</td></tr>
+<tr class="separator:aca85d7f14daf71cebe5ef9444eb8a1df inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abff8ee503e7bf80be4fad855057e667c inherit pro_methods_classtinytls_1_1SessionBase" id="r_abff8ee503e7bf80be4fad855057e667c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#abff8ee503e7bf80be4fad855057e667c">limitRecords</a> (<a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> record_size_limit)</td></tr>
+<tr class="separator:abff8ee503e7bf80be4fad855057e667c inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2063ed8a67a9c4fcc4d7a3118f76dbc2 inherit pro_methods_classtinytls_1_1SessionBase" id="r_a2063ed8a67a9c4fcc4d7a3118f76dbc2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a2063ed8a67a9c4fcc4d7a3118f76dbc2">consumeHandshake</a> ()</td></tr>
+<tr class="separator:a2063ed8a67a9c4fcc4d7a3118f76dbc2 inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac7d319820575fef42e72349ae7ae21c3 inherit pro_methods_classtinytls_1_1SessionBase" id="r_ac7d319820575fef42e72349ae7ae21c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#ac7d319820575fef42e72349ae7ae21c3">recvSome</a> (<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">buf</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">len</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> &amp;<a class="el" href="classtinytls_1_1HeapArray.html">got</a>)</td></tr>
+<tr class="separator:ac7d319820575fef42e72349ae7ae21c3 inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e3380783f390700100512ed2a781b7e inherit pro_methods_classtinytls_1_1SessionBase" id="r_a5e3380783f390700100512ed2a781b7e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a5e3380783f390700100512ed2a781b7e">postHandshake</a> ()</td></tr>
+<tr class="separator:a5e3380783f390700100512ed2a781b7e inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a208d27d01b0f6d38d25b0c2f95d9c56d inherit pro_methods_classtinytls_1_1SessionBase" id="r_a208d27d01b0f6d38d25b0c2f95d9c56d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a208d27d01b0f6d38d25b0c2f95d9c56d">received</a> (<a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a> e)</td></tr>
+<tr class="separator:a208d27d01b0f6d38d25b0c2f95d9c56d inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adca365bed2eb7304815b4b69fbe44aed inherit pro_methods_classtinytls_1_1SessionBase" id="r_adca365bed2eb7304815b4b69fbe44aed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#adca365bed2eb7304815b4b69fbe44aed">signedContent</a> (<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">out</a>[<a class="el" href="classtinytls_1_1SessionBase.html#a5029afa007757ba298699cabbf0886ac">kSignedContentSize</a>]) <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:adca365bed2eb7304815b4b69fbe44aed inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72875777ded3c7b77ceca1b7a045baf3 inherit pro_methods_classtinytls_1_1SessionBase" id="r_a72875777ded3c7b77ceca1b7a045baf3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a72875777ded3c7b77ceca1b7a045baf3">deriveHandshakeSecrets</a> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">shared</a>[32], <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *&amp;<a class="el" href="classtinytls_1_1HeapArray.html">c_hs</a>, <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *&amp;<a class="el" href="classtinytls_1_1HeapArray.html">s_hs</a>)</td></tr>
+<tr class="separator:a72875777ded3c7b77ceca1b7a045baf3 inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1de86edb532e916059905029e844ba85 inherit pro_methods_classtinytls_1_1SessionBase" id="r_a1de86edb532e916059905029e844ba85"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a1de86edb532e916059905029e844ba85">deriveApplicationSecrets</a> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">th_sf</a>[32], <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *&amp;<a class="el" href="classtinytls_1_1HeapArray.html">c_ap</a>, <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *&amp;<a class="el" href="classtinytls_1_1HeapArray.html">s_ap</a>)</td></tr>
+<tr class="separator:a1de86edb532e916059905029e844ba85 inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3dab7a25875d98a961f5dc38a5aaa5c8 inherit pro_methods_classtinytls_1_1SessionBase" id="r_a3dab7a25875d98a961f5dc38a5aaa5c8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a3dab7a25875d98a961f5dc38a5aaa5c8">finishedMac</a> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> key[32], <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">out</a>[32])</td></tr>
+<tr class="separator:a3dab7a25875d98a961f5dc38a5aaa5c8 inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c742e182ffb799d4fc59ab1e79f6e31 inherit pro_methods_classtinytls_1_1SessionBase" id="r_a7c742e182ffb799d4fc59ab1e79f6e31"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a7c742e182ffb799d4fc59ab1e79f6e31">equal</a> (<a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">a</a>, <a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *<a class="el" href="classtinytls_1_1HeapArray.html">b</a>, <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a> <a class="el" href="classtinytls_1_1HeapArray.html">len</a>) <a class="el" href="classtinytls_1_1HeapArray.html">const</a></td></tr>
+<tr class="separator:a7c742e182ffb799d4fc59ab1e79f6e31 inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f68a3ec62d53d5f58fc7dbf0d44f0b3 inherit pro_methods_classtinytls_1_1SessionBase" id="r_a4f68a3ec62d53d5f58fc7dbf0d44f0b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a4f68a3ec62d53d5f58fc7dbf0d44f0b3">wipeSecrets</a> ()</td></tr>
+<tr class="separator:a4f68a3ec62d53d5f58fc7dbf0d44f0b3 inherit pro_methods_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pro_attribs_classtinytls_1_1SessionBase"><td colspan="2" onclick="javascript:toggleInherit('pro_attribs_classtinytls_1_1SessionBase')"><img src="closed.png" alt="-"/>&#160;Protected Attributes inherited from <a class="el" href="classtinytls_1_1SessionBase.html">tinytls::SessionBase</a></td></tr>
+<tr class="memitem:ab4851ef704704092a14785267efecb96 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_ab4851ef704704092a14785267efecb96"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1Transport.html">Transport</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>net_</b></td></tr>
+<tr class="memdesc:ab4851ef704704092a14785267efecb96 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Network connection (not owned). <br /></td></tr>
+<tr class="separator:ab4851ef704704092a14785267efecb96 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0afa470adec89aa3677fc4748445d9d7 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a0afa470adec89aa3677fc4748445d9d7"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1Drbg.html">Drbg</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>rng_</b></td></tr>
+<tr class="memdesc:a0afa470adec89aa3677fc4748445d9d7 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Random generator (not owned). <br /></td></tr>
+<tr class="separator:a0afa470adec89aa3677fc4748445d9d7 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e2b444374d9070957420d0cbbb7baf6 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a5e2b444374d9070957420d0cbbb7baf6"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1Hkdf.html">Hkdf</a>&#160;</td><td class="memItemRight" valign="bottom"><b>hkdf_</b></td></tr>
+<tr class="memdesc:a5e2b444374d9070957420d0cbbb7baf6 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Key-derivation helper (member, not a per-call local). <br /></td></tr>
+<tr class="separator:a5e2b444374d9070957420d0cbbb7baf6 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd1a5e2b9aa275c675c018ce5ae83047 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_acd1a5e2b9aa275c675c018ce5ae83047"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1Hmac.html">Hmac</a>&#160;</td><td class="memItemRight" valign="bottom"><b>hmac_</b></td></tr>
+<tr class="memdesc:acd1a5e2b9aa275c675c018ce5ae83047 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">MAC helper for the Finished messages. <br /></td></tr>
+<tr class="separator:acd1a5e2b9aa275c675c018ce5ae83047 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b6362622bd8d7b1549c340ffbcdf3e1 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a7b6362622bd8d7b1549c340ffbcdf3e1"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">HeapArray</a>&lt; <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>ks_</b></td></tr>
+<tr class="memdesc:a7b6362622bd8d7b1549c340ffbcdf3e1 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Key-schedule scratch on the heap (secrets, wiped after use). <br /></td></tr>
+<tr class="separator:a7b6362622bd8d7b1549c340ffbcdf3e1 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3b81a1866fcb4106a6e69c53133c5e6d inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a3b81a1866fcb4106a6e69c53133c5e6d"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><b>handshake_complete_</b></td></tr>
+<tr class="memdesc:a3b81a1866fcb4106a6e69c53133c5e6d inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Application data can be exchanged. <br /></td></tr>
+<tr class="separator:a3b81a1866fcb4106a6e69c53133c5e6d inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a97daa93ddd3703d660d98b58534c4bce inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a97daa93ddd3703d660d98b58534c4bce"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">uint16_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>cipher_</b></td></tr>
+<tr class="memdesc:a97daa93ddd3703d660d98b58534c4bce inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Negotiated cipher suite. <br /></td></tr>
+<tr class="separator:a97daa93ddd3703d660d98b58534c4bce inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57737abf106ff08b02574fb020298523 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a57737abf106ff08b02574fb020298523"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><b>peer_close_notify_</b></td></tr>
+<tr class="memdesc:a57737abf106ff08b02574fb020298523 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">The peer sent close_notify. <br /></td></tr>
+<tr class="separator:a57737abf106ff08b02574fb020298523 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfcd4f3e0c534c50cccd56541c87599a inherit pro_attribs_classtinytls_1_1SessionBase" id="r_acfcd4f3e0c534c50cccd56541c87599a"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>peer_alert_</b></td></tr>
+<tr class="memdesc:acfcd4f3e0c534c50cccd56541c87599a inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Description of a fatal alert from the peer, or 0. <br /></td></tr>
+<tr class="separator:acfcd4f3e0c534c50cccd56541c87599a inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae79d8193fa34263e178d56a5e2673784 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_ae79d8193fa34263e178d56a5e2673784"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a>&#160;</td><td class="memItemRight" valign="bottom"><b>rx_error_</b></td></tr>
+<tr class="memdesc:ae79d8193fa34263e178d56a5e2673784 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fatal error while receiving after the handshake, or <a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfaa60852f204ed8028c1c58808b746d115" title="Success.">Error::Ok</a>. <br /></td></tr>
+<tr class="separator:ae79d8193fa34263e178d56a5e2673784 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1a1e8b97117580dfa3d1e6e6afe2f3c inherit pro_attribs_classtinytls_1_1SessionBase" id="r_ae1a1e8b97117580dfa3d1e6e6afe2f3c"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><b>close_notify_sent_</b></td></tr>
+<tr class="memdesc:ae1a1e8b97117580dfa3d1e6e6afe2f3c inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">This side sent close_notify. <br /></td></tr>
+<tr class="separator:ae1a1e8b97117580dfa3d1e6e6afe2f3c inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c139f6a3d3b4811b9f4af6e4d0a7535 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a7c139f6a3d3b4811b9f4af6e4d0a7535"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><b>idle_records_</b></td></tr>
+<tr class="memdesc:a7c139f6a3d3b4811b9f4af6e4d0a7535 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records without application data received in a row. <br /></td></tr>
+<tr class="separator:a7c139f6a3d3b4811b9f4af6e4d0a7535 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21f9ccd67134b06ed7d9ef8eebb62caf inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a21f9ccd67134b06ed7d9ef8eebb62caf"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>session_id_</b> [32]</td></tr>
+<tr class="memdesc:a21f9ccd67134b06ed7d9ef8eebb62caf inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Legacy session id of the ClientHello. <br /></td></tr>
+<tr class="separator:a21f9ccd67134b06ed7d9ef8eebb62caf inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae73335c4f98e245b1e02f0181e6142bb inherit pro_attribs_classtinytls_1_1SessionBase" id="r_ae73335c4f98e245b1e02f0181e6142bb"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>x_priv_</b> [32]</td></tr>
+<tr class="memdesc:ae73335c4f98e245b1e02f0181e6142bb inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ephemeral <a class="el" href="classtinytls_1_1X25519.html" title="X25519 Diffie-Hellman key agreement on Curve25519 (RFC 7748).">X25519</a> private key. <br /></td></tr>
+<tr class="separator:ae73335c4f98e245b1e02f0181e6142bb inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bd58e56b6fca341fa14ccbf8e0f5d8b inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a1bd58e56b6fca341fa14ccbf8e0f5d8b"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>x_pub_</b> [32]</td></tr>
+<tr class="memdesc:a1bd58e56b6fca341fa14ccbf8e0f5d8b inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ephemeral <a class="el" href="classtinytls_1_1X25519.html" title="X25519 Diffie-Hellman key agreement on Curve25519 (RFC 7748).">X25519</a> public key. <br /></td></tr>
+<tr class="separator:a1bd58e56b6fca341fa14ccbf8e0f5d8b inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa826f22874a676fdce047a30059ed50e inherit pro_attribs_classtinytls_1_1SessionBase" id="r_aa826f22874a676fdce047a30059ed50e"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1Sha256.html">Sha256</a>&#160;</td><td class="memItemRight" valign="bottom"><b>transcript_</b></td></tr>
+<tr class="memdesc:aa826f22874a676fdce047a30059ed50e inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Running hash of the handshake messages. <br /></td></tr>
+<tr class="separator:aa826f22874a676fdce047a30059ed50e inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98845beed3c335dff06546816282d802 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a98845beed3c335dff06546816282d802"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>handshake_secret_</b> [32]</td></tr>
+<tr class="memdesc:a98845beed3c335dff06546816282d802 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handshake secret of the key schedule. <br /></td></tr>
+<tr class="separator:a98845beed3c335dff06546816282d802 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52a7b39e2b0aef072f33b02a9d83bad7 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a52a7b39e2b0aef072f33b02a9d83bad7"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>finished_key_c_</b> [32]</td></tr>
+<tr class="memdesc:a52a7b39e2b0aef072f33b02a9d83bad7 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Key of the client Finished message. <br /></td></tr>
+<tr class="separator:a52a7b39e2b0aef072f33b02a9d83bad7 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a997d395dbccac932d9319ffe65c518a1 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a997d395dbccac932d9319ffe65c518a1"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>finished_key_s_</b> [32]</td></tr>
+<tr class="memdesc:a997d395dbccac932d9319ffe65c518a1 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Key of the server Finished message. <br /></td></tr>
+<tr class="separator:a997d395dbccac932d9319ffe65c518a1 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39a0be96f228b92e0049e379e58cbd7e inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a39a0be96f228b92e0049e379e58cbd7e"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1TrafficKeys.html">TrafficKeys</a>&#160;</td><td class="memItemRight" valign="bottom"><b>tx_keys_</b></td></tr>
+<tr class="memdesc:a39a0be96f228b92e0049e379e58cbd7e inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keys for sending. <br /></td></tr>
+<tr class="separator:a39a0be96f228b92e0049e379e58cbd7e inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e458a90aaeec3703b344ba72f5e1cf9 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a8e458a90aaeec3703b344ba72f5e1cf9"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1TrafficKeys.html">TrafficKeys</a>&#160;</td><td class="memItemRight" valign="bottom"><b>rx_keys_</b></td></tr>
+<tr class="memdesc:a8e458a90aaeec3703b344ba72f5e1cf9 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keys for receiving. <br /></td></tr>
+<tr class="separator:a8e458a90aaeec3703b344ba72f5e1cf9 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91ce290174eed850ab86c5bbd5e66643 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a91ce290174eed850ab86c5bbd5e66643"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>rx_hdr_</b> [<a class="el" href="classtinytls_1_1SessionBase.html#a02bd32230a4dcd111754d6a3f13d8f6b">kHeaderSize</a>]</td></tr>
+<tr class="memdesc:a91ce290174eed850ab86c5bbd5e66643 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inbound record header. <br /></td></tr>
+<tr class="separator:a91ce290174eed850ab86c5bbd5e66643 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada2683472f904f07eda95a6c2e1bcf2f inherit pro_attribs_classtinytls_1_1SessionBase" id="r_ada2683472f904f07eda95a6c2e1bcf2f"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>rx_hdr_have_</b></td></tr>
+<tr class="memdesc:ada2683472f904f07eda95a6c2e1bcf2f inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Header bytes received. <br /></td></tr>
+<tr class="separator:ada2683472f904f07eda95a6c2e1bcf2f inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0bc55813212d342afaaff7db560aea9f inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a0bc55813212d342afaaff7db560aea9f"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">HeapArray</a>&lt; <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>rx_buf_</b></td></tr>
+<tr class="memdesc:a0bc55813212d342afaaff7db560aea9f inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inbound record body (PSRAM when available). <br /></td></tr>
+<tr class="separator:a0bc55813212d342afaaff7db560aea9f inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a7c4abe6e0870b2a2504f07aac16b9b inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a3a7c4abe6e0870b2a2504f07aac16b9b"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>rx_have_</b></td></tr>
+<tr class="memdesc:a3a7c4abe6e0870b2a2504f07aac16b9b inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Body bytes received. <br /></td></tr>
+<tr class="separator:a3a7c4abe6e0870b2a2504f07aac16b9b inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a29bc8b26da6aa865a08708252900f266 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a29bc8b26da6aa865a08708252900f266"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>pt_type_</b></td></tr>
+<tr class="memdesc:a29bc8b26da6aa865a08708252900f266 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type of the decrypted record. <br /></td></tr>
+<tr class="separator:a29bc8b26da6aa865a08708252900f266 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a544de740bf5458ecba2181169a28595e inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a544de740bf5458ecba2181169a28595e"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>pt_off_</b></td></tr>
+<tr class="memdesc:a544de740bf5458ecba2181169a28595e inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Offset of its unread plaintext in rx_buf_. <br /></td></tr>
+<tr class="separator:a544de740bf5458ecba2181169a28595e inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53a96d55271ebb7ce1d343b5aa0ea5f4 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a53a96d55271ebb7ce1d343b5aa0ea5f4"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>pt_len_</b></td></tr>
+<tr class="memdesc:a53a96d55271ebb7ce1d343b5aa0ea5f4 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Length of its unread plaintext. <br /></td></tr>
+<tr class="separator:a53a96d55271ebb7ce1d343b5aa0ea5f4 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4cfb3aa4a6ae8e126930275d0b73ea73 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a4cfb3aa4a6ae8e126930275d0b73ea73"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">HeapArray</a>&lt; <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>hs_buf_</b></td></tr>
+<tr class="memdesc:a4cfb3aa4a6ae8e126930275d0b73ea73 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handshake reassembly buffer (PSRAM when available). <br /></td></tr>
+<tr class="separator:a4cfb3aa4a6ae8e126930275d0b73ea73 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b25459570f332f261471f435261d9fc inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a0b25459570f332f261471f435261d9fc"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>hs_have_</b></td></tr>
+<tr class="memdesc:a0b25459570f332f261471f435261d9fc inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bytes of the current message received. <br /></td></tr>
+<tr class="separator:a0b25459570f332f261471f435261d9fc inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7fa10ee82175cde36048de9a94db19cc inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a7fa10ee82175cde36048de9a94db19cc"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>hs_need_</b></td></tr>
+<tr class="memdesc:a7fa10ee82175cde36048de9a94db19cc inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size of the current message, or 0 if unknown. <br /></td></tr>
+<tr class="separator:a7fa10ee82175cde36048de9a94db19cc inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab69f15b7cc679989c68cd7b64a8e24b1 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_ab69f15b7cc679989c68cd7b64a8e24b1"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">HeapArray</a>&lt; <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>tx_buf_</b></td></tr>
+<tr class="memdesc:ab69f15b7cc679989c68cd7b64a8e24b1 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Outbound record (PSRAM when available). <br /></td></tr>
+<tr class="separator:ab69f15b7cc679989c68cd7b64a8e24b1 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96cdf59e850daf82be18ea7215fb1124 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a96cdf59e850daf82be18ea7215fb1124"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>tx_len_</b></td></tr>
+<tr class="memdesc:a96cdf59e850daf82be18ea7215fb1124 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size of the outbound record. <br /></td></tr>
+<tr class="separator:a96cdf59e850daf82be18ea7215fb1124 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec12da193688120051554637012a2979 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_aec12da193688120051554637012a2979"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>tx_off_</b></td></tr>
+<tr class="memdesc:aec12da193688120051554637012a2979 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bytes of it already sent. <br /></td></tr>
+<tr class="separator:aec12da193688120051554637012a2979 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af180d8522adb2a5249eb9842a4699f61 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_af180d8522adb2a5249eb9842a4699f61"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><b>tx_pending_</b></td></tr>
+<tr class="memdesc:af180d8522adb2a5249eb9842a4699f61 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">The outbound record is not completely sent. <br /></td></tr>
+<tr class="separator:af180d8522adb2a5249eb9842a4699f61 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac04102112594bbacf562b9e4612cd8bf inherit pro_attribs_classtinytls_1_1SessionBase" id="r_ac04102112594bbacf562b9e4612cd8bf"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>tx_user_len_</b></td></tr>
+<tr class="memdesc:ac04102112594bbacf562b9e4612cd8bf inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Application bytes in the outbound record. <br /></td></tr>
+<tr class="separator:ac04102112594bbacf562b9e4612cd8bf inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04e37b2f8dbc8b2c37a9129b51fbbfa1 inherit pro_attribs_classtinytls_1_1SessionBase" id="r_a04e37b2f8dbc8b2c37a9129b51fbbfa1"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>tx_limit_</b></td></tr>
+<tr class="memdesc:a04e37b2f8dbc8b2c37a9129b51fbbfa1 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largest plaintext that the peer accepts and that fits our limit. <br /></td></tr>
+<tr class="separator:a04e37b2f8dbc8b2c37a9129b51fbbfa1 inherit pro_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pro_static_attribs_classtinytls_1_1SessionBase"><td colspan="2" onclick="javascript:toggleInherit('pro_static_attribs_classtinytls_1_1SessionBase')"><img src="closed.png" alt="-"/>&#160;Static Protected Attributes inherited from <a class="el" href="classtinytls_1_1SessionBase.html">tinytls::SessionBase</a></td></tr>
+<tr class="memitem:a4b567a2874b042a2c1bd16c3dfd236ac inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a4b567a2874b042a2c1bd16c3dfd236ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a4b567a2874b042a2c1bd16c3dfd236ac">kEmptySha256</a> [32]</td></tr>
+<tr class="separator:a4b567a2874b042a2c1bd16c3dfd236ac inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae962f8c6a4f90437a70ee1742c814977 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_ae962f8c6a4f90437a70ee1742c814977"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#ae962f8c6a4f90437a70ee1742c814977">kRetryRandom</a> [32]</td></tr>
+<tr class="separator:ae962f8c6a4f90437a70ee1742c814977 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a355cb457040e69ae382e65e5eddbaaf8 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a355cb457040e69ae382e65e5eddbaaf8"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kTypeChangeCipherSpec</b> = 20</td></tr>
+<tr class="memdesc:a355cb457040e69ae382e65e5eddbaaf8 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record type change_cipher_spec. <br /></td></tr>
+<tr class="separator:a355cb457040e69ae382e65e5eddbaaf8 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad02fa56fd78f0dcea961b6a372427249 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_ad02fa56fd78f0dcea961b6a372427249"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kTypeAlert</b> = 21</td></tr>
+<tr class="memdesc:ad02fa56fd78f0dcea961b6a372427249 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record type alert. <br /></td></tr>
+<tr class="separator:ad02fa56fd78f0dcea961b6a372427249 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee086656a2053ad7c6ac374d6697d2d5 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_aee086656a2053ad7c6ac374d6697d2d5"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kTypeHandshake</b> = 22</td></tr>
+<tr class="memdesc:aee086656a2053ad7c6ac374d6697d2d5 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record type handshake. <br /></td></tr>
+<tr class="separator:aee086656a2053ad7c6ac374d6697d2d5 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abefd579bf3a2296b71652db32f3b6fc7 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_abefd579bf3a2296b71652db32f3b6fc7"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kTypeApplication</b> = 23</td></tr>
+<tr class="memdesc:abefd579bf3a2296b71652db32f3b6fc7 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record type application_data. <br /></td></tr>
+<tr class="separator:abefd579bf3a2296b71652db32f3b6fc7 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb99958a701fe4939cca17a244464847 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_aeb99958a701fe4939cca17a244464847"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kHsClientHello</b> = 1</td></tr>
+<tr class="memdesc:aeb99958a701fe4939cca17a244464847 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message type client_hello. <br /></td></tr>
+<tr class="separator:aeb99958a701fe4939cca17a244464847 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70708659f5db08ec45f7fe09fba8833d inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a70708659f5db08ec45f7fe09fba8833d"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kHsServerHello</b> = 2</td></tr>
+<tr class="memdesc:a70708659f5db08ec45f7fe09fba8833d inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message type server_hello. <br /></td></tr>
+<tr class="separator:a70708659f5db08ec45f7fe09fba8833d inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afea25a79625b1755b2f9e35cc5d15153 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_afea25a79625b1755b2f9e35cc5d15153"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kHsNewSessionTicket</b> = 4</td></tr>
+<tr class="memdesc:afea25a79625b1755b2f9e35cc5d15153 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message type new_session_ticket. <br /></td></tr>
+<tr class="separator:afea25a79625b1755b2f9e35cc5d15153 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a789715510213ece7bc41d44525ab6873 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a789715510213ece7bc41d44525ab6873"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kHsEncryptedExtensions</b> = 8</td></tr>
+<tr class="memdesc:a789715510213ece7bc41d44525ab6873 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message type encrypted_extensions. <br /></td></tr>
+<tr class="separator:a789715510213ece7bc41d44525ab6873 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f1a5881b93cb6ce4eae91b8e1e0f2b3 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a5f1a5881b93cb6ce4eae91b8e1e0f2b3"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kHsCertificate</b> = 11</td></tr>
+<tr class="memdesc:a5f1a5881b93cb6ce4eae91b8e1e0f2b3 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message type certificate. <br /></td></tr>
+<tr class="separator:a5f1a5881b93cb6ce4eae91b8e1e0f2b3 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae986755987b8f9d4c81bf52dcfb0c4f8 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_ae986755987b8f9d4c81bf52dcfb0c4f8"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kHsCertificateRequest</b> = 13</td></tr>
+<tr class="memdesc:ae986755987b8f9d4c81bf52dcfb0c4f8 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message type certificate_request. <br /></td></tr>
+<tr class="separator:ae986755987b8f9d4c81bf52dcfb0c4f8 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a4626da40ade462c26e9262fe0b44f0 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a5a4626da40ade462c26e9262fe0b44f0"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kHsCertificateVerify</b> = 15</td></tr>
+<tr class="memdesc:a5a4626da40ade462c26e9262fe0b44f0 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message type certificate_verify. <br /></td></tr>
+<tr class="separator:a5a4626da40ade462c26e9262fe0b44f0 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ba1a1d63d62878cdb132e19d171de55 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a7ba1a1d63d62878cdb132e19d171de55"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kHsFinished</b> = 20</td></tr>
+<tr class="memdesc:a7ba1a1d63d62878cdb132e19d171de55 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message type finished. <br /></td></tr>
+<tr class="separator:a7ba1a1d63d62878cdb132e19d171de55 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a042077d39aac488682045fc4f1afb01c inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a042077d39aac488682045fc4f1afb01c"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kHsKeyUpdate</b> = 24</td></tr>
+<tr class="memdesc:a042077d39aac488682045fc4f1afb01c inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message type key_update. <br /></td></tr>
+<tr class="separator:a042077d39aac488682045fc4f1afb01c inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a02bd32230a4dcd111754d6a3f13d8f6b inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a02bd32230a4dcd111754d6a3f13d8f6b"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kHeaderSize</b> = 5</td></tr>
+<tr class="memdesc:a02bd32230a4dcd111754d6a3f13d8f6b inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size of a record header. <br /></td></tr>
+<tr class="separator:a02bd32230a4dcd111754d6a3f13d8f6b inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36ac6aaffc16964593230a00f655a4b9 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a36ac6aaffc16964593230a00f655a4b9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a36ac6aaffc16964593230a00f655a4b9">kMaxFragment</a> = <a class="el" href="config_8h.html#a20eb6b0d12787d16f65c488decce7c8b">TINYTLS_MAX_FRAGMENT_LENGTH</a></td></tr>
+<tr class="separator:a36ac6aaffc16964593230a00f655a4b9 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd358f66cfb425ab3b8d7558cffae849 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_abd358f66cfb425ab3b8d7558cffae849"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#abd358f66cfb425ab3b8d7558cffae849">kMaxSend</a></td></tr>
+<tr class="memdesc:abd358f66cfb425ab3b8d7558cffae849 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largest plaintext of a record that is sent.  <br /></td></tr>
+<tr class="separator:abd358f66cfb425ab3b8d7558cffae849 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a46aecfa3cf713126bd3276337f2d20c2 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a46aecfa3cf713126bd3276337f2d20c2"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint16_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kExtMaxFragmentLength</b> = 0x0001</td></tr>
+<tr class="memdesc:a46aecfa3cf713126bd3276337f2d20c2 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extension max_fragment_length. <br /></td></tr>
+<tr class="separator:a46aecfa3cf713126bd3276337f2d20c2 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e1759c7e9665587a9748c64fc36d00f inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a6e1759c7e9665587a9748c64fc36d00f"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint16_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kExtRecordSizeLimit</b> = 0x001c</td></tr>
+<tr class="memdesc:a6e1759c7e9665587a9748c64fc36d00f inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extension record_size_limit. <br /></td></tr>
+<tr class="separator:a6e1759c7e9665587a9748c64fc36d00f inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a76cfa99df6d6047a3c4b289bd07f20be inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a76cfa99df6d6047a3c4b289bd07f20be"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kMinRecordSizeLimit</b> = 64</td></tr>
+<tr class="memdesc:a76cfa99df6d6047a3c4b289bd07f20be inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smallest legal record_size_limit. <br /></td></tr>
+<tr class="separator:a76cfa99df6d6047a3c4b289bd07f20be inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2755d9eb8e412fbe39b7e6b32a92c45f inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a2755d9eb8e412fbe39b7e6b32a92c45f"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kMaxCiphertext</b> = <a class="el" href="config_8h.html#a20eb6b0d12787d16f65c488decce7c8b">TINYTLS_MAX_FRAGMENT_LENGTH</a> + 256</td></tr>
+<tr class="memdesc:a2755d9eb8e412fbe39b7e6b32a92c45f inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largest protected record body. <br /></td></tr>
+<tr class="separator:a2755d9eb8e412fbe39b7e6b32a92c45f inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ad6a9cce5c9fb0383efd0c5c7a3bf20 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a0ad6a9cce5c9fb0383efd0c5c7a3bf20"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kMaxHandshake</b> = <a class="el" href="config_8h.html#ac674e1cf078b1b4885ddcb7a11c7e2db">TINYTLS_MAX_HANDSHAKE_MESSAGE</a></td></tr>
+<tr class="memdesc:a0ad6a9cce5c9fb0383efd0c5c7a3bf20 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largest handshake message. <br /></td></tr>
+<tr class="separator:a0ad6a9cce5c9fb0383efd0c5c7a3bf20 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab39c0ec39c0436138f138b05101b5c18 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_ab39c0ec39c0436138f138b05101b5c18"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kMaxHostname</b> = <a class="el" href="config_8h.html#a5574737b7b4e45fd3a471b7e34367b01">TINYTLS_MAX_HOSTNAME_LENGTH</a></td></tr>
+<tr class="memdesc:ab39c0ec39c0436138f138b05101b5c18 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Longest host name. <br /></td></tr>
+<tr class="separator:ab39c0ec39c0436138f138b05101b5c18 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5029afa007757ba298699cabbf0886ac inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a5029afa007757ba298699cabbf0886ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinytls_1_1SessionBase.html#a5029afa007757ba298699cabbf0886ac">kSignedContentSize</a> = 64 + 33 + 1 + 32</td></tr>
+<tr class="separator:a5029afa007757ba298699cabbf0886ac inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d2fcc174cf5e81691c95241da8eb173 inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a5d2fcc174cf5e81691c95241da8eb173"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kKsSize</b> = 256</td></tr>
+<tr class="memdesc:a5d2fcc174cf5e81691c95241da8eb173 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Key-schedule scratch: 8 x 32 bytes. <br /></td></tr>
+<tr class="separator:a5d2fcc174cf5e81691c95241da8eb173 inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c87325edad3f9dfa0e0476ceaf13c4c inherit pro_static_attribs_classtinytls_1_1SessionBase" id="r_a5c87325edad3f9dfa0e0476ceaf13c4c"><td class="memItemLeft" align="right" valign="top">
+<a class="el" href="classtinytls_1_1HeapArray.html">static</a> <a class="el" href="classtinytls_1_1HeapArray.html">constexpr</a> <a class="el" href="classtinytls_1_1HeapArray.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><b>kMaxIdleRecords</b> = 32</td></tr>
+<tr class="memdesc:a5c87325edad3f9dfa0e0476ceaf13c4c inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records without application data accepted in a row. <br /></td></tr>
+<tr class="separator:a5c87325edad3f9dfa0e0476ceaf13c4c inherit pro_static_attribs_classtinytls_1_1SessionBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>TLS 1.3 client session (RFC 8446): handshake, record layer and application data. </p>
-<p>The session runs over a <a class="el" href="classtinytls_1_1Transport.html" title="Abstract byte transport used by the TLS session.">Transport</a> and draws randomness from a <a class="el" href="classtinytls_1_1Drbg.html" title="Deterministic random bit generator (ChaCha20-based).">Drbg</a>. Every operation that would block returns <a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfa990c2dc0ec8fbde16a535a5f52ebd7ec" title="No data yet; retry when the transport is readable.">Error::WantRead</a> or <a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfa84f90686d540ec0fcc5a6aa0365d1bf7" title="Transport not writable yet; retry.">Error::WantWrite</a>, and the next call continues where the previous one stopped. This keeps the session usable from a single-threaded Arduino loop.</p>
-<p>Supported: TLS 1.3, client role, the cipher suites TLS_AES_128_GCM_SHA256 and TLS_CHACHA20_POLY1305_SHA256, the <a class="el" href="classtinytls_1_1X25519.html" title="X25519 Diffie-Hellman key agreement on Curve25519 (RFC 7748).">X25519</a> key exchange, SNI, KeyUpdate, and the verification modes None, Optional and Required.</p>
+<div class="textblock"><p>TLS 1.3 client session (RFC 8446). </p>
+<p>Supported: the cipher suites TLS_AES_128_GCM_SHA256 and TLS_CHACHA20_POLY1305_SHA256, the <a class="el" href="classtinytls_1_1X25519.html" title="X25519 Diffie-Hellman key agreement on Curve25519 (RFC 7748).">X25519</a> key exchange, SNI, KeyUpdate, and the verification modes None, Optional and Required.</p>
 <p>Not supported: HelloRetryRequest, client certificates, pre-shared keys, 0-RTT and session resumption.</p>
-<p>Applications normally use <a class="el" href="classTinyTLS.html" title="TLS 1.3 client class for Arduino and desktop C++.">TinyTLS</a>, which owns the entropy, the DRBG and the configuration. <a class="el" href="classtinytls_1_1Session.html" title="TLS 1.3 client session (RFC 8446): handshake, record layer and application data.">Session</a> is available for code that manages those parts itself. </p>
+<p>Applications normally use <a class="el" href="classTinyTLS.html" title="TLS 1.3 client class for Arduino and desktop C++.">TinyTLS</a>, which owns the entropy, the DRBG and the configuration. <a class="el" href="classtinytls_1_1Session.html" title="TLS 1.3 client session (RFC 8446).">Session</a> is available for code that manages those parts itself. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a5bece2a24f7ae6fc4f9b2c677beccd7b" name="a5bece2a24f7ae6fc4f9b2c677beccd7b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5bece2a24f7ae6fc4f9b2c677beccd7b">&#9670;&#160;</a></span>Session()</h2>
@@ -156,126 +464,11 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Creates a session. The transport and rng must outlive the session. </p>
+<p>Creates a client session. </p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="ad1d2b766aff9621ebfbb677137478108" name="ad1d2b766aff9621ebfbb677137478108"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad1d2b766aff9621ebfbb677137478108">&#9670;&#160;</a></span>available()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtinytls_1_1HeapArray.html">int</a> tinytls::Session::available </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Number of application bytes that can be read without blocking. </p>
-
-</div>
-</div>
-<a id="a6f885b0850c87abe85bfaed6b5787253" name="a6f885b0850c87abe85bfaed6b5787253"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6f885b0850c87abe85bfaed6b5787253">&#9670;&#160;</a></span>bind()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtinytls_1_1HeapArray.html">void</a> tinytls::Session::bind </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinytls_1_1Transport.html">Transport</a> *&#160;</td>
-          <td class="paramname"><em>net</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classtinytls_1_1Drbg.html">Drbg</a> *&#160;</td>
-          <td class="paramname"><em>rng</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Sets the transport and random source. Call before <a class="el" href="classtinytls_1_1Session.html#a0f4c2f48387c21515aa1049f55e6b93e">handshake()</a>. </p>
-
-</div>
-</div>
-<a id="afa9b88984194281f81dc20c736e6fb86" name="afa9b88984194281f81dc20c736e6fb86"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afa9b88984194281f81dc20c736e6fb86">&#9670;&#160;</a></span>cipherSuite()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">char</a> * tinytls::Session::cipherSuite </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Negotiated cipher suite as text. </p>
-
-</div>
-</div>
-<a id="a64babfbfc17dd0f6ea0fd48e4753f433" name="a64babfbfc17dd0f6ea0fd48e4753f433"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a64babfbfc17dd0f6ea0fd48e4753f433">&#9670;&#160;</a></span>closeNotify()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acf">Error</a> tinytls::Session::closeNotify </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Sends close_notify once. </p>
-
-</div>
-</div>
 <a id="ac4ea8d990e830187e4af265b14648c97" name="ac4ea8d990e830187e4af265b14648c97"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac4ea8d990e830187e4af265b14648c97">&#9670;&#160;</a></span>configure()</h2>
 
@@ -319,8 +512,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a0f4c2f48387c21515aa1049f55e6b93e" name="a0f4c2f48387c21515aa1049f55e6b93e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0f4c2f48387c21515aa1049f55e6b93e">&#9670;&#160;</a></span>handshake()</h2>
+<a id="a42eafbb0702896c1b8dd95057e00f14b" name="a42eafbb0702896c1b8dd95057e00f14b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42eafbb0702896c1b8dd95057e00f14b">&#9670;&#160;</a></span>handshake()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -337,131 +530,18 @@ Public Member Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 <p>Runs the handshake. Returns <a class="el" href="config_8h.html#ab7bbdb2fb604fd69a0356eea19987acfaa60852f204ed8028c1c58808b746d115" title="Success.">Error::Ok</a> when complete, WantRead / WantWrite to retry, or an error. </p>
 
-</div>
-</div>
-<a id="a8138bb0e5a43b3d8c4b2a307055e8b65" name="a8138bb0e5a43b3d8c4b2a307055e8b65"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8138bb0e5a43b3d8c4b2a307055e8b65">&#9670;&#160;</a></span>handshakeComplete()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtinytls_1_1HeapArray.html">bool</a> tinytls::Session::handshakeComplete </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>True after the handshake completed. </p>
+<p>Implements <a class="el" href="classtinytls_1_1SessionBase.html#a447ab1db9f8d70bc17b8af6c70e96873">tinytls::SessionBase</a>.</p>
 
 </div>
 </div>
-<a id="a6690d269d7cba0fc1ac7bd1cdadb317a" name="a6690d269d7cba0fc1ac7bd1cdadb317a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6690d269d7cba0fc1ac7bd1cdadb317a">&#9670;&#160;</a></span>peerClosed()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtinytls_1_1HeapArray.html">bool</a> tinytls::Session::peerClosed </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>True after the peer sent close_notify or a fatal alert. </p>
-
-</div>
-</div>
-<a id="a22f6dbc11324e20576e20a30c613671a" name="a22f6dbc11324e20576e20a30c613671a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a22f6dbc11324e20576e20a30c613671a">&#9670;&#160;</a></span>pending()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtinytls_1_1HeapArray.html">int</a> tinytls::Session::pending </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Decrypted application bytes ready to read. </p>
-
-</div>
-</div>
-<a id="a4d59109ae6ea264e3bbca21c14134ee6" name="a4d59109ae6ea264e3bbca21c14134ee6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4d59109ae6ea264e3bbca21c14134ee6">&#9670;&#160;</a></span>read()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtinytls_1_1HeapArray.html">int</a> tinytls::Session::read </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *&#160;</td>
-          <td class="paramname"><em>buf</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td>
-          <td class="paramname"><em>len</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Reads decrypted application data. Returns the byte count, or a negative Error. </p>
-
-</div>
-</div>
-<a id="acd942496aea063104d78568655bed889" name="acd942496aea063104d78568655bed889"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acd942496aea063104d78568655bed889">&#9670;&#160;</a></span>reset()</h2>
+<a id="a743b16ffbb0b262d322254d2c7ae5a02" name="a743b16ffbb0b262d322254d2c7ae5a02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a743b16ffbb0b262d322254d2c7ae5a02">&#9670;&#160;</a></span>reset()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -478,11 +558,13 @@ Public Member Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 <p>Discards all state so that a new connection can be negotiated. Keeps the bindings and settings. </p>
+
+<p>Reimplemented from <a class="el" href="classtinytls_1_1SessionBase.html#a4491eb5ad56acefe0222567a7326f29d">tinytls::SessionBase</a>.</p>
 
 </div>
 </div>
@@ -536,69 +618,6 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p>Verification flags for the server certificate. </p>
-
-</div>
-</div>
-<a id="a3c3075604fc8f8406888fdd385a4e41f" name="a3c3075604fc8f8406888fdd385a4e41f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3c3075604fc8f8406888fdd385a4e41f">&#9670;&#160;</a></span>version()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">char</a> * tinytls::Session::version </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Negotiated protocol version as text. </p>
-
-</div>
-</div>
-<a id="a4fd22df10c277e60d9e94ef970edb4ea" name="a4fd22df10c277e60d9e94ef970edb4ea"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4fd22df10c277e60d9e94ef970edb4ea">&#9670;&#160;</a></span>write()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtinytls_1_1HeapArray.html">int</a> tinytls::Session::write </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinytls_1_1HeapArray.html">const</a> <a class="el" href="classtinytls_1_1HeapArray.html">uint8_t</a> *&#160;</td>
-          <td class="paramname"><em>buf</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classtinytls_1_1HeapArray.html">size_t</a>&#160;</td>
-          <td class="paramname"><em>len</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Writes up to one record of application data. Returns the bytes accepted, or a negative Error. </p>
 
 </div>
 </div>

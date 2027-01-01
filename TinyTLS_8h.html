@@ -21,9 +21,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.3.1</span>
    </div>
-   <div id="projectbrief">Header-only TLS 1.3 client for Arduino and C++</div>
+   <div id="projectbrief">Header-only TLS 1.3 client and server for Arduino and C++</div>
   </td>
  </tr>
  </tbody>
@@ -97,17 +97,22 @@ $(function() {
 <code>#include &quot;<a class="el" href="drbg_8h_source.html">tinytls/drbg.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="bignum_8h_source.html">tinytls/bignum.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="ecdsa__p256_8h_source.html">tinytls/ecdsa_p256.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ecdsa__p256__sign_8h_source.html">tinytls/ecdsa_p256_sign.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="rsa_8h_source.html">tinytls/rsa.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="x509_8h_source.html">tinytls/x509.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="transport_8h_source.html">tinytls/transport.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="private__key_8h_source.html">tinytls/private_key.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="session_8h_source.html">tinytls/session.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="server__session_8h_source.html">tinytls/server_session.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="platform__clock_8h_source.html">tinytls/platform_clock.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="tinytls_8h_source.html">tinytls/tinytls.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="tls__client_8h_source.html">tinytls/tls_client.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="tls__server_8h_source.html">tinytls/tls_server.h</a>&quot;</code><br />
 </div>
 <p><a href="TinyTLS_8h_source.html">Go to the source code of this file.</a></p>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="classTinyTLS.html" title="TLS 1.3 client class for Arduino and desktop C++.">TinyTLS</a> umbrella header: include this single file from a sketch or a C++ project.</p>
-<p>The library is header-only and written in C++11. All types live in the tinytls namespace, except <a class="el" href="classTinyTLS.html" title="TLS 1.3 client class for Arduino and desktop C++.">TinyTLS</a>, <a class="el" href="classClientTransport.html" title="Adapter that presents an Arduino-style client as a Transport.">ClientTransport</a> and <a class="el" href="classSecureClient.html" title="A TLS client that owns its network client, in the style of WiFiClientSecure.">SecureClient</a>. </p>
+<p>The library is header-only and written in C++11. All types live in the tinytls namespace, except <a class="el" href="classTinyTLS.html" title="TLS 1.3 client class for Arduino and desktop C++.">TinyTLS</a>, <a class="el" href="classTinyTLSServer.html" title="Server side of one TLS 1.3 connection.">TinyTLSServer</a>, <a class="el" href="classClientTransport.html" title="Adapter that presents an Arduino-style client as a Transport.">ClientTransport</a>, <a class="el" href="classSecureClient.html" title="A TLS client that owns its network client, in the style of WiFiClientSecure.">SecureClient</a> and <a class="el" href="classSecureServer.html" title="A TLS server that owns its network server, in the style of WiFiServer.">SecureServer</a>. </p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

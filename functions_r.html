@@ -21,9 +21,9 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">TinyTLS<span id="projectnumber">&#160;0.3.1</span>
    </div>
-   <div id="projectbrief">Header-only TLS 1.3 client for Arduino and C++</div>
+   <div id="projectbrief">Header-only TLS 1.3 client and server for Arduino and C++</div>
   </td>
  </tr>
  </tbody>
@@ -74,11 +74,28 @@ $(function() {
 
 <h3><a id="index_r" name="index_r"></a>- r -</h3><ul>
 <li>random()&#160;:&#160;<a class="el" href="classtinytls_1_1Drbg.html#a3e9d90ceca6fed54d6ed04d7d0a796f4">tinytls::Drbg</a></li>
-<li>read()&#160;:&#160;<a class="el" href="classClientTransport.html#a2c73ded632421e992306ee5b9428c57a">ClientTransport&lt; NetClient &gt;</a>, <a class="el" href="classSecureClient.html#a983245769c66a4b2920eacf26d8f665c">SecureClient&lt; NetClient &gt;</a>, <a class="el" href="classTinyTLS.html#a954b3cc3c783c2bfa2021d9e73773a41">TinyTLS</a>, <a class="el" href="classtinytls_1_1Session.html#a4d59109ae6ea264e3bbca21c14134ee6">tinytls::Session</a>, <a class="el" href="classtinytls_1_1Transport.html#aa64f935639f08963d55c8d857e9f81fd">tinytls::Transport</a></li>
-<li>ready()&#160;:&#160;<a class="el" href="classtinytls_1_1EcdsaP256.html#a99f3fa95b04663ad715b66a2ad3b093d">tinytls::EcdsaP256</a></li>
-<li>release()&#160;:&#160;<a class="el" href="classtinytls_1_1NoPsram.html#a8974a9f9d39c40ad42c8b27740b8a522">tinytls::NoPsram</a>, <a class="el" href="classtinytls_1_1RamMemory.html#a032c1d274c447e76c89a924d799bea6f">tinytls::RamMemory</a></li>
-<li>reset()&#160;:&#160;<a class="el" href="classtinytls_1_1Certificate.html#ae1c3793fff24d52533bd8b0691c74175">tinytls::Certificate</a>, <a class="el" href="classtinytls_1_1JitterHealthTest.html#abd97e6ed76681620ab4d46911ac6148d">tinytls::JitterHealthTest</a>, <a class="el" href="classtinytls_1_1Session.html#acd942496aea063104d78568655bed889">tinytls::Session</a>, <a class="el" href="classtinytls_1_1Sha256.html#af8e47f8314da14e5844a79280e7161c9">tinytls::Sha256</a>, <a class="el" href="classtinytls_1_1Sha512.html#a88aa18ea15d28a3ff4ede018931a377c">tinytls::Sha512</a>, <a class="el" href="classtinytls_1_1TrafficKeys.html#a0d156ca832b44e8eab60aeb2de590716">tinytls::TrafficKeys</a></li>
+<li>rd16()&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#a1211758aa1fc824c349d7103ae7ef655">tinytls::SessionBase</a></li>
+<li>rd24()&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#aa339b8e229b96eed0261c0aadfabbbb8">tinytls::SessionBase</a></li>
+<li>read()&#160;:&#160;<a class="el" href="classClientTransport.html#a2c73ded632421e992306ee5b9428c57a">ClientTransport&lt; NetClient &gt;</a>, <a class="el" href="classSecureClient.html#a983245769c66a4b2920eacf26d8f665c">SecureClient&lt; NetClient &gt;</a>, <a class="el" href="classtinytls_1_1Connection.html#ae6ba8a6ceee9651fc474445b8e371983">tinytls::Connection</a>, <a class="el" href="classtinytls_1_1Modulus256.html#a799ad2597f390625f925cd200c64f78a">tinytls::Modulus256</a>, <a class="el" href="classtinytls_1_1SessionBase.html#a5d1109540f694238941bb14a96405b64">tinytls::SessionBase</a>, <a class="el" href="classtinytls_1_1Transport.html#aa64f935639f08963d55c8d857e9f81fd">tinytls::Transport</a></li>
+<li>readHandshake()&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#aca85d7f14daf71cebe5ef9444eb8a1df">tinytls::SessionBase</a></li>
+<li>ready()&#160;:&#160;<a class="el" href="classtinytls_1_1EcdsaP256.html#a99f3fa95b04663ad715b66a2ad3b093d">tinytls::EcdsaP256</a>, <a class="el" href="classtinytls_1_1ServerIdentity.html#a8365cf2e915170fbaa1ff2d694b25cf0">tinytls::ServerIdentity</a></li>
+<li>received()&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#a208d27d01b0f6d38d25b0c2f95d9c56d">tinytls::SessionBase</a></li>
+<li>receiveError()&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#aa83c5f8a5caee0aad14d2f60fc10fdc3">tinytls::SessionBase</a></li>
+<li>recvSome()&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#ac7d319820575fef42e72349ae7ae21c3">tinytls::SessionBase</a></li>
+<li>reduceOnce()&#160;:&#160;<a class="el" href="classtinytls_1_1Modulus256.html#a631e5d22f010f461a6b8620920af2243">tinytls::Modulus256</a></li>
+<li>release()&#160;:&#160;<a class="el" href="classtinytls_1_1HeapArray.html#aa93a7dc9eb83c198cc23a7df814ec5c4">tinytls::HeapArray&lt; T &gt;</a>, <a class="el" href="classtinytls_1_1NoPsram.html#a8974a9f9d39c40ad42c8b27740b8a522">tinytls::NoPsram</a>, <a class="el" href="classtinytls_1_1RamMemory.html#a032c1d274c447e76c89a924d799bea6f">tinytls::RamMemory</a></li>
+<li>releaseBuffers()&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#a637f366e3bcb7bbe6f8c89bd91d933f4">tinytls::SessionBase</a></li>
+<li>reserve()&#160;:&#160;<a class="el" href="classtinytls_1_1HeapArray.html#a89ef8f40cb3e2fd8822ab9bc82ab7ecb">tinytls::HeapArray&lt; T &gt;</a></li>
+<li>reset()&#160;:&#160;<a class="el" href="classtinytls_1_1Certificate.html#ae1c3793fff24d52533bd8b0691c74175">tinytls::Certificate</a>, <a class="el" href="classtinytls_1_1JitterHealthTest.html#abd97e6ed76681620ab4d46911ac6148d">tinytls::JitterHealthTest</a>, <a class="el" href="classtinytls_1_1ServerSession.html#a39e3badee4ae0fd412e7135773cdb7a9">tinytls::ServerSession</a>, <a class="el" href="classtinytls_1_1Session.html#a743b16ffbb0b262d322254d2c7ae5a02">tinytls::Session</a>, <a class="el" href="classtinytls_1_1SessionBase.html#a4491eb5ad56acefe0222567a7326f29d">tinytls::SessionBase</a>, <a class="el" href="classtinytls_1_1Sha256.html#af8e47f8314da14e5844a79280e7161c9">tinytls::Sha256</a>, <a class="el" href="classtinytls_1_1Sha512.html#a88aa18ea15d28a3ff4ede018931a377c">tinytls::Sha512</a>, <a class="el" href="classtinytls_1_1TrafficKeys.html#a0d156ca832b44e8eab60aeb2de590716">tinytls::TrafficKeys</a></li>
+<li>rng_&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#a0afa470adec89aa3677fc4748445d9d7">tinytls::SessionBase</a></li>
 <li>RsaPublicKey()&#160;:&#160;<a class="el" href="classtinytls_1_1RsaPublicKey.html#a575f7be437fbc6906449103adbef7be6">tinytls::RsaPublicKey</a></li>
+<li>runHandshake()&#160;:&#160;<a class="el" href="classtinytls_1_1Connection.html#a409a375c7f87595ff84098a0ddf912af">tinytls::Connection</a></li>
+<li>rx_buf_&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#a0bc55813212d342afaaff7db560aea9f">tinytls::SessionBase</a></li>
+<li>rx_error_&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#ae79d8193fa34263e178d56a5e2673784">tinytls::SessionBase</a></li>
+<li>rx_have_&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#a3a7c4abe6e0870b2a2504f07aac16b9b">tinytls::SessionBase</a></li>
+<li>rx_hdr_&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#a91ce290174eed850ab86c5bbd5e66643">tinytls::SessionBase</a></li>
+<li>rx_hdr_have_&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#ada2683472f904f07eda95a6c2e1bcf2f">tinytls::SessionBase</a></li>
+<li>rx_keys_&#160;:&#160;<a class="el" href="classtinytls_1_1SessionBase.html#a8e458a90aaeec3703b344ba72f5e1cf9">tinytls::SessionBase</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

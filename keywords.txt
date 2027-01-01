@@ -1,9 +1,14 @@
 # Syntax coloring for TinyTLS (class API)
 TinyTLS	KEYWORD1
+TinyTLSServer	KEYWORD1
 SecureClient	KEYWORD1
+SecureServer	KEYWORD1
+ServerIdentity	KEYWORD1
+PrivateKey	KEYWORD1
 ClientTransport	KEYWORD1
 Transport	KEYWORD1
 Session	KEYWORD1
+ServerSession	KEYWORD1
 Certificate	KEYWORD1
 CertificateStore	KEYWORD1
 ChainVerifier	KEYWORD1
@@ -26,8 +31,10 @@ Sha512	KEYWORD1
 BigInt	KEYWORD1
 Montgomery	KEYWORD1
 EcdsaP256	KEYWORD1
+EcdsaP256Signer	KEYWORD1
 RsaPublicKey	KEYWORD1
 DerReader	KEYWORD1
+PemReader	KEYWORD1
 Base64	KEYWORD1
 VerifyMode	KEYWORD1
 Error	KEYWORD1
@@ -39,6 +46,12 @@ setTimeSource	KEYWORD2
 setTimeout	KEYWORD2
 setClock	KEYWORD2
 setIdleCallback	KEYWORD2
+setIdentity	KEYWORD2
+begin	KEYWORD2
+accept	KEYWORD2
+serverName	KEYWORD2
+load	KEYWORD2
+server	KEYWORD2
 connect	KEYWORD2
 connected	KEYWORD2
 stop	KEYWORD2
@@ -47,6 +60,7 @@ read	KEYWORD2
 available	KEYWORD2
 lastError	KEYWORD2
 errorText	KEYWORD2
+clearError	KEYWORD2
 verifyResult	KEYWORD2
 version	KEYWORD2
 cipherSuite	KEYWORD2

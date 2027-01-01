@@ -3,7 +3,7 @@
  * X.509 certificates (RFC 5280 subset): DER parsing, PEM decoding, trust
  * stores and chain verification for TLS 1.3 server authentication.
  *
- * Supported: ECDSA P-256 keys with ecdsa-with-SHA256, RSA keys up to
+ * Supported: ECDSA P-256 keys with ecdsa-with-SHA256, Ed25519, RSA keys up to
  * TINYTLS_MPI_MAX_LIMBS limbs with sha256WithRSAEncryption and RSASSA-PSS
  * (SHA-256, MGF1, salt 32). Hostnames are matched against dNSName entries of
  * subjectAltName only. Issuer and subject are compared as DER encodings.
@@ -14,6 +14,7 @@
 #include <memory>
 #include "config.h"
 #include "ecdsa_p256.h"
+#include "ed25519.h"
 #include "heap.h"
 #include "rsa.h"
 #include "sha256.h"
@@ -33,6 +34,8 @@ static const uint8_t kRsaEncryption[] = {0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x0
 static const uint8_t kEcdsaSha256[] = {0x2a, 0x86, 0x48, 0xce, 0x3d, 0x04, 0x03, 0x02};
 /// Object identifier: sha256WithRSAEncryption (1.2.840.113549.1.1.11).
 static const uint8_t kRsaSha256[] = {0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x0b};
+/// Object identifier: Ed25519 (1.3.101.112), for keys and signatures.
+static const uint8_t kEd25519[] = {0x2b, 0x65, 0x70};
 /// Object identifier: RSASSA-PSS (1.2.840.113549.1.1.10).
 static const uint8_t kRsaPss[] = {0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x0a};
 /// Object identifier: SHA-256 (2.16.840.1.101.3.4.2.1), found in PSS parameters.
@@ -41,6 +44,16 @@ static const uint8_t kSha256[] = {0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x02
 static const uint8_t kBasicConstraints[] = {0x55, 0x1d, 0x13};
 /// Object identifier: subjectAltName extension (2.5.29.17).
 static const uint8_t kSubjectAltName[] = {0x55, 0x1d, 0x11};
+/// Object identifier: keyUsage extension (2.5.29.15).
+static const uint8_t kKeyUsage[] = {0x55, 0x1d, 0x0f};
+/// Object identifier: certificatePolicies extension (2.5.29.32).
+static const uint8_t kCertificatePolicies[] = {0x55, 0x1d, 0x20};
+/// Object identifier: extKeyUsage extension (2.5.29.37).
+static const uint8_t kExtKeyUsage[] = {0x55, 0x1d, 0x25};
+/// Object identifier: anyExtendedKeyUsage (2.5.29.37.0).
+static const uint8_t kAnyExtKeyUsage[] = {0x55, 0x1d, 0x25, 0x00};
+/// Object identifier: id-kp-serverAuth (1.3.6.1.5.5.7.3.1).
+static const uint8_t kServerAuth[] = {0x2b, 0x06, 0x01, 0x05, 0x05, 0x07, 0x03, 0x01};
 
 }  // namespace detail
 
@@ -142,22 +155,68 @@ class Base64 {
 };
 
 /**
+ * @brief Finds and decodes the blocks of PEM text (RFC 7468).
+ *
+ * find() returns the next block with a given label, for example "CERTIFICATE", and
+ * advances, so several blocks can be read in turn. Other blocks are skipped.
+ */
+class PemReader {
+ public:
+  /** Creates a reader over PEM text. The text is not copied. */
+  PemReader(const uint8_t *text, size_t len) : text_(text), len_(len), pos_(0) {}
+
+  /**
+   * Decodes the next block with this label into out. Returns the number of bytes, 0 if there
+   * is no further block, or -1 if the block is malformed or larger than out_cap.
+   */
+  int next(const char *label, uint8_t *out, size_t out_cap) {
+    size_t body = 0, body_end = 0, after = 0;
+    if (!marker("-----BEGIN ", label, pos_, body_end, body)) return 0;
+    if (!marker("-----END ", label, body, body_end, after)) return -1;
+    pos_ = after;
+    int n = base64_.decode(text_ + body, body_end - body, out, out_cap);
+    return n > 0 ? n : -1;
+  }
+
+ private:
+  /** Finds "<prefix><label>-----" from position from on. */
+  bool marker(const char *prefix, const char *label, size_t from, size_t &start, size_t &end) const {
+    const size_t pl = strlen(prefix), ll = strlen(label), total = pl + ll + 5;
+    for (size_t i = from; i + total <= len_; i++) {
+      if (memcmp(text_ + i, prefix, pl) == 0 && memcmp(text_ + i + pl, label, ll) == 0 &&
+          memcmp(text_ + i + pl + ll, "-----", 5) == 0) {
+        start = i;
+        end = i + total;
+        return true;
+      }
+    }
+    return false;
+  }
+
+  const uint8_t *text_;
+  size_t len_;
+  size_t pos_;
+  Base64 base64_;
+};
+
+/**
  * @brief Public key taken from an X.509 certificate.
  *
- * The key is ECDSA on P-256 (an uncompressed point) or RSA. parse() reads the
+ * The key is ECDSA on P-256 (an uncompressed point), Ed25519 or RSA. parse() reads the
  * content of a SubjectPublicKeyInfo structure and rejects other curves and
  * algorithms. verify() checks a signature over a message with the scheme codes
  * that TLS 1.3 uses in CertificateVerify and in certificate signatures:
  * - 0x0403 ECDSA with SHA-256 (DER-encoded signature),
  * - 0x0401 RSASSA-PKCS1-v1_5 with SHA-256,
- * - 0x0804 RSASSA-PSS with SHA-256.
+ * - 0x0804 RSASSA-PSS with SHA-256,
+ * - 0x0807 Ed25519.
  *
  * A scheme that does not match the key type fails, so schemes cannot be mixed up.
  */
 class PublicKey {
  public:
   /** Key algorithm. */
-  enum class Type { None, Ec, Rsa };
+  enum class Type { None, Ec, Rsa, Ed25519 };
 
   /** Creates an empty key. */
   PublicKey() : type_(Type::None) {
@@ -170,6 +229,16 @@ class PublicKey {
 
   /** Resets to the empty key. */
   void clear() { type_ = Type::None; }
+
+  /** True if this is a P-256 key with the given coordinates. */
+  bool isEc(const uint8_t x[32], const uint8_t y[32]) const {
+    return type_ == Type::Ec && memcmp(x_, x, 32) == 0 && memcmp(y_, y, 32) == 0;
+  }
+
+  /** True if this is the given Ed25519 key. */
+  bool isEd25519(const uint8_t pub[32]) const {
+    return type_ == Type::Ed25519 && memcmp(x_, pub, 32) == 0;
+  }
 
   /** Parses the content of a SubjectPublicKeyInfo SEQUENCE. */
   Error parse(const uint8_t *v, size_t len) {
@@ -202,6 +271,12 @@ class PublicKey {
       type_ = Type::Ec;
       return Error::Ok;
     }
+    if (oidIs(oid, oid_len, detail::kEd25519, sizeof(detail::kEd25519))) {
+      if (key_len != 32) return Error::X509BadCertificate;
+      memcpy(x_, key, 32);
+      type_ = Type::Ed25519;
+      return Error::Ok;
+    }
     if (oidIs(oid, oid_len, detail::kRsaEncryption, sizeof(detail::kRsaEncryption))) {
       // RSAPublicKey ::= SEQUENCE { modulus INTEGER, publicExponent INTEGER }
       DerReader seq(key, key_len);
@@ -222,12 +297,16 @@ class PublicKey {
   }
 
   /**
-   * Verifies a signature over msg (SHA-256 is applied here). scheme is a TLS
-   * SignatureScheme code: 0x0403 ECDSA, 0x0401 RSA PKCS#1 v1.5, 0x0804 RSA-PSS.
+   * Verifies a signature over msg (hashing is done here). scheme is a TLS SignatureScheme
+   * code: 0x0403 ECDSA, 0x0401 RSA PKCS#1 v1.5, 0x0804 RSA-PSS, 0x0807 Ed25519.
    * ECDSA signatures are DER encoded.
    */
   Error verify(uint16_t scheme, const uint8_t *msg, size_t msg_len, const uint8_t *sig,
                size_t sig_len) const {
+    if (scheme == 0x0807) {
+      if (type_ != Type::Ed25519 || sig_len != 64) return Error::X509BadSignature;
+      return Ed25519().verify(x_, msg, msg_len, sig) ? Error::Ok : Error::X509BadSignature;
+    }
     uint8_t digest[32];
     Sha256 h;
     h.digest(msg, msg_len, digest);
@@ -247,6 +326,16 @@ class PublicKey {
       return rsa_.verifyPssSha256(digest, sig, sig_len) == Error::Ok ? Error::Ok : Error::X509BadSignature;
     }
     return Error::X509BadSignature;
+  }
+
+  /**
+   * Verifies the signature of a TLS 1.3 handshake. Like verify(), but RSA PKCS#1 v1.5 is
+   * refused, because TLS 1.3 allows it in certificates only (RFC 8446 section 4.2.3).
+   */
+  Error verifyHandshake(uint16_t scheme, const uint8_t *msg, size_t msg_len, const uint8_t *sig,
+                        size_t sig_len) const {
+    if (scheme == 0x0401) return Error::X509BadSignature;
+    return verify(scheme, msg, msg_len, sig, sig_len);
   }
 
  private:
@@ -286,19 +375,19 @@ class PublicKey {
   }
 
   Type type_;
-  uint8_t x_[32];
+  uint8_t x_[32];  ///< EC x coordinate or the Ed25519 key.
   uint8_t y_[32];
   RsaPublicKey rsa_;
 };
 
 /** Signature algorithm of a certificate. */
-enum class SignatureAlgorithm { None, EcdsaSha256, RsaPkcs1Sha256, RsaPssSha256 };
+enum class SignatureAlgorithm { None, EcdsaSha256, RsaPkcs1Sha256, RsaPssSha256, Ed25519 };
 
 /**
  * @brief Parsed X.509 certificate (RFC 5280 subset).
  *
  * parse() decodes a DER certificate and extracts what chain validation needs: the
- * issuer and subject names, the validity period, the basicConstraints CA flag, the
+ * issuer and subject names, the validity period, basicConstraints, the key usage, the
  * subjectAltName DNS names, the signature algorithm and value, and the public key.
  *
  * A Certificate refers to the DER buffer it was parsed from, which must outlive it.
@@ -318,7 +407,9 @@ class Certificate {
   Certificate() : der_(nullptr), der_len_(0), tbs_(nullptr), tbs_len_(0), issuer_(nullptr),
                   issuer_len_(0), subject_(nullptr), subject_len_(0), not_before_(0),
                   not_after_(0), is_ca_(false), has_basic_constraints_(false), san_(nullptr),
-                  san_len_(0), alg_(SignatureAlgorithm::None), sig_(nullptr), sig_len_(0) {}
+                  san_len_(0), alg_(SignatureAlgorithm::None), sig_(nullptr), sig_len_(0) {
+    resetConstraints();
+  }
 
   /** Parses a DER certificate. */
   Error parse(const uint8_t *der, size_t len) {
@@ -348,6 +439,8 @@ class Certificate {
       alg_ = SignatureAlgorithm::EcdsaSha256;
     } else if (oidIs(oid, oid_len, detail::kRsaSha256, sizeof(detail::kRsaSha256))) {
       alg_ = SignatureAlgorithm::RsaPkcs1Sha256;
+    } else if (oidIs(oid, oid_len, detail::kEd25519, sizeof(detail::kEd25519))) {
+      alg_ = SignatureAlgorithm::Ed25519;
     } else if (oidIs(oid, oid_len, detail::kRsaPss, sizeof(detail::kRsaPss))) {
       // The PSS parameters must name SHA-256; its OID must appear in them.
       bool sha256 = false;
@@ -385,6 +478,7 @@ class Certificate {
     not_after_ = 0;
     is_ca_ = false;
     has_basic_constraints_ = false;
+    resetConstraints();
     san_ = nullptr;
     san_len_ = 0;
     alg_ = SignatureAlgorithm::None;
@@ -417,6 +511,19 @@ class Certificate {
   bool isCa() const { return is_ca_; }
   /** True when a basicConstraints extension is present. */
   bool hasBasicConstraints() const { return has_basic_constraints_; }
+
+  /** True if the certificate may sign others: a CA whose keyUsage, if present, has keyCertSign. */
+  bool mayIssue() const { return is_ca_ && cert_sign_; }
+  /** Largest number of intermediate certificates below this CA (pathLenConstraint), or -1 if unlimited. */
+  int pathLength() const { return path_len_; }
+  /** True if the key may sign handshakes: no keyUsage extension, or one with digitalSignature. */
+  bool allowsDigitalSignature() const { return digital_signature_; }
+  /** True if the certificate may be used for TLS servers: no extKeyUsage, or one with serverAuth. */
+  bool allowsServerAuth() const { return server_auth_; }
+  /** True if a critical extension is not supported. RFC 5280 requires to reject the certificate. */
+  bool hasUnsupportedCritical() const { return unsupported_critical_; }
+  /** True if issuer and subject are equal. */
+  bool isSelfIssued() const { return issued(*this); }
 
   /** True when this certificate's subject equals the child's issuer (DER comparison). */
   bool issued(const Certificate &child) const {
@@ -452,6 +559,7 @@ class Certificate {
       case SignatureAlgorithm::EcdsaSha256: return 0x0403;
       case SignatureAlgorithm::RsaPkcs1Sha256: return 0x0401;
       case SignatureAlgorithm::RsaPssSha256: return 0x0804;
+      case SignatureAlgorithm::Ed25519: return 0x0807;
       default: return 0;
     }
   }
@@ -529,6 +637,13 @@ class Certificate {
     return true;
   }
 
+  /** Values without the extensions: no restrictions. */
+  void resetConstraints() {
+    path_len_ = -1;
+    digital_signature_ = cert_sign_ = server_auth_ = true;
+    unsupported_critical_ = false;
+  }
+
   Error parseTbs(const uint8_t *v, size_t vl) {
     DerReader t(v, vl);
     const uint8_t *e;
@@ -587,7 +702,9 @@ class Certificate {
         uint8_t ft;
         if (!fields.expect(0x06, oid, oid_len)) return Error::X509BadCertificate;
         if (!fields.next(ft, fv, fl)) return Error::X509BadCertificate;
+        bool critical = false;
         if (ft == 0x01) {  // critical flag
+          critical = fl == 1 && fv[0] != 0;
           if (!fields.next(ft, fv, fl)) return Error::X509BadCertificate;
         }
         if (ft != 0x04) return Error::X509BadCertificate;  // extnValue OCTET STRING
@@ -603,12 +720,48 @@ class Certificate {
           uint8_t bt;
           const uint8_t *bbv;
           size_t bbl;
-          if (!body.atEnd() && body.next(bt, bbv, bbl) && bt == 0x01 && bbl == 1) {
-            is_ca_ = bbv[0] != 0;
+          if (!body.atEnd()) {
+            if (!body.next(bt, bbv, bbl)) return Error::X509BadCertificate;
+            if (bt == 0x01 && bbl == 1) {
+              is_ca_ = bbv[0] != 0;
+              if (!body.atEnd() && !body.next(bt, bbv, bbl)) return Error::X509BadCertificate;
+            }
+            if (bt == 0x02) {  // pathLenConstraint
+              if (bbl == 0 || (bbv[0] & 0x80) != 0) return Error::X509BadCertificate;
+              path_len_ = bbl == 1 ? bbv[0] : 127;  // longer chains are never accepted
+            }
           }
         } else if (oidIs(oid, oid_len, detail::kSubjectAltName, sizeof(detail::kSubjectAltName))) {
           DerReader san(fv, fl);
           if (!san.expect(0x30, san_, san_len_)) return Error::X509BadCertificate;
+        } else if (oidIs(oid, oid_len, detail::kKeyUsage, sizeof(detail::kKeyUsage))) {
+          DerReader usage(fv, fl);
+          const uint8_t *bits;
+          size_t bits_len;
+          if (!usage.expect(0x03, bits, bits_len) || bits_len < 1) return Error::X509BadCertificate;
+          const uint8_t first = bits_len > 1 ? bits[1] : 0;  // bits[0] is the number of unused bits
+          digital_signature_ = (first & 0x80) != 0;
+          cert_sign_ = (first & 0x04) != 0;
+        } else if (oidIs(oid, oid_len, detail::kExtKeyUsage, sizeof(detail::kExtKeyUsage))) {
+          DerReader outer(fv, fl);
+          const uint8_t *purposes;
+          size_t purposes_len;
+          if (!outer.expect(0x30, purposes, purposes_len)) return Error::X509BadCertificate;
+          server_auth_ = false;
+          DerReader list_reader(purposes, purposes_len);
+          while (!list_reader.atEnd()) {
+            const uint8_t *p;
+            size_t pl;
+            if (!list_reader.expect(0x06, p, pl)) return Error::X509BadCertificate;
+            if (oidIs(p, pl, detail::kServerAuth, sizeof(detail::kServerAuth)) ||
+                oidIs(p, pl, detail::kAnyExtKeyUsage, sizeof(detail::kAnyExtKeyUsage))) {
+              server_auth_ = true;
+            }
+          }
+        } else if (critical && !oidIs(oid, oid_len, detail::kCertificatePolicies,
+                                      sizeof(detail::kCertificatePolicies))) {
+          // Policies can be ignored, because the application does not ask for any.
+          unsupported_critical_ = true;
         }
       }
     }
@@ -627,6 +780,11 @@ class Certificate {
   int64_t not_after_;
   bool is_ca_;
   bool has_basic_constraints_;
+  int path_len_;
+  bool digital_signature_;
+  bool cert_sign_;
+  bool server_auth_;
+  bool unsupported_critical_;
   const uint8_t *san_;
   size_t san_len_;
   SignatureAlgorithm alg_;
@@ -654,10 +812,10 @@ class Certificate {
  */
 class CertificateStore {
  public:
-  /** Creates an empty store. Its storage is allocated in PSRAM when available. */
+  /** Creates an empty store. Its storage is allocated with the first certificate, in PSRAM when available. */
   CertificateStore()
-      : der_(TINYTLS_X509_MAX_CERTS * TINYTLS_X509_MAX_CERT_SIZE, Placement::Psram),
-        cert_(TINYTLS_X509_MAX_CERTS, Placement::Psram), count_(0) {
+      : der_(TINYTLS_X509_MAX_CERTS * TINYTLS_X509_MAX_CERT_SIZE, Placement::Psram, Allocation::Later),
+        cert_(TINYTLS_X509_MAX_CERTS, Placement::Psram, Allocation::Later), count_(0) {
     memset(der_len_, 0, sizeof(der_len_));
   }
 
@@ -673,6 +831,7 @@ class CertificateStore {
   /** Adds one DER certificate. */
   Error addDer(const uint8_t *der, size_t len) {
     if (count_ >= TINYTLS_X509_MAX_CERTS || len > TINYTLS_X509_MAX_CERT_SIZE) return Error::X509Full;
+    if (!der_.tryAllocate() || !cert_.tryAllocate()) return Error::OutOfMemory;
     uint8_t *slot = der_.data() + count_ * TINYTLS_X509_MAX_CERT_SIZE;
     memcpy(slot, der, len);
     Error rc = cert_[count_].parse(slot, len);
@@ -687,34 +846,16 @@ class CertificateStore {
 
   /** Adds all certificates of PEM text (one or more CERTIFICATE blocks). */
   Error addPem(const uint8_t *buf, size_t len) {
-    static const char begin[] = "-----BEGIN CERTIFICATE-----";
-    static const char end[] = "-----END CERTIFICATE-----";
-    const size_t bl = sizeof(begin) - 1, el = sizeof(end) - 1;
-    size_t added = 0, pos = 0;
-    while (pos < len) {
-      const uint8_t *body = nullptr;
-      for (size_t i = pos; i + bl <= len; i++) {
-        if (memcmp(buf + i, begin, bl) == 0) {
-          body = buf + i + bl;
-          break;
-        }
-      }
-      if (body == nullptr) break;
-      const uint8_t *body_end = nullptr;
-      for (const uint8_t *s = body; (size_t)(s - buf) + el <= len; s++) {
-        if (memcmp(s, end, el) == 0) {
-          body_end = s;
-          break;
-        }
-      }
-      if (body_end == nullptr) return Error::X509BadCertificate;
-      HeapArray<uint8_t> der(TINYTLS_X509_MAX_CERT_SIZE, Placement::Psram);
-      int n = base64_.decode(body, (size_t)(body_end - body), der.data(), der.size());
+    PemReader pem(buf, len);
+    HeapArray<uint8_t> der(TINYTLS_X509_MAX_CERT_SIZE, Placement::Psram, Allocation::Later);
+    if (!der.tryAllocate()) return Error::OutOfMemory;
+    size_t added = 0;
+    int n;
+    while ((n = pem.next("CERTIFICATE", der.data(), der.size())) != 0) {
       if (n < 0) return Error::X509BadCertificate;
       Error rc = addDer(der.data(), (size_t)n);
       if (rc != Error::Ok) return rc;
       added++;
-      pos = (size_t)(body_end - buf) + el;
     }
     return added > 0 ? Error::Ok : Error::X509BadCertificate;
   }
@@ -733,7 +874,6 @@ class CertificateStore {
   size_t der_len_[TINYTLS_X509_MAX_CERTS];
   HeapArray<Certificate> cert_;  ///< Parsed entries (PSRAM when available).
   size_t count_;
-  Base64 base64_;
 };
 
 /**
@@ -744,7 +884,10 @@ class CertificateStore {
  * checks, in order:
  * - every certificate is inside its validity period (only when a time is known),
  * - the leaf names the host through a subjectAltName dNSName,
- * - each certificate is issued by the next, which must be a CA,
+ * - each certificate is issued by the next, which must be a CA that may sign certificates,
+ *   and the number of intermediates stays within every pathLenConstraint,
+ * - keyUsage and extKeyUsage, if present, allow a TLS server, and no certificate has a critical
+ *   extension that is not supported,
  * - the last certificate is a trust anchor, or is issued by one.
  *
  * Failures are reported as VerifyFlag bits. A chain is trusted only when verify()
@@ -789,14 +932,24 @@ class ChainVerifier {
       }
     }
 
+    for (size_t i = 0; i < n; i++) {
+      if (chain[i].hasUnsupportedCritical()) f |= VerifyBadCertificate;
+      if (!chain[i].allowsServerAuth()) f |= VerifyNotTrusted;
+    }
+    if (!chain[0].allowsDigitalSignature()) f |= VerifyNotTrusted;
+
+    int below = 0;  // intermediates below the issuer; self-issued ones do not count (RFC 5280)
     for (size_t i = 0; i + 1 < n; i++) {
       const Certificate &issuer = chain[i + 1];
+      if (i > 0 && !chain[i].isSelfIssued()) below++;
+      if (!pathAllows(issuer, below)) f |= VerifyNotTrusted;
       if (!issuer.issued(chain[i])) f |= VerifyNotTrusted;
-      if (!issuer.isCa()) f |= VerifyNotTrusted;
+      if (!issuer.mayIssue()) f |= VerifyNotTrusted;
       if (issuer.verifySignatureOf(chain[i]) != Error::Ok) f |= VerifyBadSignature;
     }
 
     const Certificate &last = chain[n - 1];
+    if (n > 1 && !last.isSelfIssued()) below++;
     bool trusted = false;
     if (trust_) {
       for (size_t t = 0; t < trust_->size() && !trusted; t++) {
@@ -805,7 +958,8 @@ class ChainVerifier {
           trusted = true;  // the chain includes the anchor itself
           break;
         }
-        if (!anchor.issued(last) || !anchor.isCa()) continue;
+        if (!anchor.issued(last) || !anchor.mayIssue()) continue;
+        if (!pathAllows(anchor, below) || anchor.hasUnsupportedCritical()) continue;
         if (now_ >= 0 && (now_ < anchor.notBefore() || now_ > anchor.notAfter())) continue;
         if (anchor.verifySignatureOf(last) == Error::Ok) trusted = true;
       }
@@ -817,6 +971,10 @@ class ChainVerifier {
   }
 
  private:
+  bool pathAllows(const Certificate &ca, int below) const {
+    return ca.pathLength() < 0 || below <= ca.pathLength();
+  }
+
   const CertificateStore *trust_;
   const char *host_;
   int64_t now_;

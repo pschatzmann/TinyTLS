@@ -6,13 +6,13 @@
 
 ## Introduction
 
-TinyTLS is a header-only Transport Layer Security (TLS) 1.3 client for Arduino and Desktop C++. It is written in C++11 and has no external dependencies. The high-level `SecureClient` class works like `WiFiClientSecure`, and `TinyTLS` runs the session over any transport you attach. Server certificates are validated against a trust store.
+TinyTLS is a header-only Transport Layer Security (TLS) 1.3 client and server for Arduino and Desktop C++. It is written in C++11 and has no external dependencies. The high-level `SecureClient` class works like `WiFiClientSecure`, and `TinyTLS` runs the session over any transport you attach. Server certificates are validated against a trust store. On the server side, `SecureServer` accepts TLS connections on top of a `WiFiServer`, and `TinyTLSServer` runs over any transport.
 
 ## Documentation
 
 The documentation is in the [wiki](https://github.com/pschatzmann/TinyTLS/wiki):
 
-- [Usage](https://github.com/pschatzmann/TinyTLS/wiki/Usage): `SecureClient`, `TinyTLS`, certificate validation and errors
+- [Usage](https://github.com/pschatzmann/TinyTLS/wiki/Usage): `SecureClient`, `TinyTLS`, `SecureServer`, certificate validation and errors
 - [Security](https://github.com/pschatzmann/TinyTLS/wiki/Security): status, validation rules, verification modes and known limits
 - [Platforms and memory](https://github.com/pschatzmann/TinyTLS/wiki/Platforms-and-Memory): PSRAM placement, stack use, entropy and supported boards
 - [Building blocks for SSH](https://github.com/pschatzmann/TinyTLS/wiki/Building-Blocks-for-SSH): Ed25519, X25519 and the packet cipher outside of TLS
@@ -23,19 +23,32 @@ The documentation is in the [wiki](https://github.com/pschatzmann/TinyTLS/wiki):
 
 ## Installation
 
-**Arduino.** Download the repository as a ZIP file and install it with
-*Sketch > Include Library > Add .ZIP Library*. Or copy the folder into your
-`libraries` directory. Then include the umbrella header:
+### Arduino
+
+You can download the library as zip and call include Library -> zip library. Or you can git clone this project into the Arduino libraries folder e.g. with
+
+```bash
+cd ~/Documents/Arduino/libraries
+git clone https://github.com/pschatzmann/TinyTLS.git
+```
+
+I recommend to use git because you can easily update to the latest version just by executing the `git pull` command in the project folder.
+
+Then include the library in your sketch:
 
 ```cpp
 #include <TinyTLS.h>
 ```
 
-**Desktop (CMake).** Requires a C++11 compiler and CMake 3.14 or later. The tests
+### Desktop (CMake)
+
+Requires a C++11 compiler and CMake 3.14 or later. The tests
 also need `openssl` 3.0 or later on the path. See
 [Testing](https://github.com/pschatzmann/TinyTLS/wiki/Testing-and-Fuzzing#dependencies) for installation instructions.
 
 ```bash
+git clone https://github.com/pschatzmann/TinyTLS.git
+cd TinyTLS
 cmake -S . -B build
 cmake --build build
 cd build && ctest --output-on-failure

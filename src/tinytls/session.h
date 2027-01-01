@@ -1,14 +1,15 @@
 /**
  * @file session.h
- * TLS 1.3 client session (RFC 8446): handshake, record layer and application data.
+ * TLS 1.3 sessions (RFC 8446): the record layer and key schedule that client and server
+ * share, and the client handshake. The server handshake is in server_session.h.
  *
  * The session is resumable. Every operation that would block returns
  * Error::WantRead or Error::WantWrite, and the next call continues where the
  * previous one stopped.
  *
- * Scope: client only; cipher suites TLS_AES_128_GCM_SHA256 and
- * TLS_CHACHA20_POLY1305_SHA256; X25519 key exchange; no HelloRetryRequest,
- * client certificates, PSK, 0-RTT or resumption.
+ * Scope: cipher suites TLS_AES_128_GCM_SHA256 and
+ * TLS_CHACHA20_POLY1305_SHA256; X25519 key exchange; no client
+ * certificates, PSK, 0-RTT or resumption.
  */
 #pragma once
 
@@ -138,16 +139,271 @@ class TrafficKeys {
 };
 
 /**
- * @brief TLS 1.3 client session (RFC 8446): handshake, record layer and application data.
+ * @brief Common part of the TLS 1.3 client and server sessions (RFC 8446).
+ *
+ * Contains the record layer, the key schedule, application data, KeyUpdate and alerts. A
+ * subclass implements handshake() for its role.
  *
  * The session runs over a Transport and draws randomness from a Drbg. Every
  * operation that would block returns Error::WantRead or Error::WantWrite, and the
  * next call continues where the previous one stopped. This keeps the session
  * usable from a single-threaded Arduino loop.
+ */
+class SessionBase {
+ public:
+  /** Creates a session. */
+  SessionBase()
+      : net_(nullptr), rng_(nullptr), hkdf_(), hmac_(), ks_(kKsSize), handshake_complete_(false), cipher_(0),
+        peer_close_notify_(false), peer_alert_(0), rx_error_(Error::Ok), close_notify_sent_(false), idle_records_(0),
+        rx_hdr_have_(0), rx_buf_(0, Placement::Psram, Allocation::Later), rx_have_(0),
+        pt_type_(0), pt_off_(0), pt_len_(0), hs_buf_(0, Placement::Psram, Allocation::Later),
+        hs_have_(0), hs_need_(0),
+        tx_buf_(0, Placement::Psram, Allocation::Later), tx_len_(0), tx_off_(0), tx_pending_(false),
+        tx_user_len_(0), tx_limit_(kMaxSend) {}
+
+  /** Wipes the handshake secrets. */
+  virtual ~SessionBase() { wipeSecrets(); }
+
+  SessionBase(const SessionBase &) = delete;
+  SessionBase &operator=(const SessionBase &) = delete;
+
+  /** Sets the transport and random source, which must outlive the session. Call before handshake(). */
+  void bind(Transport *net, Drbg *rng) {
+    net_ = net;
+    rng_ = rng;
+  }
+
+  /**
+   * Frees the buffers, with all data in them. They are allocated again when they are needed.
+   * Call it when the connection is not used any more.
+   */
+  void releaseBuffers() {
+    rx_buf_.release();
+    hs_buf_.release();
+    tx_buf_.release();
+    hs_have_ = hs_need_ = 0;
+    rx_hdr_have_ = rx_have_ = 0;
+    pt_off_ = pt_len_ = 0;
+    tx_len_ = tx_off_ = 0;
+    tx_pending_ = false;
+    tx_user_len_ = 0;
+  }
+
+  /** Discards all state so that a new connection can be negotiated. Keeps the bindings and settings. */
+  virtual void reset() {
+    tx_keys_.reset();
+    rx_keys_.reset();
+    wipeSecrets();
+    handshake_complete_ = false;
+    cipher_ = 0;
+    peer_close_notify_ = false;
+    peer_alert_ = 0;
+    rx_error_ = Error::Ok;
+    close_notify_sent_ = false;
+    idle_records_ = 0;
+    releaseBuffers();
+    tx_limit_ = kMaxSend;
+    transcript_.reset();
+  }
+
+  /** Runs the handshake. Returns Error::Ok when complete, WantRead / WantWrite to retry, or an error. */
+  virtual Error handshake() = 0;
+
+  /** Writes up to one record of application data. Returns the bytes accepted, or a negative Error. */
+  int write(const uint8_t *buf, size_t len);
+
+  /** Reads decrypted application data. Returns the byte count, or a negative Error. */
+  int read(uint8_t *buf, size_t len);
+
+  /** Decrypted application bytes ready to read. */
+  int pending() const {
+    return pt_len_ && pt_type_ == kTypeApplication ? (int)pt_len_ : 0;
+  }
+
+  /** Number of application bytes that can be read without blocking. */
+  int available();
+
+  /** Sends close_notify once. */
+  Error closeNotify();
+
+  /** True after the handshake completed. */
+  bool handshakeComplete() const { return handshake_complete_; }
+  /** True after the peer sent close_notify or a fatal alert, or violated the protocol. */
+  bool peerClosed() const { return peer_close_notify_ || peer_alert_ != 0 || rx_error_ != Error::Ok; }
+
+  /**
+   * The error that ended receiving, or Error::Ok. Error::PeerCloseNotify is the regular end.
+   * Error::ConnectionClosed means that the transport closed without it: data may be missing.
+   */
+  Error receiveError() const { return rx_error_; }
+  /** Negotiated protocol version as text. */
+  const char *version() const { return handshake_complete_ ? "TLSv1.3" : "unknown"; }
+  /** Negotiated cipher suite as text. */
+  const char *cipherSuite() const;
+
+ protected:
+  /** SHA-256 of the empty string (used by the key schedule). */
+  static constexpr uint8_t kEmptySha256[32] = {
+      0xe3, 0xb0, 0xc4, 0x42, 0x98, 0xfc, 0x1c, 0x14, 0x9a, 0xfb, 0xf4, 0xc8, 0x99, 0x6f, 0xb9, 0x24,
+      0x27, 0xae, 0x41, 0xe4, 0x64, 0x9b, 0x93, 0x4c, 0xa4, 0x95, 0x99, 0x1b, 0x78, 0x52, 0xb8, 0x55};
+  /** ServerHello random that marks a HelloRetryRequest. */
+  static constexpr uint8_t kRetryRandom[32] = {
+      0xCF, 0x21, 0xAD, 0x74, 0xE5, 0x9A, 0x61, 0x11, 0xBE, 0x1D, 0x8C, 0x02, 0x1E, 0x65, 0xB8, 0x91,
+      0xC2, 0xA2, 0x11, 0x16, 0x7A, 0xBB, 0x8C, 0x5E, 0x07, 0x9E, 0x09, 0xE2, 0xC8, 0xA8, 0x33, 0x9C};
+  static constexpr uint8_t kTypeChangeCipherSpec = 20;  ///< Record type change_cipher_spec.
+  static constexpr uint8_t kTypeAlert = 21;  ///< Record type alert.
+  static constexpr uint8_t kTypeHandshake = 22;  ///< Record type handshake.
+  static constexpr uint8_t kTypeApplication = 23;  ///< Record type application_data.
+
+  static constexpr uint8_t kHsClientHello = 1;  ///< Message type client_hello.
+  static constexpr uint8_t kHsServerHello = 2;  ///< Message type server_hello.
+  static constexpr uint8_t kHsNewSessionTicket = 4;  ///< Message type new_session_ticket.
+  static constexpr uint8_t kHsEncryptedExtensions = 8;  ///< Message type encrypted_extensions.
+  static constexpr uint8_t kHsCertificate = 11;  ///< Message type certificate.
+  static constexpr uint8_t kHsCertificateRequest = 13;  ///< Message type certificate_request.
+  static constexpr uint8_t kHsCertificateVerify = 15;  ///< Message type certificate_verify.
+  static constexpr uint8_t kHsFinished = 20;  ///< Message type finished.
+  static constexpr uint8_t kHsKeyUpdate = 24;  ///< Message type key_update.
+
+  static constexpr size_t kHeaderSize = 5;  ///< Size of a record header.
+  static constexpr size_t kMaxFragment = TINYTLS_MAX_FRAGMENT_LENGTH;  ///< Largest plaintext of a received record.
+  /// Largest plaintext of a record that is sent.
+  static constexpr size_t kMaxSend =
+      TINYTLS_MAX_SEND_LENGTH < TINYTLS_MAX_FRAGMENT_LENGTH ? TINYTLS_MAX_SEND_LENGTH : TINYTLS_MAX_FRAGMENT_LENGTH;
+  static_assert(kMaxSend >= 512, "a ClientHello must fit into one record");
+  static constexpr uint16_t kExtMaxFragmentLength = 0x0001;  ///< Extension max_fragment_length.
+  static constexpr uint16_t kExtRecordSizeLimit = 0x001c;    ///< Extension record_size_limit.
+  static constexpr size_t kMinRecordSizeLimit = 64;          ///< Smallest legal record_size_limit.
+  static constexpr size_t kMaxCiphertext = TINYTLS_MAX_FRAGMENT_LENGTH + 256;  ///< Largest protected record body.
+  static constexpr size_t kMaxHandshake = TINYTLS_MAX_HANDSHAKE_MESSAGE;  ///< Largest handshake message.
+  static constexpr size_t kMaxHostname = TINYTLS_MAX_HOSTNAME_LENGTH;  ///< Longest host name.
+
+  /* ---- Helpers ---- */
+  /** Reads a 16-bit big-endian number. */
+  uint16_t rd16(const uint8_t *p) const { return (uint16_t)((p[0] << 8) | p[1]); }
+  /** Reads a 24-bit big-endian number. */
+  uint32_t rd24(const uint8_t *p) const {
+    return ((uint32_t)p[0] << 16) | ((uint32_t)p[1] << 8) | p[2];
+  }
+  /** Writes a 16-bit big-endian number at offset o. Returns the offset behind it. */
+  size_t wr16(uint8_t *p, size_t o, uint32_t v) const {
+    p[o] = (uint8_t)(v >> 8);
+    p[o + 1] = (uint8_t)v;
+    return o + 2;
+  }
+  /** Hash of the handshake messages so far. */
+  void transcriptHash(uint8_t out[32]) const {
+    Sha256 copy = transcript_;
+    copy.finish(out);
+  }
+  /** Protects one record, if keys are active, and starts to send it. */
+  Error sendRecord(uint8_t type, const uint8_t *data, size_t len);
+  /** Continues to send a pending record. Returns Error::WantWrite if the transport is busy. */
+  Error flush();
+  /** Receives and decrypts the next record into rx_buf_. */
+  Error fetchRecord();
+  /** Returns the next complete handshake message. It stays valid until consumeHandshake(). */
+  Error readHandshake(const uint8_t *&msg, size_t &msg_len);
+  /** Applies the record_size_limit of the peer, which includes the byte for the content type. */
+  void limitRecords(size_t record_size_limit) {
+    if (record_size_limit - 1 < tx_limit_) tx_limit_ = record_size_limit - 1;
+  }
+  /** Releases the message returned by readHandshake(). */
+  void consumeHandshake() {
+    if (handshake_complete_) hs_buf_.release();  // rarely needed from now on
+    hs_have_ = 0;
+    hs_need_ = 0;
+  }
+  /** Reads up to len bytes from the transport. got is the number received. */
+  Error recvSome(uint8_t *buf, size_t len, size_t &got);
+  /** Processes a handshake record that arrives after the handshake (KeyUpdate, NewSessionTicket). */
+  Error postHandshake();
+  /** Remembers a fatal error while receiving, which ends the connection. Returns the error. */
+  Error received(Error e) {
+    if (e != Error::Ok && e != Error::WantRead && e != Error::WantWrite) rx_error_ = e;
+    return e;
+  }
+
+  /** Size of the signed content of CertificateVerify (RFC 8446 section 4.4.3). */
+  static constexpr size_t kSignedContentSize = 64 + 33 + 1 + 32;
+  /** Builds the content that the server signs in CertificateVerify. */
+  void signedContent(uint8_t out[kSignedContentSize]) const;
+  /** Derives the handshake secrets from the X25519 result and the transcript. c_hs and s_hs point into ks_. */
+  void deriveHandshakeSecrets(const uint8_t shared[32], const uint8_t *&c_hs, const uint8_t *&s_hs);
+  /** Derives the application secrets for the transcript hash th_sf. c_ap and s_ap point into ks_. */
+  void deriveApplicationSecrets(const uint8_t th_sf[32], const uint8_t *&c_ap, const uint8_t *&s_ap);
+  /** Computes the verify_data of a Finished message over the current transcript. */
+  void finishedMac(const uint8_t key[32], uint8_t out[32]);
+  /** Compares in constant time. */
+  bool equal(const uint8_t *a, const uint8_t *b, size_t len) const {
+    uint8_t diff = 0;
+    for (size_t i = 0; i < len; i++) diff |= (uint8_t)(a[i] ^ b[i]);
+    return diff == 0;
+  }
+  /** Wipes the handshake secrets. */
+  void wipeSecrets() {
+    secureWipe(handshake_secret_, sizeof(handshake_secret_));
+    secureWipe(finished_key_c_, sizeof(finished_key_c_));
+    secureWipe(finished_key_s_, sizeof(finished_key_s_));
+    secureWipe(x_priv_, sizeof(x_priv_));
+  }
+
+  static constexpr size_t kKsSize = 256;  ///< Key-schedule scratch: 8 x 32 bytes.
+  static constexpr int kMaxIdleRecords = 32;  ///< Records without application data accepted in a row.
+
+  Transport *net_;  ///< Network connection (not owned).
+  Drbg *rng_;  ///< Random generator (not owned).
+  Hkdf hkdf_;                  ///< Key-derivation helper (member, not a per-call local).
+  Hmac hmac_;                  ///< MAC helper for the Finished messages.
+  HeapArray<uint8_t> ks_;      ///< Key-schedule scratch on the heap (secrets, wiped after use).
+  bool handshake_complete_;  ///< Application data can be exchanged.
+  uint16_t cipher_;  ///< Negotiated cipher suite.
+  bool peer_close_notify_;  ///< The peer sent close_notify.
+  uint8_t peer_alert_;  ///< Description of a fatal alert from the peer, or 0.
+  Error rx_error_;  ///< Fatal error while receiving after the handshake, or Error::Ok.
+  bool close_notify_sent_;  ///< This side sent close_notify.
+  int idle_records_;  ///< Records without application data received in a row.
+
+  // Handshake state.
+  uint8_t session_id_[32];  ///< Legacy session id of the ClientHello.
+  uint8_t x_priv_[32];  ///< Ephemeral X25519 private key.
+  uint8_t x_pub_[32];  ///< Ephemeral X25519 public key.
+  Sha256 transcript_;  ///< Running hash of the handshake messages.
+  uint8_t handshake_secret_[32];  ///< Handshake secret of the key schedule.
+  uint8_t finished_key_c_[32];  ///< Key of the client Finished message.
+  uint8_t finished_key_s_[32];  ///< Key of the server Finished message.
+
+  // Record layer.
+  TrafficKeys tx_keys_;  ///< Keys for sending.
+  TrafficKeys rx_keys_;  ///< Keys for receiving.
+  uint8_t rx_hdr_[kHeaderSize];  ///< Inbound record header.
+  size_t rx_hdr_have_;  ///< Header bytes received.
+  HeapArray<uint8_t> rx_buf_;  ///< Inbound record body (PSRAM when available).
+  size_t rx_have_;  ///< Body bytes received.
+  uint8_t pt_type_;  ///< Type of the decrypted record.
+  size_t pt_off_;  ///< Offset of its unread plaintext in rx_buf_.
+  size_t pt_len_;  ///< Length of its unread plaintext.
+
+  // Handshake message reassembly.
+  HeapArray<uint8_t> hs_buf_;  ///< Handshake reassembly buffer (PSRAM when available).
+  size_t hs_have_;  ///< Bytes of the current message received.
+  size_t hs_need_;  ///< Size of the current message, or 0 if unknown.
+
+  // Outbound record.
+  HeapArray<uint8_t> tx_buf_;  ///< Outbound record (PSRAM when available).
+  size_t tx_len_;  ///< Size of the outbound record.
+  size_t tx_off_;  ///< Bytes of it already sent.
+  bool tx_pending_;  ///< The outbound record is not completely sent.
+  size_t tx_user_len_;  ///< Application bytes in the outbound record.
+  size_t tx_limit_;  ///< Largest plaintext that the peer accepts and that fits our limit.
+};
+
+/**
+ * @brief TLS 1.3 client session (RFC 8446).
  *
- * Supported: TLS 1.3, client role, the cipher suites TLS_AES_128_GCM_SHA256 and
- * TLS_CHACHA20_POLY1305_SHA256, the X25519 key exchange, SNI, KeyUpdate, and the
- * verification modes None, Optional and Required.
+ * Supported: the cipher suites TLS_AES_128_GCM_SHA256 and TLS_CHACHA20_POLY1305_SHA256, the
+ * X25519 key exchange, SNI, KeyUpdate, and the verification modes None, Optional and
+ * Required.
  *
  * Not supported: HelloRetryRequest, client certificates, pre-shared keys, 0-RTT and
  * session resumption.
@@ -155,28 +411,13 @@ class TrafficKeys {
  * Applications normally use TinyTLS, which owns the entropy, the DRBG and the
  * configuration. Session is available for code that manages those parts itself.
  */
-class Session {
+class Session : public SessionBase {
  public:
-  /** Creates a session. The transport and rng must outlive the session. */
+  /** Creates a client session. */
   Session()
-      : net_(nullptr), rng_(nullptr), hkdf_(), hmac_(), ks_(kKsSize), mode_(VerifyMode::Required),
-        trust_(nullptr), time_(nullptr),
-        has_hostname_(false), state_(State::Start), handshake_complete_(false), cipher_(0),
-        verify_flags_(0), peer_close_notify_(false), peer_alert_(0), close_notify_sent_(false),
-        chain_(TINYTLS_X509_MAX_CHAIN, Placement::Psram), rx_hdr_have_(0), rx_buf_(kMaxCiphertext, Placement::Psram), rx_have_(0),
-        pt_type_(0), pt_off_(0), pt_len_(0), hs_buf_(kMaxHandshake, Placement::Psram), hs_have_(0), hs_need_(0),
-        tx_buf_(kHeaderSize + kMaxCiphertext, Placement::Psram), tx_len_(0), tx_off_(0), tx_pending_(false),
-        tx_user_len_(0) {
+      : mode_(VerifyMode::Required), trust_(nullptr), time_(nullptr), has_hostname_(false),
+        state_(State::Start), verify_flags_(0), chain_(TINYTLS_X509_MAX_CHAIN, Placement::Psram, Allocation::Later) {
     hostname_[0] = 0;
-  }
-
-  Session(const Session &) = delete;
-  Session &operator=(const Session &) = delete;
-
-  /** Sets the transport and random source. Call before handshake(). */
-  void bind(Transport *net, Drbg *rng) {
-    net_ = net;
-    rng_ = rng;
   }
 
   /** Sets the certificate verification mode, trust store and time source. */
@@ -201,56 +442,16 @@ class Session {
     return true;
   }
 
-  /** Discards all state so that a new connection can be negotiated. Keeps the bindings and settings. */
-  void reset() {
-    tx_keys_.reset();
-    rx_keys_.reset();
-    handshake_complete_ = false;
-    cipher_ = 0;
+  void reset() override {
+    SessionBase::reset();
     verify_flags_ = 0;
-    peer_close_notify_ = false;
-    peer_alert_ = 0;
-    close_notify_sent_ = false;
-    hs_have_ = hs_need_ = 0;
-    rx_hdr_have_ = rx_have_ = 0;
-    pt_off_ = pt_len_ = 0;
-    tx_len_ = tx_off_ = 0;
-    tx_pending_ = false;
-    tx_user_len_ = 0;
     state_ = State::Start;
-    transcript_.reset();
   }
 
-  /** Runs the handshake. Returns Error::Ok when complete, WantRead / WantWrite to retry, or an error. */
-  Error handshake();
+  Error handshake() override;
 
-  /** Writes up to one record of application data. Returns the bytes accepted, or a negative Error. */
-  int write(const uint8_t *buf, size_t len);
-
-  /** Reads decrypted application data. Returns the byte count, or a negative Error. */
-  int read(uint8_t *buf, size_t len);
-
-  /** Decrypted application bytes ready to read. */
-  int pending() const {
-    return pt_len_ && pt_type_ == kTypeApplication ? (int)pt_len_ : 0;
-  }
-
-  /** Number of application bytes that can be read without blocking. */
-  int available();
-
-  /** Sends close_notify once. */
-  Error closeNotify();
-
-  /** True after the handshake completed. */
-  bool handshakeComplete() const { return handshake_complete_; }
-  /** True after the peer sent close_notify or a fatal alert. */
-  bool peerClosed() const { return peer_close_notify_ || peer_alert_ != 0; }
   /** Verification flags for the server certificate. */
   uint32_t verifyFlags() const { return verify_flags_; }
-  /** Negotiated protocol version as text. */
-  const char *version() const { return handshake_complete_ ? "TLSv1.3" : "unknown"; }
-  /** Negotiated cipher suite as text. */
-  const char *cipherSuite() const;
 
  private:
   enum class State {
@@ -265,131 +466,43 @@ class Session {
     Done
   };
 
-  /** SHA-256 of the empty string (used by the key schedule). */
-  static constexpr uint8_t kEmptySha256[32] = {
-      0xe3, 0xb0, 0xc4, 0x42, 0x98, 0xfc, 0x1c, 0x14, 0x9a, 0xfb, 0xf4, 0xc8, 0x99, 0x6f, 0xb9, 0x24,
-      0x27, 0xae, 0x41, 0xe4, 0x64, 0x9b, 0x93, 0x4c, 0xa4, 0x95, 0x99, 0x1b, 0x78, 0x52, 0xb8, 0x55};
-  static constexpr uint8_t kTypeChangeCipherSpec = 20;
-  static constexpr uint8_t kTypeAlert = 21;
-  static constexpr uint8_t kTypeHandshake = 22;
-  static constexpr uint8_t kTypeApplication = 23;
-
-  static constexpr uint8_t kHsClientHello = 1;
-  static constexpr uint8_t kHsServerHello = 2;
-  static constexpr uint8_t kHsNewSessionTicket = 4;
-  static constexpr uint8_t kHsEncryptedExtensions = 8;
-  static constexpr uint8_t kHsCertificate = 11;
-  static constexpr uint8_t kHsCertificateRequest = 13;
-  static constexpr uint8_t kHsCertificateVerify = 15;
-  static constexpr uint8_t kHsFinished = 20;
-  static constexpr uint8_t kHsKeyUpdate = 24;
-
-  static constexpr size_t kHeaderSize = 5;
-  static constexpr size_t kMaxFragment = TINYTLS_MAX_FRAGMENT_LENGTH;
-  static constexpr size_t kMaxCiphertext = TINYTLS_MAX_FRAGMENT_LENGTH + 256;
-  static constexpr size_t kMaxHandshake = TINYTLS_MAX_HANDSHAKE_MESSAGE;
-  static constexpr size_t kMaxHostname = TINYTLS_MAX_HOSTNAME_LENGTH;
-
-  /* ---- Helpers ---- */
-  uint16_t rd16(const uint8_t *p) const { return (uint16_t)((p[0] << 8) | p[1]); }
-  uint32_t rd24(const uint8_t *p) const {
-    return ((uint32_t)p[0] << 16) | ((uint32_t)p[1] << 8) | p[2];
-  }
-  size_t wr16(uint8_t *p, size_t o, uint32_t v) const {
-    p[o] = (uint8_t)(v >> 8);
-    p[o + 1] = (uint8_t)v;
-    return o + 2;
-  }
-  void transcriptHash(uint8_t out[32]) const {
-    Sha256 copy = transcript_;
-    copy.finish(out);
-  }
-  Error sendRecord(uint8_t type, const uint8_t *data, size_t len);
-  Error flush();
-  Error fetchRecord();
-  Error readHandshake(const uint8_t *&msg, size_t &msg_len);
-  void consumeHandshake() {
-    hs_have_ = 0;
-    hs_need_ = 0;
-  }
-  Error recvSome(uint8_t *buf, size_t len, size_t &got);
-
   Error buildClientHello();
-  Error deriveApplicationKeys(const uint8_t th_sf[32]);
+  Error sendFinished();
   Error processServerHello(const uint8_t *m, size_t mlen);
   Error processCertificate(const uint8_t *m, size_t mlen);
   Error verifyCertificateVerify(const uint8_t *m, size_t mlen);
-  Error postHandshake();
+  Error processEncryptedExtensions(const uint8_t *m, size_t mlen);
 
-  static constexpr size_t kKsSize = 256;  ///< Key-schedule scratch: 8 x 32 bytes.
+  /** Code of the largest max_fragment_length (512 to 4096) that fits the receive limit. */
+  uint8_t maxFragmentCode() const {
+    return kMaxFragment >= 4096 ? 4 : kMaxFragment >= 2048 ? 3 : kMaxFragment >= 1024 ? 2 : 1;
+  }
 
-  Transport *net_;
-  Drbg *rng_;
-  Hkdf hkdf_;                  ///< Key-derivation helper (member, not a per-call local).
-  Hmac hmac_;                  ///< MAC helper for the Finished messages.
-  HeapArray<uint8_t> ks_;      ///< Key-schedule scratch on the heap (secrets, wiped after use).
   VerifyMode mode_;
   const CertificateStore *trust_;
   TimeFn time_;
   char hostname_[kMaxHostname + 1];
   bool has_hostname_;
   State state_;
-  bool handshake_complete_;
-  uint16_t cipher_;
   uint32_t verify_flags_;
-  bool peer_close_notify_;
-  uint8_t peer_alert_;
-  bool close_notify_sent_;
-
-  // Handshake state.
-  uint8_t client_random_[32];
-  uint8_t session_id_[32];
-  uint8_t x_priv_[32];
-  uint8_t x_pub_[32];
-  Sha256 transcript_;
-  uint8_t handshake_secret_[32];
-  uint8_t finished_key_c_[32];
-  uint8_t finished_key_s_[32];
   HeapArray<Certificate> chain_;  ///< Server chain (PSRAM when available).
   PublicKey leaf_key_;
-
-  // Record layer.
-  TrafficKeys tx_keys_;
-  TrafficKeys rx_keys_;
-  uint8_t rx_hdr_[kHeaderSize];
-  size_t rx_hdr_have_;
-  HeapArray<uint8_t> rx_buf_;  ///< Inbound record body (PSRAM when available).
-  size_t rx_have_;
-  uint8_t pt_type_;
-  size_t pt_off_;
-  size_t pt_len_;
-
-  // Handshake message reassembly.
-  HeapArray<uint8_t> hs_buf_;  ///< Handshake reassembly buffer (PSRAM when available).
-  size_t hs_have_;
-  size_t hs_need_;
-
-  // Outbound record.
-  HeapArray<uint8_t> tx_buf_;  ///< Outbound record (PSRAM when available).
-  size_t tx_len_;
-  size_t tx_off_;
-  bool tx_pending_;
-  size_t tx_user_len_;
 };
 
-inline const char *Session::cipherSuite() const {
+inline const char *SessionBase::cipherSuite() const {
   if (!handshake_complete_) return "unknown";
   if (cipher_ == TrafficKeys::CipherAes128GcmSha256) return "TLS1-3-AES-128-GCM-SHA256";
   if (cipher_ == TrafficKeys::CipherChaCha20Poly1305Sha256) return "TLS1-3-CHACHA20-POLY1305-SHA256";
   return "unknown";
 }
 
-inline Error Session::sendRecord(uint8_t type, const uint8_t *data, size_t len) {
+inline Error SessionBase::sendRecord(uint8_t type, const uint8_t *data, size_t len) {
   if (tx_pending_) return Error::Internal;
+  if (len > kMaxSend) return Error::BadInput;
+  if (!tx_buf_.reserve(kHeaderSize + len + 1 + 16)) return Error::OutOfMemory;
   uint8_t *out = tx_buf_.data();
   size_t body;
   if (tx_keys_.active()) {
-    if (len > kMaxFragment) return Error::BadInput;
     body = len + 1 + 16;  // content, inner type, tag
     out[0] = kTypeApplication;  // the outer type of protected records is always 23
     out[1] = 0x03;
@@ -403,11 +516,11 @@ inline Error Session::sendRecord(uint8_t type, const uint8_t *data, size_t len) 
     memcpy(out + 5 + len + 1, tag, 16);
     tx_keys_.advance();
   } else {
-    if (len > kMaxFragment) return Error::BadInput;
     body = len;
     out[0] = type;
     out[1] = 0x03;
-    out[2] = 0x01;  // legacy_record_version of the initial ClientHello
+    // legacy_record_version is 0x0301 only for the initial ClientHello.
+    out[2] = type == kTypeHandshake && len && data[0] == kHsClientHello ? 0x01 : 0x03;
     out[3] = (uint8_t)(body >> 8);
     out[4] = (uint8_t)body;
     if (len) memcpy(out + 5, data, len);
@@ -418,7 +531,7 @@ inline Error Session::sendRecord(uint8_t type, const uint8_t *data, size_t len) 
   return Error::Ok;
 }
 
-inline Error Session::flush() {
+inline Error SessionBase::flush() {
   while (tx_pending_ && tx_off_ < tx_len_) {
     size_t n = net_->write(tx_buf_.data() + tx_off_, tx_len_ - tx_off_);
     if (n == 0) return Error::WantWrite;
@@ -430,7 +543,7 @@ inline Error Session::flush() {
   return Error::Ok;
 }
 
-inline Error Session::recvSome(uint8_t *buf, size_t len, size_t &got) {
+inline Error SessionBase::recvSome(uint8_t *buf, size_t len, size_t &got) {
   if (!net_->connected() && net_->available() <= 0) return Error::ConnectionClosed;
   int avail = net_->available();
   if (avail <= 0) return Error::WantRead;
@@ -441,7 +554,7 @@ inline Error Session::recvSome(uint8_t *buf, size_t len, size_t &got) {
   return Error::Ok;
 }
 
-inline Error Session::fetchRecord() {
+inline Error SessionBase::fetchRecord() {
   if (peer_close_notify_) return Error::PeerCloseNotify;
   if (peer_alert_) return Error::AlertReceived;
   for (;;) {
@@ -456,8 +569,10 @@ inline Error Session::fetchRecord() {
     size_t len = rd16(rx_hdr_ + 3);
     if (rx_hdr_[1] != 0x03) return Error::InvalidRecord;
     if (type < kTypeChangeCipherSpec || type > kTypeApplication) return Error::InvalidRecord;
+    if (type == kTypeChangeCipherSpec && handshake_complete_) return Error::UnexpectedMessage;
     size_t max_len = rx_keys_.active() ? kMaxCiphertext : kMaxFragment;
     if (len > max_len) return Error::InvalidRecord;
+    if (rx_have_ == 0 && !rx_buf_.reserve(len)) return Error::OutOfMemory;
     while (rx_have_ < len) {
       rc = recvSome(rx_buf_.data() + rx_have_, len - rx_have_, got);
       if (rc != Error::Ok) return rc;
@@ -485,6 +600,13 @@ inline Error Session::fetchRecord() {
     rx_hdr_have_ = 0;
     rx_have_ = 0;
 
+    // Records without application data are legal, but a peer could send them forever.
+    if ((pt_type_ == kTypeHandshake && !handshake_complete_) || (pt_type_ == kTypeApplication && pt_len_ != 0)) {
+      idle_records_ = 0;
+    } else if (++idle_records_ > kMaxIdleRecords) {
+      return Error::UnexpectedMessage;
+    }
+
     if (pt_type_ == kTypeChangeCipherSpec) {
       if (pt_len_ != 1 || rx_buf_[0] != 1) return Error::InvalidRecord;
       pt_len_ = 0;
@@ -505,12 +627,15 @@ inline Error Session::fetchRecord() {
       }
       continue;  // warnings are ignored
     }
-    if (pt_len_ == 0) continue;  // empty fragment
+    if (pt_len_ == 0) {  // empty fragment
+      if (pt_type_ == kTypeHandshake) return Error::UnexpectedMessage;  // not allowed (section 5.1)
+      continue;
+    }
     return Error::Ok;
   }
 }
 
-inline Error Session::readHandshake(const uint8_t *&msg, size_t &msg_len) {
+inline Error SessionBase::readHandshake(const uint8_t *&msg, size_t &msg_len) {
   for (;;) {
     if (hs_need_ && hs_have_ == hs_need_) break;
     if (pt_len_ == 0) {
@@ -518,6 +643,7 @@ inline Error Session::readHandshake(const uint8_t *&msg, size_t &msg_len) {
       if (rc != Error::Ok) return rc;
     }
     if (pt_type_ != kTypeHandshake) return Error::UnexpectedMessage;
+    if (hs_have_ == 0 && !hs_buf_.reserve(4)) return Error::OutOfMemory;
     size_t want = hs_have_ < 4 ? 4 - hs_have_ : hs_need_ - hs_have_;
     size_t n = want < pt_len_ ? want : pt_len_;
     memcpy(hs_buf_.data() + hs_have_, rx_buf_.data() + pt_off_, n);
@@ -527,6 +653,10 @@ inline Error Session::readHandshake(const uint8_t *&msg, size_t &msg_len) {
     if (hs_need_ == 0 && hs_have_ == 4) {
       size_t body = rd24(hs_buf_.data() + 1);
       if (4 + body > kMaxHandshake) return Error::MessageTooLarge;
+      uint8_t header[4];
+      memcpy(header, hs_buf_.data(), 4);
+      if (!hs_buf_.reserve(4 + body)) return Error::OutOfMemory;
+      memcpy(hs_buf_.data(), header, 4);
       hs_need_ = 4 + body;
     }
   }
@@ -539,10 +669,9 @@ inline Error Session::buildClientHello() {
   if (rng_ == nullptr) return Error::BadInput;
   uint8_t rnd[32 + 32 + 32];
   if (!rng_->random(rnd, sizeof(rnd))) return Error::EntropyFailed;
-  memcpy(client_random_, rnd, 32);
   memcpy(session_id_, rnd + 32, 32);
   memcpy(x_priv_, rnd + 64, 32);
-  secureWipe(rnd, sizeof(rnd));
+  secureWipe(rnd + 64, 32);
   X25519 x25519;
   if (!x25519.publicKey(x_priv_, x_pub_)) return Error::X25519LowOrder;
 
@@ -550,7 +679,7 @@ inline Error Session::buildClientHello() {
   uint8_t *m = m_store.data();
   size_t o = 4;  // handshake header is filled in at the end
   o = wr16(m, o, 0x0303);
-  memcpy(m + o, client_random_, 32);
+  memcpy(m + o, rnd, 32);
   o += 32;
   m[o++] = 32;
   memcpy(m + o, session_id_, 32);
@@ -579,8 +708,9 @@ inline Error Session::buildClientHello() {
   o = wr16(m, o, 2);
   o = wr16(m, o, 0x001d);  // x25519
   o = wr16(m, o, 0x000d);  // signature_algorithms
+  o = wr16(m, o, 10);
   o = wr16(m, o, 8);
-  o = wr16(m, o, 6);
+  o = wr16(m, o, 0x0807);  // ed25519
   o = wr16(m, o, 0x0804);  // rsa_pss_rsae_sha256
   o = wr16(m, o, 0x0403);  // ecdsa_secp256r1_sha256
   o = wr16(m, o, 0x0401);  // rsa_pkcs1_sha256
@@ -595,6 +725,14 @@ inline Error Session::buildClientHello() {
   o = wr16(m, o, 32);
   memcpy(m + o, x_pub_, 32);
   o += 32;
+  if (kMaxFragment < 16384) {  // ask for small records; servers support one, the other or none
+    o = wr16(m, o, kExtRecordSizeLimit);
+    o = wr16(m, o, 2);
+    o = wr16(m, o, kMaxFragment + 1);
+    o = wr16(m, o, kExtMaxFragmentLength);
+    o = wr16(m, o, 1);
+    m[o++] = maxFragmentCode();
+  }
   wr16(m, ext_len_pos, (uint32_t)(o - ext_start));
 
   m[0] = kHsClientHello;
@@ -608,14 +746,11 @@ inline Error Session::buildClientHello() {
 }
 
 inline Error Session::processServerHello(const uint8_t *m, size_t mlen) {
-  static const uint8_t hrr_random[32] = {
-      0xCF, 0x21, 0xAD, 0x74, 0xE5, 0x9A, 0x61, 0x11, 0xBE, 0x1D, 0x8C, 0x02, 0x1E, 0x65, 0xB8, 0x91,
-      0xC2, 0xA2, 0x11, 0x16, 0x7A, 0xBB, 0x8C, 0x5E, 0x07, 0x9E, 0x09, 0xE2, 0xC8, 0xA8, 0x33, 0x9C};
   const uint8_t *b = m + 4;
   size_t bl = mlen - 4;
   if (bl < 2 + 32 + 1) return Error::BadServerHello;
   if (b[0] != 0x03 || b[1] != 0x03) return Error::BadServerHello;
-  if (memcmp(b + 2, hrr_random, 32) == 0) return Error::Unsupported;  // HelloRetryRequest
+  if (memcmp(b + 2, kRetryRandom, 32) == 0) return Error::Unsupported;  // HelloRetryRequest
 
   size_t o = 34;
   size_t sid_len = b[o++];
@@ -657,31 +792,43 @@ inline Error Session::processServerHello(const uint8_t *m, size_t mlen) {
   }
   cipher_ = cipher;
 
-  // Key-schedule scratch (see ks_): th | empty | zeros | early | derived | c_hs | s_hs | shared.
-  uint8_t *ks = ks_.data();
-  uint8_t *th = ks, *empty = ks + 32, *zeros = ks + 64, *early = ks + 96, *derived = ks + 128,
-          *c_hs = ks + 160, *s_hs = ks + 192, *shared = ks + 224;
-  memset(zeros, 0, 32);
-  X25519 x25519;
-  bool shared_ok = x25519.scalarmult(shared, x_priv_, server_pub);
+  uint8_t shared[32];
+  bool shared_ok = X25519().scalarmult(shared, x_priv_, server_pub);
   secureWipe(x_priv_, sizeof(x_priv_));  // single use
   if (!shared_ok) return Error::BadServerHello;
-
-  // Key schedule (RFC 8446 section 7.1) without PSK.
   transcript_.update(m, mlen);
-  transcriptHash(th);
-  memcpy(empty, kEmptySha256, 32);
-  hkdf_.extract(nullptr, 0, zeros, 32, early);
-  hkdf_.deriveSecret(early, "derived", empty, derived);
-  hkdf_.extract(derived, 32, shared, 32, handshake_secret_);
-  hkdf_.deriveSecret(handshake_secret_, "c hs traffic", th, c_hs);
-  hkdf_.deriveSecret(handshake_secret_, "s hs traffic", th, s_hs);
-  hkdf_.expandLabel(c_hs, "finished", nullptr, 0, finished_key_c_, 32);
-  hkdf_.expandLabel(s_hs, "finished", nullptr, 0, finished_key_s_, 32);
-  Error rc = tx_keys_.install(cipher, c_hs) ? Error::Ok : Error::Internal;
-  if (rc == Error::Ok) rc = rx_keys_.install(cipher, s_hs) ? Error::Ok : Error::Internal;
+  const uint8_t *c_hs, *s_hs;
+  deriveHandshakeSecrets(shared, c_hs, s_hs);
+  secureWipe(shared, sizeof(shared));
+  bool ok = tx_keys_.install(cipher, c_hs) && rx_keys_.install(cipher, s_hs);
   ks_.clear();
-  return rc;
+  return ok ? Error::Ok : Error::Internal;
+}
+
+inline Error Session::processEncryptedExtensions(const uint8_t *m, size_t mlen) {
+  if (mlen < 4 + 2 || rd16(m + 4) != mlen - 6) return Error::BadInput;
+  bool seen = false;
+  size_t o = 6;
+  while (o < mlen) {
+    if (o + 4 > mlen) return Error::BadInput;
+    uint16_t type = rd16(m + o);
+    size_t len = rd16(m + o + 2);
+    o += 4;
+    if (o + len > mlen) return Error::BadInput;
+    if (type == kExtRecordSizeLimit || type == kExtMaxFragmentLength) {
+      if (kMaxFragment >= 16384 || seen) return Error::UnexpectedMessage;  // not requested, or both
+      seen = true;
+      if (type == kExtRecordSizeLimit) {
+        if (len != 2 || rd16(m + o) < kMinRecordSizeLimit) return Error::BadInput;
+        limitRecords(rd16(m + o));
+      } else {
+        if (len != 1 || m[o] != maxFragmentCode()) return Error::BadInput;
+        limitRecords(((size_t)256 << m[o]) + 1);
+      }
+    }
+    o += len;
+  }
+  return Error::Ok;
 }
 
 inline Error Session::processCertificate(const uint8_t *m, size_t mlen) {
@@ -748,52 +895,28 @@ inline Error Session::verifyCertificateVerify(const uint8_t *m, size_t mlen) {
   if (4 + sig_len != bl) return Error::BadCertificate;
   if (mode_ == VerifyMode::None) return Error::Ok;
 
-  // Signed content: 64 spaces, context string, a zero byte, transcript hash (RFC 8446 section 4.4.3).
-  static const char context[] = "TLS 1.3, server CertificateVerify";
-  const size_t ctx_len = sizeof(context) - 1;
-  uint8_t content[64 + sizeof(context) - 1 + 1 + 32];
-  memset(content, 0x20, 64);
-  memcpy(content + 64, context, ctx_len);
-  content[64 + ctx_len] = 0;
-  transcriptHash(content + 64 + ctx_len + 1);
-
-  if (leaf_key_.verify(scheme, content, sizeof(content), b + 4, sig_len) == Error::Ok) {
+  uint8_t content[kSignedContentSize];
+  signedContent(content);
+  if (leaf_key_.verifyHandshake(scheme, content, sizeof(content), b + 4, sig_len) == Error::Ok) {
     return Error::Ok;
   }
   verify_flags_ |= VerifyBadSignature;
   return mode_ == VerifyMode::Required ? Error::X509BadSignature : Error::Ok;
 }
 
-inline Error Session::deriveApplicationKeys(const uint8_t th_sf[32]) {
-  // Key-schedule scratch (see ks_): empty | zeros | derived2 | master | c_ap | s_ap.
-  uint8_t *ks = ks_.data();
-  uint8_t *empty = ks, *zeros = ks + 32, *derived2 = ks + 64, *master = ks + 96, *c_ap = ks + 128,
-          *s_ap = ks + 160;
-  memcpy(empty, kEmptySha256, 32);
-  memset(zeros, 0, 32);
-  hkdf_.deriveSecret(handshake_secret_, "derived", empty, derived2);
-  hkdf_.extract(derived2, 32, zeros, 32, master);
-  hkdf_.deriveSecret(master, "c ap traffic", th_sf, c_ap);
-  hkdf_.deriveSecret(master, "s ap traffic", th_sf, s_ap);
-
-  // Client Finished is still sent under the client handshake keys.
-  uint8_t verify[32];
-  hmac_.start(finished_key_c_, 32);
-  hmac_.update(th_sf, 32);
-  hmac_.finish(verify);
-  uint8_t fin[4 + 32];
-  fin[0] = kHsFinished;
-  fin[1] = 0;
-  fin[2] = 0;
-  fin[3] = 32;
-  memcpy(fin + 4, verify, 32);
+inline Error Session::sendFinished() {
+  uint8_t th_sf[32];
+  transcriptHash(th_sf);
+  // The client Finished is still sent under the client handshake keys.
+  uint8_t fin[4 + 32] = {kHsFinished, 0, 0, 32};
+  finishedMac(finished_key_c_, fin + 4);
   Error rc = sendRecord(kTypeHandshake, fin, sizeof(fin));
-  if (rc == Error::Ok) {
-    tx_keys_.install(cipher_, c_ap);
-    rx_keys_.install(cipher_, s_ap);
-  }
+  if (rc != Error::Ok) return rc;
+  const uint8_t *c_ap, *s_ap;
+  deriveApplicationSecrets(th_sf, c_ap, s_ap);
+  bool ok = tx_keys_.install(cipher_, c_ap) && rx_keys_.install(cipher_, s_ap);
   ks_.clear();
-  return rc;
+  return ok ? Error::Ok : Error::Internal;
 }
 
 inline Error Session::handshake() {
@@ -833,7 +956,8 @@ inline Error Session::handshake() {
         rc = readHandshake(msg, mlen);
         if (rc != Error::Ok) return rc;
         if (msg[0] != kHsEncryptedExtensions) return Error::UnexpectedMessage;
-        if (mlen < 4 + 2 || rd16(msg + 4) != mlen - 6) return Error::BadInput;
+        rc = processEncryptedExtensions(msg, mlen);
+        if (rc != Error::Ok) return rc;
         transcript_.update(msg, mlen);
         consumeHandshake();
         state_ = State::Certificate;
@@ -844,7 +968,9 @@ inline Error Session::handshake() {
         if (rc != Error::Ok) return rc;
         if (msg[0] == kHsCertificateRequest) return Error::Unsupported;  // client certificates
         if (msg[0] != kHsCertificate) return Error::UnexpectedMessage;
+        if (!chain_.tryAllocate()) return Error::OutOfMemory;
         rc = processCertificate(msg, mlen);
+        chain_.release();  // the key of the server is copied
         if (rc != Error::Ok) return rc;
         transcript_.update(msg, mlen);
         consumeHandshake();
@@ -866,19 +992,13 @@ inline Error Session::handshake() {
         rc = readHandshake(msg, mlen);
         if (rc != Error::Ok) return rc;
         if (msg[0] != kHsFinished || mlen != 4 + 32) return Error::BadFinished;
-        uint8_t th[32], expected[32];
-        transcriptHash(th);
-        hmac_.start(finished_key_s_, 32);
-        hmac_.update(th, 32);
-        hmac_.finish(expected);
-        uint8_t diff = 0;
-        for (int i = 0; i < 32; i++) diff |= (uint8_t)(expected[i] ^ msg[4 + i]);
-        if (diff != 0) return Error::BadFinished;
+        uint8_t expected[32];
+        finishedMac(finished_key_s_, expected);
+        if (!equal(expected, msg + 4, 32)) return Error::BadFinished;
+        if (pt_len_ != 0) return Error::UnexpectedMessage;  // the keys change here
         transcript_.update(msg, mlen);
         consumeHandshake();
-        uint8_t th_sf[32];
-        transcriptHash(th_sf);
-        rc = deriveApplicationKeys(th_sf);
+        rc = sendFinished();
         if (rc != Error::Ok) return rc;
         state_ = State::FlushClientFinished;
         break;
@@ -889,9 +1009,8 @@ inline Error Session::handshake() {
         if (rc != Error::Ok) return rc;
         handshake_complete_ = true;
         state_ = State::Done;
-        secureWipe(handshake_secret_, sizeof(handshake_secret_));
-        secureWipe(finished_key_c_, sizeof(finished_key_c_));
-        secureWipe(finished_key_s_, sizeof(finished_key_s_));
+        wipeSecrets();
+        releaseBuffers();  // the messages of the handshake are larger than most data
         return Error::Ok;
 
       case State::Done:
@@ -900,7 +1019,7 @@ inline Error Session::handshake() {
   }
 }
 
-inline Error Session::postHandshake() {
+inline Error SessionBase::postHandshake() {
   if (tx_pending_) {
     Error rc = flush();
     if (rc != Error::Ok) return rc;
@@ -923,8 +1042,7 @@ inline Error Session::postHandshake() {
 
   // Update the receive keys.
   uint8_t next[32];
-  Hkdf hk;
-  if (!hk.expandLabel(rx_keys_.secret(), "traffic upd", nullptr, 0, next, 32)) return Error::Internal;
+  if (!hkdf_.expandLabel(rx_keys_.secret(), "traffic upd", nullptr, 0, next, 32)) return Error::Internal;
   if (!rx_keys_.install(rx_keys_.cipher(), next)) return Error::Internal;
 
   if (request) {
@@ -932,14 +1050,66 @@ inline Error Session::postHandshake() {
     static const uint8_t reply[5] = {kHsKeyUpdate, 0, 0, 1, 0};
     rc = sendRecord(kTypeHandshake, reply, sizeof(reply));
     if (rc != Error::Ok) return rc;
-    if (!hk.expandLabel(tx_keys_.secret(), "traffic upd", nullptr, 0, next, 32)) return Error::Internal;
+    if (!hkdf_.expandLabel(tx_keys_.secret(), "traffic upd", nullptr, 0, next, 32)) return Error::Internal;
     if (!tx_keys_.install(tx_keys_.cipher(), next)) return Error::Internal;
     return flush();
   }
   return Error::Ok;
 }
 
-inline int Session::write(const uint8_t *buf, size_t len) {
+inline void SessionBase::signedContent(uint8_t out[kSignedContentSize]) const {
+  // 64 spaces, context string, a zero byte, transcript hash. Only servers sign here.
+  static const char context[] = "TLS 1.3, server CertificateVerify";
+  static_assert(sizeof(context) == 33 + 1, "length used in kSignedContentSize");
+  memset(out, 0x20, 64);
+  memcpy(out + 64, context, sizeof(context));  // includes the zero byte
+  transcriptHash(out + 64 + sizeof(context));
+}
+
+inline void SessionBase::deriveHandshakeSecrets(const uint8_t shared[32], const uint8_t *&c_hs,
+                                                const uint8_t *&s_hs) {
+  // Key schedule (RFC 8446 section 7.1) without PSK.
+  // Scratch: th | empty | zeros | early | derived | c_hs | s_hs.
+  uint8_t *ks = ks_.data();
+  uint8_t *th = ks, *empty = ks + 32, *zeros = ks + 64, *early = ks + 96, *derived = ks + 128;
+  memset(zeros, 0, 32);
+  transcriptHash(th);
+  memcpy(empty, kEmptySha256, 32);
+  hkdf_.extract(nullptr, 0, zeros, 32, early);
+  hkdf_.deriveSecret(early, "derived", empty, derived);
+  hkdf_.extract(derived, 32, shared, 32, handshake_secret_);
+  hkdf_.deriveSecret(handshake_secret_, "c hs traffic", th, ks + 160);
+  hkdf_.deriveSecret(handshake_secret_, "s hs traffic", th, ks + 192);
+  c_hs = ks + 160;
+  s_hs = ks + 192;
+  hkdf_.expandLabel(c_hs, "finished", nullptr, 0, finished_key_c_, 32);
+  hkdf_.expandLabel(s_hs, "finished", nullptr, 0, finished_key_s_, 32);
+}
+
+inline void SessionBase::deriveApplicationSecrets(const uint8_t th_sf[32], const uint8_t *&c_ap,
+                                                  const uint8_t *&s_ap) {
+  // Scratch: empty | zeros | derived | master | c_ap | s_ap.
+  uint8_t *ks = ks_.data();
+  uint8_t *empty = ks, *zeros = ks + 32, *derived = ks + 64, *master = ks + 96;
+  memcpy(empty, kEmptySha256, 32);
+  memset(zeros, 0, 32);
+  hkdf_.deriveSecret(handshake_secret_, "derived", empty, derived);
+  hkdf_.extract(derived, 32, zeros, 32, master);
+  hkdf_.deriveSecret(master, "c ap traffic", th_sf, ks + 128);
+  hkdf_.deriveSecret(master, "s ap traffic", th_sf, ks + 160);
+  c_ap = ks + 128;
+  s_ap = ks + 160;
+}
+
+inline void SessionBase::finishedMac(const uint8_t key[32], uint8_t out[32]) {
+  uint8_t th[32];
+  transcriptHash(th);
+  hmac_.start(key, 32);
+  hmac_.update(th, 32);
+  hmac_.finish(out);
+}
+
+inline int SessionBase::write(const uint8_t *buf, size_t len) {
   if (!handshake_complete_) return code(Error::BadInput);
   if (tx_pending_) {
     Error rc = flush();
@@ -951,7 +1121,7 @@ inline int Session::write(const uint8_t *buf, size_t len) {
     }
   }
   if (len == 0) return 0;
-  if (len > kMaxFragment) len = kMaxFragment;
+  if (len > tx_limit_) len = tx_limit_;
   Error rc = sendRecord(kTypeApplication, buf, len);
   if (rc != Error::Ok) return code(rc);
   tx_user_len_ = len;
@@ -961,7 +1131,7 @@ inline int Session::write(const uint8_t *buf, size_t len) {
   return (int)len;
 }
 
-inline int Session::read(uint8_t *buf, size_t len) {
+inline int SessionBase::read(uint8_t *buf, size_t len) {
   if (!handshake_complete_) return code(Error::BadInput);
   if (tx_pending_) {
     Error rc = flush();
@@ -969,8 +1139,9 @@ inline int Session::read(uint8_t *buf, size_t len) {
   }
   if (len == 0) return 0;
   for (;;) {
+    if (rx_error_ != Error::Ok) return code(rx_error_);
     if (pt_len_ == 0) {
-      Error rc = fetchRecord();
+      Error rc = received(fetchRecord());
       if (rc != Error::Ok) return code(rc);
     }
     if (pt_type_ == kTypeApplication) {
@@ -981,28 +1152,29 @@ inline int Session::read(uint8_t *buf, size_t len) {
       return (int)n;
     }
     if (pt_type_ == kTypeHandshake) {
-      Error rc = postHandshake();
+      Error rc = received(postHandshake());
       if (rc != Error::Ok) return code(rc);
       continue;
     }
-    return code(Error::UnexpectedMessage);
+    return code(received(Error::UnexpectedMessage));
   }
 }
 
-inline int Session::available() {
+inline int SessionBase::available() {
   if (!handshake_complete_) return 0;
   for (;;) {
     if (pending() > 0) return pending();
-    Error rc = fetchRecord();
+    if (rx_error_ != Error::Ok) return 0;
+    Error rc = pt_len_ == 0 ? received(fetchRecord()) : Error::Ok;
     if (rc != Error::Ok) return 0;
     if (pt_type_ == kTypeHandshake) {
-      rc = postHandshake();
+      rc = received(postHandshake());
       if (rc != Error::Ok) return 0;
     }
   }
 }
 
-inline Error Session::closeNotify() {
+inline Error SessionBase::closeNotify() {
   if (!handshake_complete_) return Error::Ok;
   if (tx_pending_) {
     Error rc = flush();
@@ -1018,6 +1190,7 @@ inline Error Session::closeNotify() {
 }
 
 /* Out-of-class definition needed for pointer use under C++11. */
-constexpr uint8_t Session::kEmptySha256[32];
+constexpr uint8_t SessionBase::kEmptySha256[32];
+constexpr uint8_t SessionBase::kRetryRandom[32];
 
 }  // namespace tinytls

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Prints the constant tables of sha512.h and ed25519.h.
+"""Prints the constant tables of sha512.h, ed25519.h and ecdsa_p256_sign.h.
 
-The values are computed from their definitions (FIPS 180-4 and RFC 8032), so the
+The values are computed from their definitions (FIPS 180-4, RFC 8032, FIPS 186-4), so the
 tables in the headers can be reproduced:  python3 tests/tools/make_tables.py
 """
 from math import isqrt
@@ -71,3 +71,46 @@ for digit in range(16):
             q = add(q, teeth[j])
     x, y = q
     print("        {" + ",\n         ".join(limbs(v) for v in ((y + x) % P, (y - x) % P, 2 * D * x * y % P)) + "},")
+
+# --- P-256 (FIPS 186-4): constants in Montgomery form, a * 2^256 mod p
+PP = 2 ** 256 - 2 ** 224 + 2 ** 192 + 2 ** 96 - 1
+N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
+B256 = 0x5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B
+G = (0x6B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296,
+     0x4FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5)
+R = 2 ** 256
+
+
+def add256(a, b):
+    if a is None or b is None:
+        return a or b
+    if a == b:
+        s = 3 * (a[0] ** 2 - 1) * pow(2 * a[1], PP - 2, PP)
+    else:
+        s = (b[1] - a[1]) * pow(b[0] - a[0], PP - 2, PP)
+    x = (s * s - a[0] - b[0]) % PP
+    return x, (s * (a[0] - x) - a[1]) % PP
+
+
+def limbs32(v):
+    return "{" + ", ".join(f"0x{(v >> (32 * i)) & 0xffffffff:08x}" for i in range(8)) + "}"
+
+
+for name, m in (("p", PP), ("n", N)):
+    print(f"P-256 {name}, 2^512 mod {name}, -1/{name} mod 2^32")
+    print(limbs32(m) + "\n" + limbs32(R * R % m) + f"\n0x{-pow(m, -1, 2 ** 32) % 2 ** 32:08x}")
+print("P-256 b\n" + limbs32(B256 * R % PP))
+teeth = [G]
+for _ in range(3):
+    q = teeth[-1]
+    for _ in range(64):
+        q = add256(q, q)
+    teeth.append(q)
+print("P-256 comb table: x, y of the sum of the selected 2^(64 j) G")
+for digit in range(16):
+    q = None
+    for j in range(4):
+        if digit >> j & 1:
+            q = add256(q, teeth[j])
+    x, y = q or (0, 1)  # (0 : 1 : 0) is the point at infinity
+    print("        {" + ",\n         ".join(limbs32(v * R % PP) for v in (x, y)) + "},")

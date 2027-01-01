@@ -219,3 +219,43 @@ TT_TEST(x509_pem_rejects_garbage) {
   TT_CHECK(store.addPem((const uint8_t *)bad, strlen(bad)) != Error::Ok);
   TT_CHECK(store.size() == 0);
 }
+
+TT_TEST(x509_ca_restrictions) {
+  struct { const char *chain, *anchor; uint32_t flags; } cases[] = {
+      {"r_deep_r_int_free_chain.pem", "ec_root.pem", 0},
+      {"r_deep_ec_int_chain.pem", "ec_root.pem", VerifyNotTrusted},  // pathlen:0 in the chain
+      {"ec_leaf.pem", "ec_int.pem", 0},
+      {"r_nosign_chain.pem", "ec_root.pem", VerifyNotTrusted},  // no keyCertSign
+      {"r_nosign.pem", "r_int_nosign.pem", VerifyNotTrusted},
+      {"r_uncritical.pem", "ec_root.pem", 0},
+      {"r_critical.pem", "ec_root.pem", VerifyBadCertificate},
+      {"r_server.pem", "ec_root.pem", 0},
+      {"r_client.pem", "ec_root.pem", VerifyNotTrusted},
+      {"r_encipher.pem", "ec_root.pem", VerifyNotTrusted},
+  };
+  for (auto &c : cases) {
+    Chain chain = loadChain(c.chain);
+    auto trust = loadStore(c.anchor);
+    uint32_t flags;
+    Error rc = verify(chain, trust.get(), "localhost", nowUnix(), flags);
+    if (flags != c.flags) fprintf(stderr, "  %s: flags 0x%x\n", c.chain, (unsigned)flags);
+    TT_CHECK(flags == c.flags && (rc == Error::Ok) == (c.flags == 0));
+  }
+  // The path length of the trust anchor counts too: leaf and sub CA, without the intermediate.
+  Chain deep = loadChain("r_deep_ec_int_chain.pem");
+  deep.certs.pop_back();
+  uint32_t flags;
+  TT_CHECK(verify(deep, loadStore("ec_int.pem").get(), "localhost", nowUnix(), flags) != Error::Ok);
+  Chain free_chain = loadChain("r_deep_r_int_free_chain.pem");
+  free_chain.certs.pop_back();
+  TT_CHECK(verify(free_chain, loadStore("r_int_free.pem").get(), "localhost", nowUnix(), flags) == Error::Ok);
+  TT_CHECK(deep.certs.size() == 2 && free_chain.certs[1].pathLength() == -1);
+}
+
+TT_TEST(x509_handshake_signature_refuses_pkcs1) {
+  PublicKey key = spkiKey("rsa_leaf_spki.der");
+  auto msg = load(pki("msg.bin")), pkcs1 = load(pki("rsa_pkcs1_sig.bin")), pss = load(pki("rsa_pss_sig.bin"));
+  TT_CHECK(key.verify(0x0401, msg.data(), msg.size(), pkcs1.data(), pkcs1.size()) == Error::Ok);
+  TT_CHECK(key.verifyHandshake(0x0401, msg.data(), msg.size(), pkcs1.data(), pkcs1.size()) != Error::Ok);
+  TT_CHECK(key.verifyHandshake(0x0804, msg.data(), msg.size(), pss.data(), pss.size()) == Error::Ok);
+}

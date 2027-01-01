@@ -3,7 +3,8 @@
  * TinyTLS umbrella header: include this single file from a sketch or a C++ project.
  *
  * The library is header-only and written in C++11. All types live in the
- * tinytls namespace, except TinyTLS, ClientTransport and SecureClient.
+ * tinytls namespace, except TinyTLS, TinyTLSServer, ClientTransport,
+ * SecureClient and SecureServer.
  */
 #pragma once
 
@@ -27,9 +28,14 @@
 #include "tinytls/drbg.h"
 #include "tinytls/bignum.h"
 #include "tinytls/ecdsa_p256.h"
+#include "tinytls/ecdsa_p256_sign.h"
 #include "tinytls/rsa.h"
 #include "tinytls/x509.h"
 #include "tinytls/transport.h"
+#include "tinytls/private_key.h"
 #include "tinytls/session.h"
+#include "tinytls/server_session.h"
+#include "tinytls/platform_clock.h"
 #include "tinytls/tinytls.h"
 #include "tinytls/tls_client.h"
+#include "tinytls/tls_server.h"

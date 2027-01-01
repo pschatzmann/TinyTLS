@@ -10,18 +10,28 @@
 /** Library version. */
 #define TINYTLS_VERSION_MAJOR 0
 /** Library version. */
-#define TINYTLS_VERSION_MINOR 2
+#define TINYTLS_VERSION_MINOR 3
 /** Library version. */
-#define TINYTLS_VERSION_PATCH 0
+#define TINYTLS_VERSION_PATCH 1
 /** Library version as a string. */
-#define TINYTLS_VERSION_STRING "0.2.0"
+#define TINYTLS_VERSION_STRING "0.3.1"
 
 /**
- * Largest plaintext fragment accepted or produced, in bytes (RFC 8446 section 5.1).
- * Lower it on memory-constrained boards.
+ * Largest plaintext fragment of a record that is accepted, in bytes (RFC 8446 section 5.1).
+ * The receive buffer grows up to this size if the peer sends such records. With a value below
+ * 16384, the peer is asked to send smaller records (record_size_limit, max_fragment_length), but
+ * not every peer supports that, and a larger record ends the connection.
  */
 #ifndef TINYTLS_MAX_FRAGMENT_LENGTH
 #define TINYTLS_MAX_FRAGMENT_LENGTH 16384
+#endif
+
+/**
+ * Largest plaintext fragment of a record that is sent, in bytes (at least 512). Longer data is
+ * split. The send buffer grows up to this size.
+ */
+#ifndef TINYTLS_MAX_SEND_LENGTH
+#define TINYTLS_MAX_SEND_LENGTH 4096
 #endif
 
 /** Largest handshake message (header included) that is buffered, in bytes. */
@@ -60,15 +70,12 @@
 
 /**
  * Use PSRAM for large, rarely accessed buffers when the platform has it.
- * Defaults to 1 on ESP32 (Arduino or ESP-IDF); set 0 to keep everything in RAM.
+ * Supported on ESP32 and on RP2350 boards with the arduino-pico core; see heap.h for
+ * other boards. Set 0 to keep everything in RAM.
  * If no PSRAM is present at run time, the allocation falls back to RAM.
  */
 #ifndef TINYTLS_USE_PSRAM
-#if defined(ESP_PLATFORM) || defined(ESP32)
 #define TINYTLS_USE_PSRAM 1
-#else
-#define TINYTLS_USE_PSRAM 0
-#endif
 #endif
 
 namespace tinytls {
@@ -84,10 +91,13 @@ enum class Error : int32_t {
   UnexpectedMessage = -0x7300,  ///< A message arrived out of order.
   ProtocolVersion = -0x7400,    ///< The peer does not support TLS 1.3.
   BadServerHello = -0x7500,     ///< The ServerHello is malformed or uses unsupported parameters.
-  BadFinished = -0x7600,        ///< The server Finished did not verify.
+  BadClientHello = -0x7480,     ///< The ClientHello is malformed.
+  NoCommonParameters = -0x7580, ///< The client offers no supported cipher suite, group or signature scheme.
+  BadFinished = -0x7600,        ///< The Finished message of the peer did not verify.
   BadCertificate = -0x7700,     ///< The Certificate message is malformed.
   AlertReceived = -0x7A00,      ///< The peer sent a fatal alert.
   MessageTooLarge = -0x7F20,    ///< A handshake message exceeds TINYTLS_MAX_HANDSHAKE_MESSAGE.
+  OutOfMemory = -0x7F00,        ///< Not enough memory for a buffer.
   Unsupported = -0x7080,        ///< The requested feature is not implemented.
   BadInput = -0x7180,           ///< An argument is invalid.
   Internal = -0x7FFF,           ///< Internal inconsistency; should not happen.
@@ -102,6 +112,7 @@ enum class Error : int32_t {
   EcdsaBadInput = -0x0071,         ///< ECDSA public key or signature is malformed.
   EcdsaVerifyFailed = -0x0073,     ///< ECDSA signature does not verify.
   RsaVerifyFailed = -0x0075,       ///< RSA signature does not verify.
+  BadPrivateKey = -0x003D,         ///< A private key is malformed, unsupported or does not match the certificate.
   X25519LowOrder = -0x0061         ///< X25519 produced an all-zero result (low-order input).
 };
 
@@ -123,10 +134,13 @@ inline const char *errorString(Error e) {
     case Error::UnexpectedMessage: return "unexpected message";
     case Error::ProtocolVersion: return "peer does not support TLS 1.3";
     case Error::BadServerHello: return "bad ServerHello";
+    case Error::BadClientHello: return "bad ClientHello";
+    case Error::NoCommonParameters: return "no common cipher suite, group or signature scheme";
     case Error::BadFinished: return "bad Finished message";
     case Error::BadCertificate: return "bad Certificate message";
     case Error::AlertReceived: return "fatal alert received";
     case Error::MessageTooLarge: return "handshake message too large";
+    case Error::OutOfMemory: return "out of memory";
     case Error::Unsupported: return "feature not supported";
     case Error::BadInput: return "bad input or missing setup";
     case Error::Internal: return "internal error";
@@ -141,6 +155,7 @@ inline const char *errorString(Error e) {
     case Error::EcdsaBadInput: return "malformed ECDSA key or signature";
     case Error::EcdsaVerifyFailed: return "ECDSA signature does not verify";
     case Error::RsaVerifyFailed: return "RSA signature does not verify";
+    case Error::BadPrivateKey: return "bad private key, or it does not match the certificate";
     case Error::X25519LowOrder: return "X25519 low-order point";
   }
   return "unknown error";

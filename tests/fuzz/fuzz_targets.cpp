@@ -125,6 +125,8 @@ namespace {
 
 unsigned long g_flights = 0;
 unsigned long g_completions = 0;
+unsigned long g_server_flights = 0;
+unsigned long g_server_completions = 0;
 
 /** Transport that captures what the client writes and replays a scripted server reply. */
 class ScriptedTransport : public tinytls::Transport {
@@ -395,11 +397,95 @@ void fuzzTlsHandshake(const uint8_t *data, size_t size) {
   }
 }
 
+#ifdef TINYTLS_TEST_PKI
+namespace {
+
+std::vector<uint8_t> testFile(const char *name) {
+  std::ifstream f(std::string(TINYTLS_TEST_PKI) + "/" + name, std::ios::binary);
+  return std::vector<uint8_t>((std::istreambuf_iterator<char>(f)), {});
+}
+
+}  // namespace
+
+void fuzzServerIdentity(const uint8_t *data, size_t size) {
+  static const std::vector<uint8_t> chain = testFile("ec_leaf_chain.pem"), key = testFile("ec_leaf.key");
+  tinytls::PrivateKey k;
+  uint8_t sig[tinytls::PrivateKey::MaxSignatureSize];
+  if (k.load(data, size) == tinytls::Error::Ok) k.sign(kMessage, sizeof(kMessage), sig);
+  tinytls::ServerIdentity identity;
+  identity.load(data, size, key.data(), key.size());
+  identity.load(chain.data(), chain.size(), data, size);
+}
+
+void fuzzServerHandshake(const uint8_t *data, size_t size) {
+  static tinytls::Entropy entropy;
+  static tinytls::Drbg drbg;
+  static bool seeded = drbg.seed(entropy);
+  static tinytls::ServerIdentity identity;
+  static bool loaded = [] {
+    std::vector<uint8_t> chain = testFile("ed25519_leaf.pem"), key = testFile("ed25519_leaf.key");
+    return identity.load(chain.data(), chain.size(), key.data(), key.size()) == tinytls::Error::Ok;
+  }();
+  if (!seeded || !loaded || size < 2) return;
+
+  ScriptedTransport client_net, server_net;
+  tinytls::Session client;
+  client.bind(&client_net, &drbg);
+  client.configure(tinytls::VerifyMode::None, nullptr, nullptr);
+  client.setHostname("localhost");
+  if (client.handshake() != tinytls::Error::WantRead) return;
+  std::vector<uint8_t> hello = client_net.written();
+  const size_t hello_size = hello.size();
+
+  const uint8_t choice = data[0];
+  size_t used = 1;
+  if (choice % 8 == 0) {  // raw bytes as the message body
+    size_t n = size - 1 < 2000 ? size - 1 : 2000;
+    std::vector<uint8_t> m = handshakeMessage(1, std::vector<uint8_t>(data + 1, data + 1 + n));
+    hello.clear();
+    appendRecord(hello, 22, m.data(), m.size());
+  } else {  // up to six patches behind the client random, each two bytes of input
+    for (int i = 0; i < choice % 8 - 1 && used + 2 <= size; i++, used += 2) {
+      const size_t start = 5 + 4 + 2 + 32;
+      hello[start + data[used] % (hello.size() - start)] = data[used + 1];
+    }
+  }
+
+  tinytls::ServerSession server;
+  server.bind(&server_net, &drbg);
+  server.setIdentity(&identity);
+  server_net.feed(hello);
+  tinytls::Error rc = server.handshake();
+  if (rc != tinytls::Error::WantRead || server_net.written().size() < 200) return;
+  g_server_flights++;
+
+  client_net.feed(server_net.written());
+  rc = client.handshake();
+  if (rc != tinytls::Error::Ok) return;  // the patch changed the transcript
+  const std::vector<uint8_t> &sent = client_net.written();
+  server_net.feed(std::vector<uint8_t>(sent.begin() + (long)hello_size, sent.end()));
+  if (server.handshake() != tinytls::Error::Ok) return;
+  g_server_completions++;
+
+  server_net.feed(std::vector<uint8_t>(data + used, data + size));
+  uint8_t buf[256];
+  for (int i = 0; i < 8 && !server.peerClosed(); i++) {
+    server.read(buf, sizeof(buf));
+    server.available();
+  }
+}
+#else
+void fuzzServerIdentity(const uint8_t *, size_t) {}
+void fuzzServerHandshake(const uint8_t *, size_t) {}
+#endif
+
 }  // namespace fuzz
 
 namespace fuzz {
 
 unsigned long handshakeFlights() { return g_flights; }
 unsigned long handshakeCompletions() { return g_completions; }
+unsigned long serverFlights() { return g_server_flights; }
+unsigned long serverCompletions() { return g_server_completions; }
 
 }  // namespace fuzz

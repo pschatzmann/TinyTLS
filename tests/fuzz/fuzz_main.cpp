@@ -35,6 +35,8 @@ const NamedTarget kTargets[] = {
     {"der_reader", fuzz::fuzzDerReader},     {"rsa", fuzz::fuzzRsa},
     {"ecdsa", fuzz::fuzzEcdsa},
     {"tls_handshake", fuzz::fuzzTlsHandshake},
+    {"server_identity", fuzz::fuzzServerIdentity},
+    {"server_handshake", fuzz::fuzzServerHandshake},
 };
 
 std::vector<uint8_t> readFile(const std::string &path) {
@@ -48,7 +50,9 @@ std::vector<std::vector<uint8_t>> loadSeeds() {
 #ifdef TINYTLS_TEST_PKI
   const char *files[] = {"ec_leaf.pem",    "ec_int.pem",       "ec_root.pem",       "rsa_leaf.pem",
                          "rsa_root.pem",   "ec_leaf_chain.pem", "ec_leaf_spki.der", "rsa_leaf_spki.der",
-                         "ec_sig.der",     "rsa_pkcs1_sig.bin", "rsa_pss_sig.bin",  "msg.bin"};
+                         "ec_sig.der",     "rsa_pkcs1_sig.bin", "rsa_pss_sig.bin",  "msg.bin",
+                         "ec_leaf.key",    "ec_leaf_sec1.key", "ed25519_leaf.key",  "ed25519_leaf.pem",
+                         "ec_leaf_key.der", "ec_leaf_sec1.der", "ed25519_leaf_key.der"};
   for (const char *name : files) {
     std::string path = std::string(TINYTLS_TEST_PKI) + "/" + name;
     std::vector<uint8_t> data = readFile(path);
@@ -131,5 +135,7 @@ int main(int argc, char **argv) {
   printf("fuzz: %lu inputs over %zu targets, seed %u, no failures\n", runs, targets.size(), seed);
   printf("fuzz: handshake flights reached: %lu, handshakes completed: %lu\n", fuzz::handshakeFlights(),
          fuzz::handshakeCompletions());
+  printf("fuzz: server flights reached: %lu, handshakes completed: %lu\n", fuzz::serverFlights(),
+         fuzz::serverCompletions());
   return 0;
 }

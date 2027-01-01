@@ -34,6 +34,16 @@ void fuzzRsa(const uint8_t *data, size_t size);
 /** ECDSA P-256 verification with fuzzed key, digest and signature. */
 void fuzzEcdsa(const uint8_t *data, size_t size);
 
+/** PrivateKey and ServerIdentity loading (PEM or DER), and signing with a key that loads. */
+void fuzzServerIdentity(const uint8_t *data, size_t size);
+
+/**
+ * Sends a real ClientHello with mutations, or raw bytes as a ClientHello, to a TLS 1.3 server.
+ * A handshake that gets past it is completed by the real client, with the input as the data
+ * that follows.
+ */
+void fuzzServerHandshake(const uint8_t *data, size_t size);
+
 }  // namespace fuzz
 
 namespace fuzz {
@@ -52,5 +62,11 @@ unsigned long handshakeFlights();
 
 /** Number of inputs that completed the handshake (client Finished verified). */
 unsigned long handshakeCompletions();
+
+/** Number of mutated or raw ClientHellos that the server answered with its flight. */
+unsigned long serverFlights();
+
+/** Number of inputs that completed the handshake with the server. */
+unsigned long serverCompletions();
 
 }  // namespace fuzz
